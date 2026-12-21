@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mizan</title>
+<meta name="description" content="Contador de calorias e controle de peso diário.">
+<meta name="theme-color" content="#F3E9D7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17221B" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mizan">
+<style>
+:root{
+  --fundo:#F3E9D7; --card:#FBF6EC; --borda:#D9C8A6; --texto:#1F3326; --suave:#56685B;
+  --laranja:#E8771E; --verde:#3F7D4E; --acima:#C95A0B; --sobre-laranja:#1F3326;
+  --trilho:#EADCC2; --sombra:0 1px 2px rgba(31,51,38,.08);
+  --raio:16px; --abas:68px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --fundo:#17221B; --card:#22302A; --borda:#3A4B41; --texto:#F3E9D7; --suave:#B8B3A2;
+    --laranja:#F28C3A; --verde:#6FB583; --acima:#C95A0B; --sobre-laranja:#17221B;
+    --trilho:#2E3E35; --sombra:none;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--fundo); color:var(--texto);
+  font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+  padding-bottom:calc(var(--abas) + env(safe-area-inset-bottom) + 16px);
+}
+main{max-width:560px; margin:0 auto; padding:calc(env(safe-area-inset-top) + 12px) 12px 0}
+h1,h2,h3{margin:0; line-height:1.2}
+h2{font-size:1.05rem}
+h3{font-size:1rem}
+p{margin:0}
+button,input{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--laranja); outline-offset:2px; border-radius:8px}
+.sr{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+[hidden]{display:none!important}
+
+.topo{display:flex; align-items:center; gap:8px; padding:4px 4px 12px}
+.topo h1{font-size:1.25rem; letter-spacing:.02em}
+.topo svg{width:28px; height:28px}
+
+.card{background:var(--card); border:1px solid var(--borda); border-radius:var(--raio); padding:16px; box-shadow:var(--sombra); margin-bottom:12px}
+.card > h2{margin-bottom:10px}
+.cab{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
+.cab h2,.cab h3{margin:0}
+.suave{color:var(--suave)}
+.peq{font-size:.875rem}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:48px; padding:10px 18px; border-radius:12px; border:2px solid var(--laranja);
+  background:var(--laranja); color:var(--sobre-laranja); font-weight:700; cursor:pointer;
+  touch-action:manipulation;
+}
+.btn.sec{background:transparent; color:var(--texto); border-color:var(--borda)}
+.btn.perigo{background:transparent; color:var(--acima); border-color:var(--acima)}
+.btn.cheio{width:100%}
+.btn:disabled{opacity:.45; cursor:default}
+.link{background:none; border:0; padding:8px 4px; min-height:44px; color:var(--texto); text-decoration:underline; text-underline-offset:3px; cursor:pointer; font-weight:600}
+.icone{
+  width:48px; height:48px; border-radius:12px; border:1px solid var(--borda); background:var(--card);
+  display:inline-grid; place-items:center; cursor:pointer; font-size:1.5rem; line-height:1; padding:0;
+}
+.icone:disabled{opacity:.35; cursor:default}
+
+/* Datas */
+.datanav{display:flex; align-items:center; gap:8px; margin-bottom:12px}
+.datanav-titulo{flex:1; text-align:center; min-width:0}
+.datanav-titulo strong{display:block; font-size:1.2rem}
+.datanav-titulo span{color:var(--suave); font-size:.9rem}
+.irhoje{display:flex; justify-content:center; margin:-6px 0 6px}
+
+/* Calorias */
+.cal-numeros{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; margin:4px 0 14px}
+.num{font-size:1.75rem; font-weight:800; line-height:1.1}
+.num.grande{font-size:2.5rem}
+.num small{font-size:.8rem; font-weight:600; color:var(--suave)}
+.rot{font-size:.8rem; color:var(--suave); text-transform:uppercase; letter-spacing:.04em; font-weight:600}
+.cor-cal{color:var(--laranja)}
+.cor-acima{color:var(--acima)}
+.cor-verde{color:var(--verde)}
+.barra{height:14px; border-radius:99px; background:var(--trilho); overflow:hidden}
+.barra > span{display:block; height:100%; width:0; background:var(--laranja); border-radius:99px}
+.barra.acima > span{background:var(--acima)}
+.meta-linha{display:flex; justify-content:space-between; align-items:center; margin-top:10px; gap:8px}
+
+/* Peso */
+.peso-form{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.campo-kg{display:flex; align-items:center; gap:6px; flex:1; min-width:140px}
+.campo-kg input{width:100%; font-size:1.75rem; font-weight:800; text-align:center}
+.variacao{margin-top:10px; font-weight:700}
+.variacao.desce{color:var(--verde)}
+.variacao.sobe{color:var(--acima)}
+
+input[type=text],input[type=search],input:not([type]){
+  min-height:48px; padding:8px 12px; border-radius:12px; border:1px solid var(--borda);
+  background:var(--fundo); width:100%;
+}
+input::placeholder{color:var(--suave); opacity:.8}
+label{display:block; font-weight:600; font-size:.9rem}
+label > input{margin-top:4px}
+
+/* Refeições */
+.refeicao .total{font-weight:800; color:var(--laranja); white-space:nowrap}
+.itens{list-style:none; margin:0 0 10px; padding:0}
+.itens li + li{border-top:1px solid var(--borda)}
+.item{
+  width:100%; display:grid; grid-template-columns:1fr auto; gap:2px 10px; text-align:left;
+  background:none; border:0; padding:10px 4px; min-height:52px; cursor:pointer;
+}
+.item .nome{font-weight:600; overflow-wrap:anywhere}
+.item .kcal{font-weight:800; grid-row:span 2; align-self:center}
+.item .det{font-size:.85rem; color:var(--suave)}
+.vazio{color:var(--suave); font-size:.9rem; margin-bottom:10px}
+
+/* Histórico */
+.mes{font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; color:var(--suave); margin:16px 4px 6px}
+.lista{list-style:none; margin:0; padding:0; background:var(--card); border:1px solid var(--borda); border-radius:var(--raio); overflow:hidden}
+.lista li + li{border-top:1px solid var(--borda)}
+.dia-linha{
+  width:100%; display:grid; grid-template-columns:1fr auto; gap:4px 10px; align-items:center;
+  padding:12px 14px; background:none; border:0; text-align:left; cursor:pointer; min-height:64px;
+}
+.dia-linha .d{font-weight:700}
+.dia-linha .k{font-size:.9rem; color:var(--suave)}
+.dia-linha .lado{text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:4px}
+.dia-linha .kg{font-weight:800}
+.selo{display:inline-block; font-size:.75rem; font-weight:800; padding:2px 8px; border-radius:99px; border:1.5px solid currentColor; white-space:nowrap}
+.selo.ok{color:var(--verde)}
+.selo.acima{color:var(--acima)}
+.selo.neutro{color:var(--suave)}
+
+/* Gráficos */
+.resumo{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px}
+.resumo .card{margin:0; padding:12px}
+.resumo .num{font-size:1.5rem}
+.resumo .peq{margin-top:2px}
+.filtros{display:flex; gap:6px; margin-bottom:12px}
+.filtros button{
+  flex:1; min-height:44px; border-radius:12px; border:1px solid var(--borda); background:var(--card);
+  font-weight:700; cursor:pointer; padding:6px 4px;
+}
+.filtros button[aria-pressed=true]{background:var(--texto); color:var(--fundo); border-color:var(--texto)}
+.graf{width:100%; height:auto; display:block; overflow:visible}
+.graf text{fill:var(--suave); font-size:10px}
+.graf .grade{stroke:var(--borda); stroke-width:1}
+.graf .linha-peso{fill:none; stroke:var(--verde); stroke-width:1.5; stroke-opacity:.45}
+.graf .ponto-peso{fill:var(--verde)}
+.graf .media{fill:none; stroke:var(--verde); stroke-width:3; stroke-linejoin:round; stroke-linecap:round}
+.graf .bar{fill:var(--laranja)}
+.graf .bar.acima{fill:var(--acima)}
+.graf .meta{fill:none; stroke:var(--texto); stroke-width:1.5; stroke-dasharray:4 3}
+.legenda{display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:8px; font-size:.85rem; color:var(--suave)}
+.legenda i{display:inline-block; width:16px; height:4px; border-radius:2px; vertical-align:middle; margin-right:6px}
+.graf-vazio{padding:28px 8px; text-align:center; color:var(--suave)}
+
+/* Ajustes */
+.form-linha{display:flex; gap:8px; align-items:flex-end}
+.form-linha > label{flex:1}
+.botoes{display:flex; flex-wrap:wrap; gap:8px}
+.botoes .btn{flex:1 1 140px}
+.freq-lista{list-style:none; padding:0; margin:0 0 12px}
+.freq-lista li{display:flex; align-items:center; gap:8px; padding:6px 0; border-top:1px solid var(--borda)}
+.freq-lista li:first-child{border-top:0}
+.freq-lista .n{flex:1; min-width:0; overflow-wrap:anywhere}
+.confirma{margin-top:12px; padding:14px; border-radius:12px; border:2px solid var(--acima); background:var(--fundo)}
+.confirma p{font-weight:700; margin-bottom:10px}
+.nota{font-size:.85rem; color:var(--suave); margin-top:8px}
+
+/* Abas */
+.abas{
+  position:fixed; left:0; right:0; bottom:0; z-index:10; background:var(--card); border-top:1px solid var(--borda);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.abas div{max-width:560px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr)}
+.abas button{
+  height:var(--abas); background:none; border:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  font-size:.78rem; font-weight:700; color:var(--suave); cursor:pointer; touch-action:manipulation;
+}
+.abas button svg{width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.abas button[aria-current=page]{color:var(--laranja)}
+.abas button[aria-current=page] span{border-bottom:2px solid currentColor}
+
+/* Folha (dialog) */
+dialog{
+  width:100%; max-width:560px; margin:auto auto 0; border:1px solid var(--borda); border-bottom:0;
+  border-radius:20px 20px 0 0; background:var(--card); color:var(--texto); padding:18px 16px calc(16px + env(safe-area-inset-bottom));
+  max-height:92vh; overflow:auto;
+}
+dialog::backdrop{background:rgba(23,34,27,.55)}
+dialog h2{font-size:1.2rem}
+dialog form{display:grid; gap:12px}
+.sub{color:var(--suave); margin-top:-8px}
+.duas{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.passo{display:flex; gap:6px; margin-top:4px}
+.passo input{text-align:center; margin:0}
+.passo button{flex:0 0 48px}
+.total-item{font-weight:800; font-size:1.1rem}
+.check{display:flex; align-items:center; gap:10px; min-height:44px; font-weight:600}
+.check input{width:22px; height:22px; accent-color:var(--verde)}
+.erro{color:var(--acima); font-weight:700; min-height:0}
+.erro:empty{display:none}
+.sug-titulo{font-size:.8rem; color:var(--suave); font-weight:700; text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px}
+.sugestoes{display:flex; flex-direction:column; gap:6px}
+.sug{
+  display:flex; justify-content:space-between; gap:10px; align-items:center; text-align:left;
+  min-height:48px; padding:8px 12px; border-radius:12px; border:1px solid var(--borda); background:var(--fundo); cursor:pointer;
+}
+.sug b{font-weight:600; overflow-wrap:anywhere}
+.sug span{color:var(--laranja); font-weight:800; white-space:nowrap}
+
+/* Aviso */
+#toast{
+  position:fixed; left:50%; bottom:calc(var(--abas) + env(safe-area-inset-bottom) + 12px); transform:translateX(-50%);
+  background:var(--texto); color:var(--fundo); padding:10px 16px; border-radius:12px; font-weight:600;
+  max-width:calc(100% - 24px); z-index:20; opacity:0; pointer-events:none;
+}
+#toast.ver{opacity:1}
+
+@media (prefers-reduced-motion: no-preference){
+  .barra > span{transition:width .35s ease}
+  #toast{transition:opacity .2s ease}
+  .btn,.icone,.filtros button{transition:background-color .15s, border-color .15s}
+}
+@media (max-width:380px){
+  .num.grande{font-size:2.1rem}
+  .num{font-size:1.45rem}
+  .resumo .num{font-size:1.3rem}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="topo">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1F3326"/><path d="M32 14v34M18 22h28M14 40l4-18 4 18M42 40l4-18 4 18M22 50h20" fill="none" stroke="#F3E9D7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 40a6 4 0 0 0 12 0zM40 40a6 4 0 0 0 12 0z" fill="#E8771E"/><circle cx="32" cy="14" r="3" fill="#E8771E"/></svg>
+    <h1>Mizan</h1>
+  </header>
+  <div id="vista"></div>
+</main>
+
+<nav class="abas" aria-label="Seções">
+  <div>
+    <button type="button" data-acao="aba" data-aba="hoje" data-foco="aba-hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Hoje</span></button>
+    <button type="button" data-acao="aba" data-aba="historico" data-foco="aba-historico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h8"/></svg><span>Histórico</span></button>
+    <button type="button" data-acao="aba" data-aba="graficos" data-foco="aba-graficos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg><span>Gráficos</span></button>
+    <button type="button" data-acao="aba" data-aba="ajustes" data-foco="aba-ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Ajustes</span></button>
+  </div>
+</nav>
+
+<dialog id="dlg-alimento" aria-labelledby="al-titulo">
+  <form id="f-alimento" novalidate>
+    <div>
+      <h2 id="al-titulo">Adicionar alimento</h2>
+    </div>
+    <p class="sub" id="al-refeicao"></p>
+    <label>Nome
+      <input id="al-nome" type="search" autocomplete="off" maxlength="60" placeholder="Buscar ou digitar o nome" enterkeyhint="next">
+    </label>
+    <div id="al-sug-bloco">
+      <p class="sug-titulo" id="al-sug-titulo">Frequentes · toque para adicionar</p>
+      <div class="sugestoes" id="al-sugestoes"></div>
+    </div>
+    <div class="duas">
+      <label>Calorias por porção
+        <input id="al-kcal" type="text" inputmode="numeric" autocomplete="off" placeholder="0" maxlength="5">
+      </label>
+      <label>Porções
+        <span class="passo">
+          <button type="button" class="icone" data-acao="qtd" data-passo="-0.5" aria-label="Menos meia porção">−</button>
+          <input id="al-qtd" type="text" inputmode="decimal" autocomplete="off" value="1" maxlength="5" aria-label="Porções">
+          <button type="button" class="icone" data-acao="qtd" data-passo="0.5" aria-label="Mais meia porção">+</button>
+        </span>
+      </label>
+    </div>
+    <p class="total-item" id="al-total" aria-live="polite">Total: 0 kcal</p>
+    <label class="check"><input type="checkbox" id="al-freq"> Salvar nos frequentes</label>
+    <p class="erro" id="al-erro" role="alert"></p>
+    <div class="botoes">
+      <button type="submit" class="btn" id="al-salvar">Adicionar</button>
+      <button type="button" class="btn sec" data-acao="fechar">Cancelar</button>
+    </div>
+    <button type="button" class="btn perigo cheio" id="al-excluir" data-acao="excluir-item" hidden>Excluir item</button>
+  </form>
+</dialog>
+
+<dialog id="dlg-meta" aria-labelledby="meta-titulo">
+  <form id="f-meta" novalidate>
+    <h2 id="meta-titulo">Meta diária</h2>
+    <p class="sub" id="meta-sub"></p>
+    <label>Calorias por dia
+      <input id="meta-in" type="text" inputmode="numeric" autocomplete="off" maxlength="5">
+    </label>
+    <p class="erro" id="meta-erro" role="alert"></p>
+    <div class="botoes">
+      <button type="submit" class="btn">Salvar meta</button>
+      <button type="button" class="btn sec" data-acao="fechar">Cancelar</button>
+    </div>
+  </form>
+</dialog>
+
+<input type="file" id="arquivo" accept="application/json,.json" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ================= Constantes e utilidades ================= */
+const CHAVE = 'mizan:v1';
+const REFEICOES = [['cafe','Café da manhã'],['almoco','Almoço'],['lanche','Lanche'],['jantar','Jantar'],['ceia','Ceia']];
+const NOME_REF = Object.fromEntries(REFEICOES);
+const $ = (s, el = document) => el.querySelector(s);
+const nf0 = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 0});
+const nf1 = new Intl.NumberFormat('pt-BR', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const nfQ = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 2});
+const kcal = n => nf0.format(Math.round(n));
+const kg = n => nf1.format(n);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = s => { const t = String(s ?? '').trim().replace(/\s/g, '').replace(',', '.'); return t === '' ? NaN : Number(t); };
+const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/* Datas sempre no fuso local */
+const p2 = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+const addDias = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return ymd(d); };
+const hoje = () => ymd(new Date());
+const diffDias = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+const fDiaMes = s => { const d = parse(s); return `${p2(d.getDate())}/${p2(d.getMonth() + 1)}`; };
+const fLongo = new Intl.DateTimeFormat('pt-BR', {weekday: 'long', day: 'numeric', month: 'long'});
+const fCurto = new Intl.DateTimeFormat('pt-BR', {weekday: 'short', day: '2-digit', month: '2-digit'});
+const fMes = new Intl.DateTimeFormat('pt-BR', {month: 'long', year: 'numeric'});
+const fMesSo = new Intl.DateTimeFormat('pt-BR', {month: 'long'});
+function nomeDia(s){
+  const h = hoje();
+  if (s === h) return 'Hoje';
+  if (s === addDias(h, -1)) return 'Ontem';
+  const t = fLongo.format(parse(s)).split(',')[0];
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+/* ================= Dados ================= */
+function estadoVazio(){ return {meta: 2000, alimentosFrequentes: [], dias: {}}; }
+function diaVazio(){ return {refeicoes: Object.fromEntries(REFEICOES.map(([k]) => [k, []])), peso: null}; }
+
+function normItem(i){
+  if (!i || typeof i !== 'object') return null;
+  const nome = String(i.nome ?? '').trim().slice(0, 60);
+  const k = Number(i.kcal), q = Number(i.qtd ?? 1);
+  if (!nome || !Number.isFinite(k) || k < 0 || !Number.isFinite(q) || q <= 0) return null;
+  return {id: String(i.id || novoId()), nome, kcal: Math.round(k), qtd: Math.round(q * 100) / 100};
+}
+function normalizar(o){
+  if (!o || typeof o !== 'object' || Array.isArray(o)) throw new Error('formato');
+  if (!('dias' in o) && !('meta' in o) && !('alimentosFrequentes' in o)) throw new Error('formato');
+  const r = estadoVazio();
+  const m = Number(o.meta);
+  if (Number.isFinite(m) && m >= 500 && m <= 10000) r.meta = Math.round(m);
+  if (Array.isArray(o.alimentosFrequentes)) {
+    r.alimentosFrequentes = o.alimentosFrequentes.map(f => ({
+      id: String(f?.id || novoId()),
+      nome: String(f?.nome ?? '').trim().slice(0, 60),
+      kcal: Math.max(0, Math.round(Number(f?.kcal) || 0)),
+      usos: Math.max(0, Math.round(Number(f?.usos) || 0))
+    })).filter(f => f.nome);
+  }
+  if (o.dias && typeof o.dias === 'object') {
+    for (const [k, v] of Object.entries(o.dias)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !v || typeof v !== 'object') continue;
+      const d = diaVazio();
+      for (const [rk] of REFEICOES) {
+        const arr = v.refeicoes?.[rk];
+        if (Array.isArray(arr)) d.refeicoes[rk] = arr.map(normItem).filter(Boolean);
+      }
+      const p = Number(v.peso);
+      d.peso = (v.peso != null && v.peso !== '' && Number.isFinite(p) && p > 0 && p < 1000) ? Math.round(p * 10) / 10 : null;
+      const mt = Number(v.meta);
+      if (v.meta != null && Number.isFinite(mt) && mt > 0) d.meta = Math.round(mt);
+      if (temDados(d)) r.dias[k] = d;
+    }
+  }
+  return r;
+}
+function carregar(){
+  try {
+    const raw = localStorage.getItem(CHAVE);
+    if (!raw) return estadoVazio();
+    return normalizar(JSON.parse(raw));
+  } catch (e) {
+    console.warn('Mizan: não foi possível ler os dados.', e);
+    return estadoVazio();
+  }
+}
+function salvar(){
+  try { localStorage.setItem(CHAVE, JSON.stringify(S)); return true; }
+  catch (e) { console.warn(e); aviso('Não foi possível salvar neste aparelho.'); return false; }
+}
+
+let S = carregar();
+const ui = {aba: 'hoje', data: hoje(), filtro: 30, histLimite: 60, confirmar: null, importado: null, edit: null};
+
+const temDados = d => d.peso != null || REFEICOES.some(([k]) => d.refeicoes[k].length > 0);
+const totalRef = arr => arr.reduce((s, i) => s + i.kcal * i.qtd, 0);
+const totalDia = d => d ? REFEICOES.reduce((s, [k]) => s + totalRef(d.refeicoes[k]), 0) : 0;
+const metaDia = data => S.dias[data]?.meta ?? S.meta;
+const temComida = d => d && REFEICOES.some(([k]) => d.refeicoes[k].length > 0);
+const naMeta = (data) => { const d = S.dias[data]; if (!temComida(d)) return null; return totalDia(d) <= metaDia(data); };
+function garantirDia(data){
+  if (!S.dias[data]) S.dias[data] = diaVazio();
+  const d = S.dias[data];
+  if (d.meta == null) d.meta = S.meta;
+  return d;
+}
+function limparDia(data){ const d = S.dias[data]; if (d && !temDados(d)) delete S.dias[data]; }
+function pesos(){
+  return Object.keys(S.dias).filter(k => S.dias[k].peso != null).sort().map(k => [k, S.dias[k].peso]);
+}
+function pesoAnterior(data){
+  const ps = pesos().filter(([d]) => d < data);
+  return ps.length ? ps[ps.length - 1] : null;
+}
+
+/* ================= Aviso ================= */
+let tAviso;
+function aviso(msg){
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('ver');
+  clearTimeout(tAviso); tAviso = setTimeout(() => t.classList.remove('ver'), 2600);
+}
+
+/* ================= Renderização ================= */
+function render(){
+  const foco = document.activeElement?.dataset?.foco;
+  const v = $('#vista');
+  if (ui.aba === 'hoje') v.innerHTML = vHoje();
+  else if (ui.aba === 'historico') v.innerHTML = vHistorico();
+  else if (ui.aba === 'graficos') v.innerHTML = vGraficos();
+  else v.innerHTML = vAjustes();
+  document.querySelectorAll('.abas button').forEach(b => {
+    if (b.dataset.aba === ui.aba) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  if (foco) { const el = document.querySelector(`[data-foco="${CSS.escape(foco)}"]`); if (el && !el.disabled) el.focus({preventScroll: true}); }
+}
+
+function vHoje(){
+  const h = hoje(), data = ui.data, dia = S.dias[data];
+  const consumido = totalDia(dia), meta = metaDia(data);
+  const restante = meta - consumido, acima = restante < 0;
+  const pct = meta > 0 ? Math.min(100, consumido / meta * 100) : 0;
+  const titulo = nomeDia(data);
+  const sub = fLongo.format(parse(data)).split(', ').slice(1).join(', ') || fLongo.format(parse(data));
+
+  // Peso
+  const peso = dia?.peso ?? null;
+  const ant = pesoAnterior(data);
+  let variacao = '';
+  if (peso != null && ant) {
+    const dlt = Math.round((peso - ant[1]) * 10) / 10;
+    const cls = dlt < 0 ? 'desce' : dlt > 0 ? 'sobe' : '';
+    const seta = dlt < 0 ? '▼' : dlt > 0 ? '▲' : '=';
+    variacao = `<p class="variacao ${cls}">${seta} ${dlt === 0 ? 'Sem variação' : (dlt > 0 ? '+' : '−') + kg(Math.abs(dlt)) + ' kg'} desde ${fDiaMes(ant[0])}</p>`;
+  } else if (peso == null && ant) {
+    variacao = `<p class="nota">Último registro: ${kg(ant[1])} kg em ${fDiaMes(ant[0])}.</p>`;
+  }
+
+  const refeicoes = REFEICOES.map(([k, nome]) => {
+    const itens = dia?.refeicoes[k] ?? [];
+    const lista = itens.length
+      ? `<ul class="itens">${itens.map(i => `<li><button type="button" class="item" data-acao="editar-item" data-ref="${k}" data-id="${esc(i.id)}" data-foco="item-${esc(i.id)}" aria-label="Editar ${esc(i.nome)}, ${kcal(i.kcal * i.qtd)} quilocalorias">
+          <span class="nome">${esc(i.nome)}</span><span class="kcal">${kcal(i.kcal * i.qtd)}</span>
+          <span class="det">${nfQ.format(i.qtd)} × ${kcal(i.kcal)} kcal</span></button></li>`).join('')}</ul>`
+      : `<p class="vazio">Nada registrado.</p>`;
+    return `<section class="card refeicao" aria-labelledby="r-${k}">
+      <div class="cab"><h3 id="r-${k}">${nome}</h3><span class="total">${kcal(totalRef(itens))} kcal</span></div>
+      ${lista}
+      <button type="button" class="btn sec cheio" data-acao="add-item" data-ref="${k}" data-foco="add-${k}">+ Adicionar alimento</button>
+    </section>`;
+  }).join('');
+
+  return `
+  <div class="datanav">
+    <button type="button" class="icone" data-acao="dia" data-passo="-1" data-foco="dia-ant" aria-label="Dia anterior">‹</button>
+    <div class="datanav-titulo" aria-live="polite"><strong>${titulo}</strong><span>${esc(sub)}</span></div>
+    <button type="button" class="icone" data-acao="dia" data-passo="1" data-foco="dia-prox" aria-label="Próximo dia" ${data >= h ? 'disabled' : ''}>›</button>
+  </div>
+  ${data !== h ? `<div class="irhoje"><button type="button" class="link" data-acao="ir-hoje" data-foco="ir-hoje">Ir para hoje</button></div>` : ''}
+
+  <section class="card" aria-labelledby="t-cal">
+    <h2 id="t-cal" class="sr">Calorias do dia</h2>
+    <div class="cal-numeros">
+      <div><div class="num grande cor-cal">${kcal(consumido)}</div><div class="rot">Consumido</div></div>
+      <div><div class="num">${kcal(meta)}</div><div class="rot">Meta</div></div>
+      <div><div class="num ${acima ? 'cor-acima' : 'cor-verde'}">${kcal(Math.abs(restante))}</div><div class="rot">${acima ? 'Acima' : 'Restante'}</div></div>
+    </div>
+    <div class="barra ${acima ? 'acima' : ''}" role="progressbar" aria-label="Progresso da meta" aria-valuemin="0" aria-valuemax="${meta}" aria-valuenow="${Math.round(consumido)}" aria-valuetext="${kcal(consumido)} de ${kcal(meta)} kcal"><span style="width:${pct.toFixed(1)}%"></span></div>
+    <div class="meta-linha">
+      <span class="peq suave">${acima ? 'Passou da meta em ' + kcal(-restante) + ' kcal.' : Math.round(pct) + '% da meta'}</span>
+      <button type="button" class="link" data-acao="editar-meta" data-foco="editar-meta">Editar meta</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="t-peso">
+    <h2 id="t-peso">Peso</h2>
+    <form class="peso-form" data-form="peso">
+      <span class="campo-kg">
+        <label for="peso-in" class="sr">Peso em quilos</label>
+        <input id="peso-in" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="0,0" value="${peso != null ? kg(peso) : ''}">
+        <span class="suave">kg</span>
+      </span>
+      <button type="submit" class="btn" data-foco="salvar-peso">Salvar peso</button>
+    </form>
+    ${variacao}
+    ${peso != null ? `<button type="button" class="link" data-acao="remover-peso" data-foco="remover-peso">Remover peso do dia</button>` : ''}
+  </section>
+
+  <h2 class="sr">Refeições</h2>
+  ${refeicoes}`;
+}
+
+function vHistorico(){
+  const datas = Object.keys(S.dias).sort().reverse();
+  if (!datas.length) return `<div class="card"><h2>Histórico</h2><p class="suave">Ainda não há registros. Adicione um alimento ou o peso em Hoje.</p>
+    <p class="nota">Para testar, use "Carregar exemplo" em Ajustes.</p></div>`;
+  const vis = datas.slice(0, ui.histLimite);
+  let mesAtual = '', html = '<h2 class="sr">Histórico</h2>';
+  let aberto = false;
+  for (const d of vis) {
+    const mes = d.slice(0, 7);
+    if (mes !== mesAtual) {
+      if (aberto) html += '</ul>';
+      html += `<h3 class="mes">${fMes.format(parse(d))}</h3><ul class="lista">`;
+      mesAtual = mes; aberto = true;
+    }
+    const dia = S.dias[d], t = totalDia(dia), m = metaDia(d), ok = naMeta(d);
+    const selo = ok === null ? '<span class="selo neutro">Sem refeições</span>'
+      : ok ? '<span class="selo ok">Na meta</span>' : '<span class="selo acima">Acima da meta</span>';
+    const nomeCurto = d === hoje() ? 'Hoje' : fCurto.format(parse(d)).replace('.', '');
+    html += `<li><button type="button" class="dia-linha" data-acao="abrir-dia" data-data="${d}" data-foco="h-${d}">
+      <span><span class="d">${esc(nomeCurto.charAt(0).toUpperCase() + nomeCurto.slice(1))}</span><br>
+      <span class="k">${temComida(dia) ? kcal(t) + ' / ' + kcal(m) + ' kcal' : 'Meta ' + kcal(m) + ' kcal'}</span></span>
+      <span class="lado">${selo}<span class="kg">${dia.peso != null ? kg(dia.peso) + ' kg' : '<span class="suave peq">sem peso</span>'}</span></span>
+    </button></li>`;
+  }
+  if (aberto) html += '</ul>';
+  if (datas.length > vis.length) html += `<p style="text-align:center;margin-top:12px"><button type="button" class="btn sec" data-acao="mais-hist" data-foco="mais-hist">Mostrar mais</button></p>`;
+  return html;
+}
+
+/* ---------- Resumo ---------- */
+function variacaoPeso(nDias){
+  const h = hoje();
+  const ps = pesos().filter(([d]) => d <= h);
+  if (ps.length < 2) return null;
+  const atual = ps[ps.length - 1];
+  const lim = addDias(h, -nDias);
+  let ref = null;
+  for (const p of ps) if (p[0] <= lim) ref = p;
+  if (!ref) ref = ps.find(p => p[0] > lim);
+  if (!ref || ref[0] === atual[0]) return null;
+  return {delta: Math.round((atual[1] - ref[1]) * 10) / 10, desde: ref[0]};
+}
+function cardVar(titulo, v){
+  if (!v) return `<div class="card"><div class="rot">${titulo}</div><div class="num">—</div><p class="peq suave">Poucos registros.</p></div>`;
+  const cls = v.delta < 0 ? 'cor-verde' : v.delta > 0 ? 'cor-acima' : '';
+  const sinal = v.delta > 0 ? '+' : v.delta < 0 ? '−' : '';
+  return `<div class="card"><div class="rot">${titulo}</div><div class="num ${cls}">${sinal}${kg(Math.abs(v.delta))} <small>kg</small></div><p class="peq suave">desde ${fDiaMes(v.desde)}</p></div>`;
+}
+function vResumo(){
+  const h = hoje();
+  const totais = [];
+  for (let i = 0; i < 7; i++) { const d = S.dias[addDias(h, -i)]; if (temComida(d)) totais.push(totalDia(d)); }
+  const media = totais.length ? totais.reduce((a, b) => a + b, 0) / totais.length : null;
+  const ini = h.slice(0, 8) + '01';
+  let reg = 0, ok = 0;
+  for (let d = ini; d <= h; d = addDias(d, 1)) { const r = naMeta(d); if (r !== null) { reg++; if (r) ok++; } }
+  const mesNome = fMesSo.format(parse(h));
+  return `<h2 style="margin:0 4px 10px">Resumo</h2>
+  <div class="resumo">
+    <div class="card"><div class="rot">Média 7 dias</div><div class="num cor-cal">${media != null ? kcal(media) : '—'} <small>kcal</small></div><p class="peq suave">${totais.length ? `em ${totais.length} dia${totais.length > 1 ? 's' : ''} com registro` : 'Sem registros.'}</p></div>
+    <div class="card"><div class="rot">Na meta em ${mesNome}</div><div class="num cor-verde">${ok} <small>de ${reg} dia${reg === 1 ? '' : 's'}</small></div><p class="peq suave">com refeições registradas</p></div>
+    ${cardVar('Peso na semana', variacaoPeso(7))}
+    ${cardVar('Peso no mês', variacaoPeso(30))}
+  </div>`;
+}
+
+/* ---------- Gráficos em SVG ---------- */
+function periodo(){
+  const h = hoje();
+  if (ui.filtro !== 0) return [addDias(h, -(ui.filtro - 1)), h];
+  const ds = Object.keys(S.dias).sort();
+  return [ds.length && ds[0] < h ? ds[0] : h, h];
+}
+const W = 340, H = 200, L = 40, R = 10, T = 12, B = 26;
+function eixoX(ini, fim, X){
+  const n = diffDias(ini, fim);
+  const marcas = n === 0 ? [ini] : n < 4 ? [ini, fim] : [ini, addDias(ini, Math.round(n / 2)), fim];
+  return marcas.map((d, i) => `<text x="${X(d).toFixed(1)}" y="${H - 8}" text-anchor="${marcas.length === 1 ? 'middle' : i === 0 ? 'start' : i === marcas.length - 1 ? 'end' : 'middle'}">${fDiaMes(d)}</text>`).join('');
+}
+function svgPeso(ini, fim){
+  const todos = pesos();
+  const pts = todos.filter(([d]) => d >= ini && d <= fim);
+  if (!pts.length) return '<p class="graf-vazio">Sem registros de peso neste período.</p>';
+  const mm = pts.map(([d]) => {
+    const de = addDias(d, -6);
+    const j = todos.filter(([x]) => x >= de && x <= d).map(p => p[1]);
+    return [d, j.reduce((a, b) => a + b, 0) / j.length];
+  });
+  const n = diffDias(ini, fim);
+  const X = d => n === 0 ? (L + W - R) / 2 : L + diffDias(ini, d) / n * (W - L - R);
+  const vals = pts.map(p => p[1]).concat(mm.map(p => p[1]));
+  let mn = Math.min(...vals), mx = Math.max(...vals);
+  if (mx - mn < 1) { const c = (mx + mn) / 2; mn = c - 0.5; mx = c + 0.5; }
+  const folga = (mx - mn) * 0.12; mn -= folga; mx += folga;
+  const Y = v => T + (mx - v) / (mx - mn) * (H - T - B);
+  let grade = '';
+  for (let i = 0; i <= 3; i++) {
+    const v = mn + (mx - mn) * i / 3, y = Y(v).toFixed(1);
+    grade += `<line class="grade" x1="${L}" x2="${W - R}" y1="${y}" y2="${y}"/><text x="${L - 6}" y="${(+y + 3.5).toFixed(1)}" text-anchor="end">${kg(v)}</text>`;
+  }
+  const caminho = arr => arr.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('');
+  const pontos = pts.length <= 45 ? pts.map(p => `<circle class="ponto-peso" cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.6"><title>${fDiaMes(p[0])}: ${kg(p[1])} kg</title></circle>`).join('') : '';
+  const ult = pts[pts.length - 1];
+  return `<svg class="graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Peso de ${fDiaMes(ini)} a ${fDiaMes(fim)}. ${pts.length} registros. Último: ${kg(ult[1])} kg.">
+    ${grade}${eixoX(ini, fim, X)}
+    <path class="linha-peso" d="${caminho(pts)}"/>${pontos}
+    <path class="media" d="${caminho(mm)}"/>
+  </svg>
+  <div class="legenda"><span><i style="background:var(--verde);opacity:.5"></i>Peso diário</span><span><i style="background:var(--verde)"></i>Média móvel de 7 dias</span></div>`;
+}
+function svgCalorias(ini, fim){
+  const n = diffDias(ini, fim) + 1;
+  const dias = [];
+  for (let i = 0; i < n; i++) { const d = addDias(ini, i); dias.push({d, v: totalDia(S.dias[d]), m: metaDia(d)}); }
+  if (!dias.some(x => x.v > 0)) return '<p class="graf-vazio">Sem refeições registradas neste período.</p>';
+  const topo = Math.max(...dias.map(x => Math.max(x.v, x.m))) * 1.08;
+  const passo = topo > 4000 ? 1000 : 500;
+  const Y = v => T + (1 - v / topo) * (H - T - B);
+  const bw = (W - L - R) / n;
+  const Xc = d => L + (diffDias(ini, d) + 0.5) * bw;
+  let grade = '';
+  for (let v = 0; v <= topo; v += passo) {
+    if (passo === 500 && topo > 2000 && v % 1000 !== 0) continue;
+    const y = Y(v).toFixed(1);
+    grade += `<line class="grade" x1="${L}" x2="${W - R}" y1="${y}" y2="${y}"/><text x="${L - 6}" y="${(+y + 3.5).toFixed(1)}" text-anchor="end">${kcal(v)}</text>`;
+  }
+  const larg = Math.max(1, bw * (n > 60 ? 0.85 : 0.7));
+  const barras = dias.filter(x => x.v > 0).map(x => {
+    const y = Y(x.v), alt = Y(0) - y;
+    return `<rect class="bar ${x.v > x.m ? 'acima' : ''}" x="${(Xc(x.d) - larg / 2).toFixed(2)}" y="${y.toFixed(1)}" width="${larg.toFixed(2)}" height="${Math.max(0.5, alt).toFixed(1)}" rx="${Math.min(3, larg / 3).toFixed(1)}"><title>${fDiaMes(x.d)}: ${kcal(x.v)} de ${kcal(x.m)} kcal</title></rect>`;
+  }).join('');
+  let meta = '';
+  dias.forEach((x, i) => {
+    const x0 = (L + i * bw).toFixed(1), x1 = (L + (i + 1) * bw).toFixed(1), y = Y(x.m).toFixed(1);
+    meta += (i === 0 ? `M${x0} ${y}` : `V${y}`) + `H${x1}`;
+  });
+  const reg = dias.filter(x => x.v > 0), acima = reg.filter(x => x.v > x.m).length;
+  return `<svg class="graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Calorias por dia de ${fDiaMes(ini)} a ${fDiaMes(fim)}. ${reg.length} dias com registro, ${acima} acima da meta.">
+    ${grade}${eixoX(ini, fim, d => n === 1 ? Xc(d) : L + diffDias(ini, d) / (n - 1) * (W - L - R))}
+    ${barras}<path class="meta" d="${meta}"/>
+  </svg>
+  <div class="legenda"><span><i style="background:var(--laranja)"></i>Dentro da meta</span><span><i style="background:var(--acima)"></i>Acima da meta</span><span><i style="background:repeating-linear-gradient(90deg,var(--texto) 0 4px,transparent 4px 7px)"></i>Meta</span></div>`;
+}
+function vGraficos(){
+  const [ini, fim] = periodo();
+  const f = [[7, '7 dias'], [30, '30 dias'], [90, '90 dias'], [0, 'Tudo']];
+  return `${vResumo()}
+  <div class="filtros" role="group" aria-label="Período dos gráficos">
+    ${f.map(([v, t]) => `<button type="button" data-acao="filtro" data-v="${v}" data-foco="f-${v}" aria-pressed="${ui.filtro === v}">${t}</button>`).join('')}
+  </div>
+  <section class="card" aria-labelledby="g-peso"><h2 id="g-peso">Peso</h2>${svgPeso(ini, fim)}</section>
+  <section class="card" aria-labelledby="g-cal"><h2 id="g-cal">Calorias por dia</h2>${svgCalorias(ini, fim)}</section>`;
+}
+
+function blocoConfirma(tipo, msg, rotulo){
+  if (ui.confirmar !== tipo) return '';
+  return `<div class="confirma" role="alertdialog" aria-labelledby="c-${tipo}">
+    <p id="c-${tipo}">${msg}</p>
+    <div class="botoes">
+      <button type="button" class="btn perigo" data-acao="confirmar-sim" data-foco="c-sim">${rotulo}</button>
+      <button type="button" class="btn sec" data-acao="confirmar-nao" data-foco="c-nao">Cancelar</button>
+    </div></div>`;
+}
+function vAjustes(){
+  const fr = [...S.alimentosFrequentes].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  const nDias = Object.keys(S.dias).length;
+  return `
+  <section class="card" aria-labelledby="a-meta">
+    <h2 id="a-meta">Meta diária</h2>
+    <form class="form-linha" data-form="meta-ajuste">
+      <label>Calorias por dia<input id="meta-aj" type="text" inputmode="numeric" maxlength="5" value="${S.meta}"></label>
+      <button type="submit" class="btn" data-foco="salvar-meta-aj">Salvar meta</button>
+    </form>
+    <p class="nota">Vale para hoje e os próximos dias. Dias passados mantêm a meta da época.</p>
+  </section>
+
+  <section class="card" aria-labelledby="a-freq">
+    <h2 id="a-freq">Alimentos frequentes</h2>
+    ${fr.length ? `<ul class="freq-lista">${fr.map(f => `<li><span class="n">${esc(f.nome)} <span class="suave">· ${kcal(f.kcal)} kcal</span></span>
+      <button type="button" class="link" data-acao="excluir-freq" data-id="${esc(f.id)}" aria-label="Excluir ${esc(f.nome)} dos frequentes">Excluir</button></li>`).join('')}</ul>`
+      : '<p class="vazio">Nenhum alimento salvo ainda.</p>'}
+    <form data-form="novo-freq" style="display:grid;gap:10px">
+      <div class="duas">
+        <label>Nome<input id="nf-nome" type="text" maxlength="60" autocomplete="off"></label>
+        <label>Calorias por porção<input id="nf-kcal" type="text" inputmode="numeric" maxlength="5" autocomplete="off"></label>
+      </div>
+      <button type="submit" class="btn sec" data-foco="nf-salvar">Salvar alimento</button>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="a-dados">
+    <h2 id="a-dados">Dados</h2>
+    <p class="nota" style="margin:0 0 12px">Seus dados ficam só neste aparelho. ${nDias} dia${nDias === 1 ? '' : 's'} registrado${nDias === 1 ? '' : 's'}.</p>
+    <div class="botoes">
+      <button type="button" class="btn sec" data-acao="exportar" data-foco="exportar">Exportar JSON</button>
+      <button type="button" class="btn sec" data-acao="importar" data-foco="importar">Importar JSON</button>
+    </div>
+    ${blocoConfirma('importar', ui.importado ? `Substituir os dados atuais pelo backup (${Object.keys(ui.importado.dias).length} dias)?` : '', 'Substituir dados')}
+    <div class="botoes" style="margin-top:8px">
+      <button type="button" class="btn sec" data-acao="pedir" data-tipo="exemplo" data-foco="exemplo">Carregar exemplo</button>
+      <button type="button" class="btn perigo" data-acao="pedir" data-tipo="apagar" data-foco="apagar">Apagar tudo</button>
+    </div>
+    ${blocoConfirma('exemplo', 'Carregar 90 dias de exemplo? Isso substitui os dados atuais.', 'Carregar exemplo')}
+    ${blocoConfirma('apagar', 'Apagar todos os dados deste aparelho? Não dá para desfazer. Exporte um backup antes, se quiser.', 'Apagar tudo')}
+  </section>
+  <p class="nota" style="text-align:center">Mizan · funciona offline</p>`;
+}
+
+/* ================= Folha de alimento ================= */
+const dlgA = $('#dlg-alimento'), dlgM = $('#dlg-meta');
+
+function abrirAlimento(ref, id){
+  const item = id ? S.dias[ui.data]?.refeicoes[ref]?.find(i => i.id === id) : null;
+  ui.edit = {ref, id: item ? item.id : null};
+  $('#al-titulo').textContent = item ? 'Editar alimento' : 'Adicionar alimento';
+  $('#al-refeicao').textContent = `${NOME_REF[ref]} · ${nomeDia(ui.data)}`;
+  $('#al-nome').value = item?.nome ?? '';
+  $('#al-kcal').value = item ? String(item.kcal) : '';
+  $('#al-qtd').value = item ? nfQ.format(item.qtd) : '1';
+  $('#al-freq').checked = false;
+  $('#al-salvar').textContent = item ? 'Salvar' : 'Adicionar';
+  $('#al-excluir').hidden = !item;
+  $('#al-erro').textContent = '';
+  atualizarSugestoes(); atualizarTotal();
+  dlgA.showModal();
+  if (!item) $('#al-nome').focus();
+}
+function atualizarSugestoes(){
+  const bloco = $('#al-sug-bloco');
+  if (ui.edit?.id || !S.alimentosFrequentes.length) { bloco.hidden = true; return; }
+  const q = semAcento($('#al-nome').value.trim());
+  let lista = S.alimentosFrequentes.filter(f => !q || semAcento(f.nome).includes(q));
+  lista.sort((a, b) => (b.usos - a.usos) || a.nome.localeCompare(b.nome, 'pt-BR'));
+  lista = lista.slice(0, 6);
+  bloco.hidden = !lista.length;
+  $('#al-sug-titulo').textContent = q ? 'Encontrados · toque para adicionar' : 'Frequentes · toque para adicionar';
+  $('#al-sugestoes').innerHTML = lista.map(f => `<button type="button" class="sug" data-acao="usar-freq" data-id="${esc(f.id)}"><b>${esc(f.nome)}</b><span>${kcal(f.kcal)} kcal</span></button>`).join('');
+}
+function atualizarTotal(){
+  const k = num($('#al-kcal').value), q = num($('#al-qtd').value);
+  const t = Number.isFinite(k) && Number.isFinite(q) ? k * q : 0;
+  $('#al-total').textContent = `Total: ${kcal(Math.max(0, t))} kcal`;
+}
+function salvarFrequente(nome, k, usar){
+  const n = semAcento(nome);
+  let f = S.alimentosFrequentes.find(x => semAcento(x.nome) === n);
+  if (f) { f.kcal = k; f.nome = nome; }
+  else { f = {id: novoId(), nome, kcal: k, usos: 0}; S.alimentosFrequentes.push(f); }
+  if (usar) f.usos++;
+  return f;
+}
+function lerQtd(){
+  const q = num($('#al-qtd').value);
+  return Number.isFinite(q) && q > 0 && q <= 50 ? Math.round(q * 100) / 100 : null;
+}
+$('#f-alimento').addEventListener('submit', e => {
+  e.preventDefault();
+  const nome = $('#al-nome').value.trim().replace(/\s+/g, ' ');
+  const k = num($('#al-kcal').value), q = lerQtd();
+  const erro = $('#al-erro');
+  if (!nome) { erro.textContent = 'Informe o nome do alimento.'; $('#al-nome').focus(); return; }
+  if (!Number.isInteger(k) || k < 0 || k > 9999) { erro.textContent = 'Calorias: use um número inteiro de 0 a 9999.'; $('#al-kcal').focus(); return; }
+  if (q == null) { erro.textContent = 'Porções: use um número maior que zero (ex.: 1 ou 1,5).'; $('#al-qtd').focus(); return; }
+  const {ref, id} = ui.edit;
+  const dia = garantirDia(ui.data);
+  if (id) {
+    const it = dia.refeicoes[ref].find(i => i.id === id);
+    if (it) Object.assign(it, {nome, kcal: k, qtd: q});
+  } else {
+    dia.refeicoes[ref].push({id: novoId(), nome, kcal: k, qtd: q});
+    const f = S.alimentosFrequentes.find(x => semAcento(x.nome) === semAcento(nome));
+    if (f) f.usos++;
+  }
+  if ($('#al-freq').checked) salvarFrequente(nome, k, false);
+  salvar(); dlgA.close(); render();
+  aviso(id ? 'Alimento atualizado.' : `${nome} adicionado.`);
+  $(`[data-foco="add-${ref}"]`)?.focus();
+});
+$('#al-nome').addEventListener('input', atualizarSugestoes);
+$('#al-kcal').addEventListener('input', atualizarTotal);
+$('#al-qtd').addEventListener('input', atualizarTotal);
+
+/* ================= Meta ================= */
+function abrirMeta(){
+  const h = hoje();
+  $('#meta-in').value = String(metaDia(ui.data));
+  $('#meta-sub').textContent = ui.data >= h ? 'Vale para hoje e os próximos dias.' : `Vale só para ${nomeDia(ui.data).toLowerCase()}, ${fDiaMes(ui.data)}.`;
+  $('#meta-erro').textContent = '';
+  dlgM.showModal(); $('#meta-in').select();
+}
+function validarMeta(v){ return Number.isInteger(v) && v >= 500 && v <= 10000; }
+function aplicarMetaGlobal(v){
+  S.meta = v;
+  const h = hoje();
+  if (S.dias[h]) S.dias[h].meta = v;
+}
+$('#f-meta').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = num($('#meta-in').value);
+  if (!validarMeta(v)) { $('#meta-erro').textContent = 'Use um número inteiro entre 500 e 10.000.'; return; }
+  if (ui.data >= hoje()) aplicarMetaGlobal(v);
+  else garantirDia(ui.data).meta = v;
+  salvar(); dlgM.close(); render(); aviso('Meta salva.');
+  $('[data-foco="editar-meta"]')?.focus();
+});
+
+for (const d of [dlgA, dlgM]) d.addEventListener('click', e => { if (e.target === d) d.close(); });
+
+/* ================= Ações ================= */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-acao]');
+  if (!b || b.disabled) return;
+  const a = b.dataset.acao;
+  switch (a) {
+    case 'aba':
+      ui.aba = b.dataset.aba; ui.confirmar = null;
+      if (ui.aba === 'hoje' && b.closest('.abas')) ui.data = hoje();
+      render(); window.scrollTo(0, 0); break;
+    case 'dia': {
+      const nd = addDias(ui.data, Number(b.dataset.passo));
+      if (nd <= hoje()) { ui.data = nd; render(); }
+      break;
+    }
+    case 'ir-hoje': ui.data = hoje(); render(); $('[data-foco="dia-ant"]')?.focus(); break;
+    case 'editar-meta': abrirMeta(); break;
+    case 'add-item': abrirAlimento(b.dataset.ref, null); break;
+    case 'editar-item': abrirAlimento(b.dataset.ref, b.dataset.id); break;
+    case 'fechar': b.closest('dialog')?.close(); break;
+    case 'qtd': {
+      const q = num($('#al-qtd').value);
+      const nv = Math.max(0.5, Math.min(50, (Number.isFinite(q) ? q : 1) + Number(b.dataset.passo)));
+      $('#al-qtd').value = nfQ.format(Math.round(nv * 100) / 100); atualizarTotal(); break;
+    }
+    case 'usar-freq': {
+      const f = S.alimentosFrequentes.find(x => x.id === b.dataset.id);
+      if (!f) break;
+      const q = lerQtd() ?? 1;
+      const ref = ui.edit.ref;
+      garantirDia(ui.data).refeicoes[ref].push({id: novoId(), nome: f.nome, kcal: f.kcal, qtd: q});
+      f.usos++;
+      salvar(); dlgA.close(); render(); aviso(`${f.nome} adicionado.`);
+      $(`[data-foco="add-${ref}"]`)?.focus();
+      break;
+    }
+    case 'excluir-item': {
+      const {ref, id} = ui.edit || {};
+      const dia = S.dias[ui.data];
+      if (dia && id) {
+        dia.refeicoes[ref] = dia.refeicoes[ref].filter(i => i.id !== id);
+        limparDia(ui.data); salvar();
+      }
+      dlgA.close(); render(); aviso('Item excluído.');
+      $(`[data-foco="add-${ref}"]`)?.focus();
+      break;
+    }
+    case 'remover-peso': {
+      const dia = S.dias[ui.data];
+      if (dia) { dia.peso = null; limparDia(ui.data); salvar(); }
+      render(); aviso('Peso removido.'); $('#peso-in')?.focus(); break;
+    }
+    case 'abrir-dia': ui.data = b.dataset.data; ui.aba = 'hoje'; render(); window.scrollTo(0, 0); $('[data-foco="dia-ant"]')?.focus(); break;
+    case 'mais-hist': ui.histLimite += 60; render(); break;
+    case 'filtro': ui.filtro = Number(b.dataset.v); render(); break;
+    case 'excluir-freq':
+      S.alimentosFrequentes = S.alimentosFrequentes.filter(f => f.id !== b.dataset.id);
+      salvar(); render(); aviso('Alimento removido dos frequentes.'); break;
+    case 'exportar': exportar(); break;
+    case 'importar': $('#arquivo').value = ''; $('#arquivo').click(); break;
+    case 'pedir':
+      if (b.dataset.tipo === 'exemplo' && !Object.keys(S.dias).length) { carregarExemplo(); break; }
+      ui.confirmar = b.dataset.tipo; render(); $('[data-foco="c-nao"]')?.focus(); break;
+    case 'confirmar-nao': {
+      const t = ui.confirmar; ui.confirmar = null; ui.importado = null; render();
+      $(`[data-foco="${t === 'apagar' ? 'apagar' : t === 'exemplo' ? 'exemplo' : 'importar'}"]`)?.focus(); break;
+    }
+    case 'confirmar-sim': {
+      const t = ui.confirmar; ui.confirmar = null;
+      if (t === 'apagar') { S = estadoVazio(); salvar(); ui.data = hoje(); render(); aviso('Todos os dados foram apagados.'); }
+      else if (t === 'exemplo') carregarExemplo();
+      else if (t === 'importar' && ui.importado) {
+        S = ui.importado; ui.importado = null; salvar(); render();
+        aviso(`Backup importado: ${Object.keys(S.dias).length} dias.`);
+      }
+      $('[data-foco="exportar"]')?.focus();
+      break;
+    }
+  }
+});
+
+document.addEventListener('submit', e => {
+  const f = e.target.dataset.form;
+  if (!f) return;
+  e.preventDefault();
+  if (f === 'peso') {
+    const v = num($('#peso-in').value);
+    if (!Number.isFinite(v) || v < 20 || v > 400) { aviso('Peso inválido. Use kg, ex.: 78,4'); $('#peso-in').focus(); return; }
+    garantirDia(ui.data).peso = Math.round(v * 10) / 10;
+    salvar(); render(); aviso('Peso salvo.');
+  } else if (f === 'meta-ajuste') {
+    const v = num($('#meta-aj').value);
+    if (!validarMeta(v)) { aviso('Meta: use um número entre 500 e 10.000.'); $('#meta-aj').focus(); return; }
+    aplicarMetaGlobal(v); salvar(); render(); aviso('Meta salva.');
+  } else if (f === 'novo-freq') {
+    const nome = $('#nf-nome').value.trim().replace(/\s+/g, ' ');
+    const k = num($('#nf-kcal').value);
+    if (!nome) { aviso('Informe o nome do alimento.'); $('#nf-nome').focus(); return; }
+    if (!Number.isInteger(k) || k < 0 || k > 9999) { aviso('Calorias: use um número inteiro de 0 a 9999.'); $('#nf-kcal').focus(); return; }
+    salvarFrequente(nome, k, false); salvar(); render(); aviso('Alimento salvo.');
+    $('#nf-nome')?.focus();
+  }
+});
+
+/* ================= Backup ================= */
+function exportar(){
+  const dados = {app: 'mizan', versao: 1, exportadoEm: new Date().toISOString(), ...S};
+  const blob = new Blob([JSON.stringify(dados, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `mizan-backup-${hoje()}.json`;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  aviso('Backup exportado.');
+}
+$('#arquivo').addEventListener('change', async e => {
+  const arq = e.target.files?.[0];
+  if (!arq) return;
+  try {
+    if (arq.size > 20 * 1024 * 1024) throw new Error('grande');
+    ui.importado = normalizar(JSON.parse(await arq.text()));
+    ui.confirmar = 'importar'; render(); $('[data-foco="c-nao"]')?.focus();
+  } catch (err) {
+    console.warn(err); ui.importado = null;
+    aviso('Arquivo inválido. Use um backup JSON do Mizan.');
+  }
+});
+
+/* ================= Exemplo ================= */
+function carregarExemplo(){
+  let semente = 20261221;
+  const rnd = () => (semente = (semente * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const comidas = {
+    cafe: [['Pão francês', 135], ['Café com leite', 90], ['Tapioca com queijo', 250], ['Mamão', 55], ['Ovo mexido', 90], ['Iogurte natural', 100], ['Cuscuz', 160]],
+    almoco: [['Arroz branco', 130], ['Feijão carioca', 95], ['Frango grelhado', 165], ['Salada verde', 30], ['Bife de patinho', 220], ['Farofa', 110], ['Purê de batata', 120]],
+    lanche: [['Banana', 90], ['Castanhas', 160], ['Pão de queijo', 120], ['Maçã', 70], ['Vitamina de frutas', 180]],
+    jantar: [['Sopa de legumes', 180], ['Omelete', 210], ['Arroz integral', 125], ['Peixe assado', 190], ['Salada verde', 30], ['Pizza (fatia)', 280]],
+    ceia: [['Chá', 5], ['Leite morno', 110], ['Biscoito de arroz', 60]]
+  };
+  const h = hoje(), r = estadoVazio();
+  r.meta = 1800;
+  for (let i = 89; i >= 0; i--) {
+    const d = addDias(h, -i), dia = diaVazio();
+    dia.meta = i > 45 ? 2000 : 1800;
+    for (const [rk] of REFEICOES) {
+      if (rk === 'ceia' && rnd() < 0.6) continue;
+      if (rk === 'lanche' && rnd() < 0.2) continue;
+      if (i === 0 && rk !== 'cafe' && rk !== 'almoco') continue;
+      const grande = rk === 'almoco' || rk === 'jantar';
+      const qtdItens = grande ? 2 + Math.floor(rnd() * 2) : 1 + Math.floor(rnd() * 2);
+      const usados = new Set();
+      for (let j = 0; j < qtdItens; j++) {
+        const [nome, k] = pick(comidas[rk]);
+        if (usados.has(nome)) continue;
+        usados.add(nome);
+        const qtd = nome === 'Pizza (fatia)' ? 2 + Math.floor(rnd() * 2) : grande ? pick([1, 1.5, 2, 2]) : pick([1, 1, 2]);
+        dia.refeicoes[rk].push({id: novoId(), nome, kcal: k, qtd});
+      }
+    }
+    if (i > 0 && rnd() > 0.15) {
+      const base = 84.6 - 0.055 * (89 - i);
+      dia.peso = Math.round((base + (rnd() - 0.5) * 0.9) * 10) / 10;
+    }
+    if (temDados(dia)) r.dias[d] = dia;
+  }
+  r.alimentosFrequentes = [['Arroz branco', 130, 9], ['Feijão carioca', 95, 8], ['Frango grelhado', 165, 6], ['Pão francês', 135, 7], ['Banana', 90, 5], ['Café com leite', 90, 6], ['Salada verde', 30, 4]]
+    .map(([nome, k, usos]) => ({id: novoId(), nome, kcal: k, usos}));
+  S = r; salvar(); ui.data = h; ui.confirmar = null; render();
+  aviso('Exemplo carregado. Veja Histórico e Gráficos.');
+}
+
+/* ================= Inicialização ================= */
+let diaAberto = hoje();
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  const h = hoje();
+  if (h !== diaAberto) { if (ui.data === diaAberto) ui.data = h; diaAberto = h; render(); }
+});
+window.addEventListener('storage', e => { if (e.key === CHAVE) { S = carregar(); render(); } });
+render();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW:', err)));
+}
+</script>
+</body>
+</html>
