@@ -9,6 +9,7 @@ index.html                    app completo (HTML, CSS e JS)
 manifest.json                 dados para instalar na tela inicial
 sw.js                         service worker (offline)
 icons/                        ícones SVG e PNG
+fonts/                        IBM Plex Sans (licença OFL), servida localmente para funcionar offline
 .github/workflows/pages.yml   publicação automática no GitHub Pages
 ```
 
