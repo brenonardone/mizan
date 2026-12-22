@@ -194,13 +194,68 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .balanca .fiel-rot{position:absolute; top:14px; transform:translateX(-50%); font-size:var(--fs-2xs); color:var(--ink-3); white-space:nowrap}
 .equacao{display:flex; align-items:baseline; gap:var(--s2); font-size:var(--fs-sm); color:var(--ink-2); flex-wrap:wrap}
 .equacao b{font-weight:var(--fw-semibold); color:var(--ink)}
+.rd-rodape .btn-link{white-space:nowrap}
 .equacao .op{color:var(--ink-3)}
-.rd-rodape{display:flex; justify-content:space-between; align-items:center; gap:var(--s3); margin-top:var(--s3); font-size:var(--fs-sm); color:var(--ink-2)}
+.rd-rodape{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--s1) var(--s3); margin-top:var(--s3); font-size:var(--fs-sm); color:var(--ink-2)}
 .tendencia{font-size:var(--fs-sm); color:var(--ink-2); margin-top:var(--s3)}
 .tendencia b{font-weight:var(--fw-semibold); color:var(--ink)}
 .linha-add.sec{color:var(--ink-2); font-weight:var(--fw-medium)}
 .linha-add.sec:hover{color:var(--ink)}
 .linha-add .t-3{font-weight:var(--fw-regular)}
+.cab-dir{display:flex; align-items:baseline; gap:var(--s3); font-size:var(--fs-sm)}
+.ref-cab .btn-link{min-height:28px; padding:0}
+.ref-dica{padding:var(--s2) var(--s4) var(--s3)}
+.refeicao .confirma{margin:var(--s2) 0}
+.lista-vazia{padding:var(--s1) var(--s4) var(--s3); color:var(--ink-2); font-size:var(--fs-sm)}
+.painel-lista > .lista-vazia + .linha-add,.painel-lista > .refeicao + .linha-add,.painel-lista > .exercicio + .linha-add{border-top:1px solid var(--line-soft)}
+
+/* ---------- Treino ---------- */
+.exercicio{padding:var(--s3) 0 var(--s1)}
+.exercicio + .exercicio{border-top:1px solid var(--line-soft)}
+.ex-cab{display:flex; justify-content:space-between; align-items:flex-start; gap:var(--s3); padding:var(--s1) var(--s2) var(--s1) var(--s4)}
+.ex-cab h3{font-size:var(--fs-base); font-weight:var(--fw-semibold); overflow-wrap:anywhere}
+.ex-cab .det{font-size:var(--fs-sm); color:var(--ink-3)}
+.ex-cab .icon-btn{width:40px; height:40px; margin-top:-6px}
+.exercicio .confirma{margin:var(--s2) 0}
+.series{padding:0 var(--s2) var(--s1) var(--s4)}
+.serie-cab,.serie{display:grid; grid-template-columns:40px 1fr 1fr 40px; gap:var(--s2); align-items:center}
+.series.tempo .serie-cab,.series.tempo .serie{grid-template-columns:40px 1fr 40px}
+.serie-cab{height:28px; font-size:var(--fs-xs); font-weight:var(--fw-medium); color:var(--ink-3); letter-spacing:var(--tracking-label)}
+.serie-cab span:not(:first-child){text-align:center}
+.serie{min-height:48px}
+.serie .n{font-size:var(--fs-sm); font-weight:var(--fw-semibold); color:var(--ink-2); padding-left:var(--s1)}
+.serie input{height:40px; text-align:center; font-weight:var(--fw-semibold); padding:0 var(--s2)}
+.serie .icon-btn{width:40px; height:40px; color:var(--ink-3)}
+.serie.dur{grid-template-columns:1fr 140px; padding:0 var(--s4) var(--s3)}
+.serie.dur label{font-size:var(--fs-sm); color:var(--ink-2); font-weight:var(--fw-medium)}
+.serie.dur input{text-align:left}
+.programado{display:grid; gap:var(--s4)}
+.prog-linha{display:flex; justify-content:space-between; align-items:center; gap:var(--s3) var(--s4); flex-wrap:wrap}
+.prog-linha h2{font-size:var(--fs-md); font-weight:var(--fw-semibold); margin-top:2px}
+.prog-linha p.t-2{font-size:var(--fs-sm)}
+.treino-resumo{display:flex; justify-content:space-between; align-items:center; gap:var(--s3); flex-wrap:wrap; font-size:var(--fs-sm)}
+/* No celular, a coluna lateral se desfaz e a ordem segue o uso: exercícios antes de relógio e rotinas */
+.treino-grid > .hoje-lateral{display:contents}
+.o-prog{order:1} .o-stats{order:2} .o-ex{order:3} .o-rel{order:4} .o-rot{order:5}
+.criar-tipos{display:flex; gap:var(--s2); flex-wrap:wrap}
+.sug.sug-ex > span:last-child{color:var(--ink-2); font-weight:var(--fw-medium); font-size:var(--fs-sm)}
+.sug.sug-ex > span:first-child{display:grid; color:var(--ink); font-weight:var(--fw-regular); font-size:var(--fs-base); white-space:normal; text-align:left}
+.sug.sug-ex > span:first-child small{display:block; margin:0}
+.ref-cab .btn-link.t-over{color:var(--over); text-decoration-color:color-mix(in srgb,var(--over) 45%,transparent)}
+fieldset{border:0; margin:0; padding:0; min-width:0}
+.dias-semana{display:grid; grid-template-columns:repeat(7,1fr); gap:var(--s1); margin-top:6px}
+.dia-tog{position:relative; display:block}
+.dia-tog input{position:absolute; inset:0; opacity:0; margin:0; cursor:pointer}
+.dia-tog span{display:grid; place-items:center; height:40px; border:1px solid var(--line); border-radius:var(--r-md); font-size:var(--fs-sm); font-weight:var(--fw-semibold); color:var(--ink-2)}
+.dia-tog input:checked + span{background:var(--ink); border-color:var(--ink); color:var(--bg)}
+.dia-tog input:focus-visible + span{box-shadow:var(--focus)}
+/* Chave liga/desliga: controle padrão de preferência binária */
+.chave{appearance:none; -webkit-appearance:none; flex:none; width:44px; height:26px; margin:0; border-radius:13px; border:1px solid var(--line); background:var(--track); position:relative; cursor:pointer}
+.chave::after{content:""; position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%; background:var(--surface); box-shadow:var(--sh-raised)}
+.chave:checked{background:var(--positive); border-color:var(--positive)}
+.chave:checked::after{transform:translateX(18px)}
+.chave:focus-visible{box-shadow:var(--focus)}
+.ajuste.com-chave{grid-template-columns:1fr auto; align-items:center}
 
 .peso-form{display:flex; gap:var(--s2)}
 .peso-form .campo-sufixo{flex:1}
@@ -271,6 +326,7 @@ li + li > .tabela-linha{border-top:1px solid var(--line-soft)}
 .graf .media{fill:none; stroke:var(--positive); stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round}
 .graf .bar{fill:var(--accent); fill-opacity:.55}
 .graf .bar.acima{fill:var(--over); fill-opacity:1}
+.graf .bar-treino{fill:var(--positive)}
 .graf .meta{fill:none; stroke:var(--ink-2); stroke-width:1.25; stroke-dasharray:4 3}
 .legenda{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s4); font-size:var(--fs-xs); color:var(--ink-2)}
 .legenda i{display:inline-block; width:12px; height:3px; border-radius:2px; vertical-align:middle; margin-right:6px}
@@ -319,7 +375,7 @@ li + li > .tabela-linha{border-top:1px solid var(--line-soft)}
   -webkit-backdrop-filter:saturate(1.2) blur(8px); backdrop-filter:saturate(1.2) blur(8px);
 }
 .marca,.abas-rodape{display:none}
-.abas-itens{max-width:var(--w-content); margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr)}
+.abas-itens{max-width:var(--w-content); margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr)}
 .abas-itens button{
   height:var(--h-tabbar); border:0; background:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
   font-size:var(--fs-2xs); font-weight:var(--fw-medium); color:var(--ink-3); position:relative; touch-action:manipulation;
@@ -382,9 +438,10 @@ dialog form{display:grid}
 
 /* ---------- Movimento (só quando permitido) ---------- */
 @media (prefers-reduced-motion: no-preference){
-  .btn,.icon-btn,.linha,.linha-add,.tabela-linha,.sug,.segmentado button,.abas-itens button,input,select{
+  .btn,.icon-btn,.linha,.linha-add,.tabela-linha,.sug,.segmentado button,.abas-itens button,input,select,.dia-tog span{
     transition:background-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease),transform var(--t-fast) var(--ease);
   }
+  .chave::after{transition:transform var(--t-fast) var(--ease)}
   .balanca .cheio,.balanca .excesso,.balanca .fiel,.balanca .fiel-rot{transition:width 400ms var(--ease),left 400ms var(--ease)}
   #toast{transition:opacity var(--t-base) var(--ease),transform var(--t-base) var(--ease)}
   #vista.entrar{animation:entrar var(--t-base) var(--ease)}
@@ -436,6 +493,15 @@ dialog form{display:grid}
   .hoje-lateral{position:sticky; top:var(--s10)}
   .graf-grid{display:grid; grid-template-columns:1fr 1fr; gap:var(--s4)}
   .graf-grid > .painel{margin:0}
+  .treino-grid > .hoje-lateral{display:grid}
+  .hoje-lateral .ajuste{grid-template-columns:1fr; gap:var(--s3)}
+  .hoje-lateral .ajuste-ctl{min-width:0}
+  .treino-grid .serie-cab,.treino-grid .serie{grid-template-columns:40px minmax(0,180px) minmax(0,180px) 40px; justify-content:start}
+  .treino-grid .series.tempo .serie-cab,.treino-grid .series.tempo .serie{grid-template-columns:40px minmax(0,180px) 40px}
+  .hoje-lateral .stats{grid-template-columns:1fr 1fr}
+  .hoje-lateral .stat{border:0!important}
+  .hoje-lateral .stat:nth-child(odd){border-right:1px solid var(--line-soft)!important}
+  .hoje-lateral .stat:nth-child(n+3){border-top:1px solid var(--line-soft)!important}
   #toast{bottom:var(--s6)}
 }
 @media (max-width:380px){
@@ -455,6 +521,8 @@ dialog form{display:grid}
     <symbol id="i-dir" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
     <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
     <symbol id="i-rep" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3L19.5 9"/><path d="M19.5 4.5V9H15"/><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3L4.5 15"/><path d="M4.5 19.5V15H9"/></symbol>
+    <symbol id="i-treino" viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></symbol>
+    <symbol id="i-cima" viewBox="0 0 24 24"><path d="M6.5 14.5l5.5-5.5 5.5 5.5"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
     <symbol id="i-balanca" viewBox="0 0 24 24"><path d="M12 4v15M6 7h12M4.5 14l1.5-7 1.5 7M16.5 14l1.5-7 1.5 7M8.5 19.5h7"/><path d="M4 14a2 1.5 0 0 0 4 0M16 14a2 1.5 0 0 0 4 0"/></symbol>
   </defs>
@@ -467,6 +535,7 @@ dialog form{display:grid}
   </div>
   <div class="abas-itens">
     <button type="button" data-acao="aba" data-aba="hoje" data-foco="aba-hoje"><svg class="i" aria-hidden="true"><use href="#i-hoje"/></svg><span>Hoje</span></button>
+    <button type="button" data-acao="aba" data-aba="treino" data-foco="aba-treino"><svg class="i" aria-hidden="true"><use href="#i-treino"/></svg><span>Treino</span></button>
     <button type="button" data-acao="aba" data-aba="historico" data-foco="aba-historico"><svg class="i" aria-hidden="true"><use href="#i-hist"/></svg><span>Histórico</span></button>
     <button type="button" data-acao="aba" data-aba="graficos" data-foco="aba-graficos"><svg class="i" aria-hidden="true"><use href="#i-graf"/></svg><span>Gráficos</span></button>
     <button type="button" data-acao="aba" data-aba="ajustes" data-foco="aba-ajustes"><svg class="i" aria-hidden="true"><use href="#i-ajus"/></svg><span>Ajustes</span></button>
@@ -557,6 +626,89 @@ dialog form{display:grid}
   </form>
 </dialog>
 
+<dialog id="dlg-ref" aria-labelledby="ref-titulo">
+  <form id="f-ref" novalidate>
+    <header class="dlg-cab">
+      <div>
+        <h2 id="ref-titulo">Adicionar refeição</h2>
+        <p class="dlg-sub" id="ref-sub"></p>
+      </div>
+      <button type="button" class="icon-btn" data-acao="fechar" aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="dlg-corpo">
+      <div id="ref-opcoes"></div>
+      <label class="campo"><span>Nova refeição</span>
+        <input id="ref-nome" type="text" autocomplete="off" maxlength="40" placeholder="Ex.: Pré-treino">
+      </label>
+      <label class="check"><input type="checkbox" id="ref-todos"> Incluir em todos os dias</label>
+      <p class="erro" id="ref-erro" role="alert"></p>
+    </div>
+    <footer class="dlg-rodape">
+      <span class="espaco"></span>
+      <button type="button" class="btn btn-secondary" data-acao="fechar">Cancelar</button>
+      <button type="submit" class="btn btn-primary">Adicionar</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="dlg-ex" aria-labelledby="ex-titulo">
+  <form id="f-ex" novalidate>
+    <header class="dlg-cab">
+      <div>
+        <h2 id="ex-titulo">Adicionar exercício</h2>
+        <p class="dlg-sub" id="ex-sub"></p>
+      </div>
+      <button type="button" class="icon-btn" data-acao="fechar" aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="dlg-corpo">
+      <label class="campo"><span>Exercício</span>
+        <input id="ex-busca" type="search" autocomplete="off" maxlength="60" placeholder="Ex.: supino, corrida, prancha" enterkeyhint="search">
+      </label>
+      <div id="ex-lista" class="pilha"></div>
+    </div>
+    <footer class="dlg-rodape">
+      <span class="espaco"></span>
+      <button type="button" class="btn btn-secondary" data-acao="fechar">Cancelar</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="dlg-rot" aria-labelledby="rot-titulo">
+  <form id="f-rot" novalidate>
+    <header class="dlg-cab">
+      <div>
+        <h2 id="rot-titulo">Salvar como rotina</h2>
+        <p class="dlg-sub" id="rot-sub"></p>
+      </div>
+      <button type="button" class="icon-btn" data-acao="fechar" aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="dlg-corpo">
+      <label class="campo"><span>Nome</span>
+        <input id="rot-nome" type="text" autocomplete="off" maxlength="40" placeholder="Ex.: Treino A">
+      </label>
+      <fieldset>
+        <legend class="campo-rotulo">Dias da semana</legend>
+        <div class="dias-semana" id="rot-dias">
+          <label class="dia-tog"><input type="checkbox" value="0" aria-label="Domingo"><span aria-hidden="true">D</span></label>
+          <label class="dia-tog"><input type="checkbox" value="1" aria-label="Segunda"><span aria-hidden="true">S</span></label>
+          <label class="dia-tog"><input type="checkbox" value="2" aria-label="Terça"><span aria-hidden="true">T</span></label>
+          <label class="dia-tog"><input type="checkbox" value="3" aria-label="Quarta"><span aria-hidden="true">Q</span></label>
+          <label class="dia-tog"><input type="checkbox" value="4" aria-label="Quinta"><span aria-hidden="true">Q</span></label>
+          <label class="dia-tog"><input type="checkbox" value="5" aria-label="Sexta"><span aria-hidden="true">S</span></label>
+          <label class="dia-tog"><input type="checkbox" value="6" aria-label="Sábado"><span aria-hidden="true">S</span></label>
+        </div>
+      </fieldset>
+      <p class="dica" id="rot-dica">Nos dias marcados, o app sugere registrar esta rotina.</p>
+      <p class="erro" id="rot-erro" role="alert"></p>
+    </div>
+    <footer class="dlg-rodape">
+      <span class="espaco"></span>
+      <button type="button" class="btn btn-secondary" data-acao="fechar">Cancelar</button>
+      <button type="submit" class="btn btn-primary">Salvar rotina</button>
+    </footer>
+  </form>
+</dialog>
+
 <input type="file" id="arquivo" accept="application/json,.json" hidden>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -565,7 +717,8 @@ dialog form{display:grid}
 /* ================= Constantes e utilidades ================= */
 const CHAVE = 'mizan:v1';
 const REFEICOES = [['cafe','Café da manhã'],['almoco','Almoço'],['lanche','Lanche'],['jantar','Jantar'],['ceia','Ceia']];
-const NOME_REF = Object.fromEntries(REFEICOES);
+const REF_PADRAO = REFEICOES.map(([k]) => k);
+const DIAS_SEM = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const $ = (s, el = document) => el.querySelector(s);
 const nf0 = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 0});
 const nf1 = new Intl.NumberFormat('pt-BR', {minimumFractionDigits: 1, maximumFractionDigits: 1});
@@ -774,9 +927,84 @@ function buscarTabela(q, max = 8){
     .slice(0, max);
 }
 
+/* ================= Exercícios =================
+   MET aproximado do Compendium of Physical Activities (2024).
+   tipo: carga (séries de repetições e kg), tempo (séries em segundos) ou duracao (minutos). */
+const EXERCICIOS = [
+  ['supino-reto', 'Supino reto', 'Peito', 'carga', 5], ['supino-inclinado', 'Supino inclinado', 'Peito', 'carga', 5],
+  ['supino-halteres', 'Supino com halteres', 'Peito', 'carga', 5], ['crucifixo', 'Crucifixo', 'Peito', 'carga', 3.5],
+  ['crossover', 'Crossover', 'Peito', 'carga', 3.5], ['flexao', 'Flexão de braço', 'Peito', 'carga', 3.8],
+  ['puxada-frente', 'Puxada na frente', 'Costas', 'carga', 5], ['remada-curvada', 'Remada curvada', 'Costas', 'carga', 5],
+  ['remada-baixa', 'Remada baixa', 'Costas', 'carga', 5], ['remada-unilateral', 'Remada unilateral', 'Costas', 'carga', 3.5],
+  ['barra-fixa', 'Barra fixa', 'Costas', 'carga', 8], ['levantamento-terra', 'Levantamento terra', 'Costas', 'carga', 6],
+  ['pulldown', 'Pulldown', 'Costas', 'carga', 3.5],
+  ['agachamento', 'Agachamento livre', 'Pernas', 'carga', 5], ['agachamento-smith', 'Agachamento no Smith', 'Pernas', 'carga', 5],
+  ['leg-press', 'Leg press', 'Pernas', 'carga', 5], ['cadeira-extensora', 'Cadeira extensora', 'Pernas', 'carga', 3.5],
+  ['mesa-flexora', 'Mesa flexora', 'Pernas', 'carga', 3.5], ['stiff', 'Stiff', 'Pernas', 'carga', 5],
+  ['afundo', 'Afundo', 'Pernas', 'carga', 5], ['bulgaro', 'Agachamento búlgaro', 'Pernas', 'carga', 5],
+  ['elevacao-pelvica', 'Elevação pélvica', 'Pernas', 'carga', 5], ['cadeira-abdutora', 'Cadeira abdutora', 'Pernas', 'carga', 3.5],
+  ['panturrilha', 'Panturrilha em pé', 'Pernas', 'carga', 3.5],
+  ['desenvolvimento', 'Desenvolvimento', 'Ombros', 'carga', 5], ['elevacao-lateral', 'Elevação lateral', 'Ombros', 'carga', 3.5],
+  ['elevacao-frontal', 'Elevação frontal', 'Ombros', 'carga', 3.5], ['crucifixo-inverso', 'Crucifixo inverso', 'Ombros', 'carga', 3.5],
+  ['encolhimento', 'Encolhimento', 'Ombros', 'carga', 3.5],
+  ['rosca-direta', 'Rosca direta', 'Braços', 'carga', 3.5], ['rosca-alternada', 'Rosca alternada', 'Braços', 'carga', 3.5],
+  ['rosca-martelo', 'Rosca martelo', 'Braços', 'carga', 3.5], ['triceps-pulley', 'Tríceps pulley', 'Braços', 'carga', 3.5],
+  ['triceps-testa', 'Tríceps testa', 'Braços', 'carga', 3.5], ['triceps-frances', 'Tríceps francês', 'Braços', 'carga', 3.5],
+  ['mergulho', 'Mergulho nas paralelas', 'Braços', 'carga', 5],
+  ['abdominal', 'Abdominal', 'Core', 'carga', 3.8], ['abdominal-infra', 'Abdominal infra', 'Core', 'carga', 3.8],
+  ['prancha', 'Prancha', 'Core', 'tempo', 3.8], ['prancha-lateral', 'Prancha lateral', 'Core', 'tempo', 3.8],
+  ['burpee', 'Burpee', 'Funcional', 'carga', 8], ['kettlebell', 'Kettlebell swing', 'Funcional', 'carga', 9.8],
+  ['polichinelo', 'Polichinelo', 'Funcional', 'tempo', 7.5], ['funcional', 'Treino funcional', 'Funcional', 'duracao', 8],
+  ['caminhada', 'Caminhada', 'Cardio', 'duracao', 3.5], ['caminhada-rapida', 'Caminhada rápida', 'Cardio', 'duracao', 4.3],
+  ['esteira-inclinada', 'Esteira inclinada', 'Cardio', 'duracao', 6], ['corrida-leve', 'Corrida leve (8 km/h)', 'Cardio', 'duracao', 8.3],
+  ['corrida', 'Corrida (10 km/h)', 'Cardio', 'duracao', 9.8], ['bike-ergometrica', 'Bicicleta ergométrica', 'Cardio', 'duracao', 6.8],
+  ['bike', 'Pedalar na rua', 'Cardio', 'duracao', 7.5], ['spinning', 'Spinning', 'Cardio', 'duracao', 8.5],
+  ['eliptico', 'Elíptico', 'Cardio', 'duracao', 5], ['escada', 'Simulador de escada', 'Cardio', 'duracao', 9],
+  ['remo', 'Remo ergômetro', 'Cardio', 'duracao', 7], ['natacao', 'Natação', 'Cardio', 'duracao', 5.8],
+  ['pular-corda', 'Pular corda', 'Cardio', 'duracao', 11], ['hiit', 'HIIT', 'Cardio', 'duracao', 8],
+  ['futebol', 'Futebol', 'Esportes', 'duracao', 7], ['volei', 'Vôlei', 'Esportes', 'duracao', 4],
+  ['basquete', 'Basquete', 'Esportes', 'duracao', 6.5], ['tenis', 'Tênis', 'Esportes', 'duracao', 7.3],
+  ['beach-tennis', 'Beach tennis', 'Esportes', 'duracao', 6], ['luta', 'Luta (muay thai, boxe)', 'Esportes', 'duracao', 7.3],
+  ['danca', 'Dança', 'Esportes', 'duracao', 5],
+  ['yoga', 'Yoga', 'Mobilidade', 'duracao', 2.5], ['pilates', 'Pilates', 'Mobilidade', 'duracao', 3],
+  ['alongamento', 'Alongamento', 'Mobilidade', 'duracao', 2.3]
+].map(([id, nome, grupo, tipo, met]) => ({id, nome, grupo, tipo, met}));
+const EX_ID = Object.fromEntries(EXERCICIOS.map(e => [e.id, e]));
+const GRUPOS_EX = [...new Set(EXERCICIOS.map(e => e.grupo))];
+const MET_PADRAO = {carga: 5, tempo: 3.8, duracao: 6};
+const TIPO_TXT = {carga: 'séries e carga', tempo: 'séries por tempo', duracao: 'duração'};
+const ID_OK = /^[\w-]{1,40}$/;
+const intEm = (v, min, max) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : min; };
+
+function normEx(e){
+  if (!e || typeof e !== 'object') return null;
+  const nome = String(e.nome ?? '').trim().slice(0, 60);
+  if (!nome) return null;
+  const tipo = ['carga', 'tempo', 'duracao'].includes(e.tipo) ? e.tipo : 'carga';
+  const m = Number(e.met);
+  const r = {id: String(e.id || novoId()), nome, tipo, met: Number.isFinite(m) && m >= 1 && m <= 20 ? Math.round(m * 10) / 10 : MET_PADRAO[tipo]};
+  if (typeof e.ex === 'string' && EX_ID[e.ex]) r.ex = e.ex;
+  if (tipo === 'duracao') r.min = intEm(e.min, 0, 1440);
+  else r.series = (Array.isArray(e.series) ? e.series : []).slice(0, 30).map(x => tipo === 'tempo'
+    ? {s: intEm(x?.s, 0, 3600)}
+    : {r: intEm(x?.r, 0, 999), kg: Math.min(999, Math.max(0, Math.round((Number(x?.kg) || 0) * 10) / 10))});
+  return r;
+}
+function normRotina(o){
+  if (!o || typeof o !== 'object') return null;
+  const nome = String(o.nome ?? '').trim().slice(0, 40);
+  const exercicios = (Array.isArray(o.exercicios) ? o.exercicios : []).slice(0, 40).map(normEx).filter(Boolean);
+  if (!nome || !exercicios.length) return null;
+  const dias = [...new Set((Array.isArray(o.dias) ? o.dias : []).map(Number).filter(n => Number.isInteger(n) && n >= 0 && n <= 6))].sort();
+  return {id: String(o.id || novoId()), nome, dias, exercicios};
+}
+
 /* ================= Dados ================= */
-function estadoVazio(){ return {meta: 2000, alimentosFrequentes: [], dias: {}}; }
-function diaVazio(){ return {refeicoes: Object.fromEntries(REFEICOES.map(([k]) => [k, []])), peso: null}; }
+function estadoVazio(){
+  return {meta: 2000, alimentosFrequentes: [], refeicoes: [...REF_PADRAO], nomesRef: Object.fromEntries(REFEICOES),
+    somarTreino: true, rotinas: [], dias: {}};
+}
+function diaVazio(){ return {refeicoes: {}, peso: null, treino: []}; }
 
 function normItem(i){
   if (!i || typeof i !== 'object') return null;
@@ -811,17 +1039,31 @@ function normalizar(o){
     for (const [k, v] of Object.entries(o.dias)) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !v || typeof v !== 'object') continue;
       const d = diaVazio();
-      for (const [rk] of REFEICOES) {
-        const arr = v.refeicoes?.[rk];
-        if (Array.isArray(arr)) d.refeicoes[rk] = arr.map(normItem).filter(Boolean);
+      if (v.refeicoes && typeof v.refeicoes === 'object') for (const [rk, arr] of Object.entries(v.refeicoes)) {
+        if (!ID_OK.test(rk) || !Array.isArray(arr)) continue;
+        const itens = arr.map(normItem).filter(Boolean);
+        if (itens.length) d.refeicoes[rk] = itens;
       }
+      if (Array.isArray(v.lista)) d.lista = [...new Set(v.lista.filter(x => typeof x === 'string' && ID_OK.test(x)))];
+      if (Array.isArray(v.treino)) d.treino = v.treino.slice(0, 60).map(normEx).filter(Boolean);
+      const tk = Number(v.treinoKcal);
+      if (v.treinoKcal != null && v.treinoKcal !== '' && Number.isFinite(tk) && tk >= 0 && tk <= 10000) d.treinoKcal = Math.round(tk);
       const p = Number(v.peso);
       d.peso = (v.peso != null && v.peso !== '' && Number.isFinite(p) && p > 0 && p < 1000) ? Math.round(p * 10) / 10 : null;
       const mt = Number(v.meta);
       if (v.meta != null && Number.isFinite(mt) && mt > 0) d.meta = Math.round(mt);
-      if (temDados(d)) r.dias[k] = d;
+      if (temDados(d) || d.lista) r.dias[k] = d;
     }
   }
+  if (o.nomesRef && typeof o.nomesRef === 'object')
+    for (const [id, n] of Object.entries(o.nomesRef)) if (ID_OK.test(id) && typeof n === 'string' && n.trim()) r.nomesRef[id] = n.trim().slice(0, 40);
+  if (Array.isArray(o.refeicoes)) {
+    const l = [...new Set(o.refeicoes.filter(x => typeof x === 'string' && r.nomesRef[x]))];
+    if (l.length) r.refeicoes = l;
+  }
+  for (const d of Object.values(r.dias)) for (const k of [...Object.keys(d.refeicoes), ...(d.lista ?? [])]) if (!r.nomesRef[k]) r.nomesRef[k] = 'Refeição';
+  if (typeof o.somarTreino === 'boolean') r.somarTreino = o.somarTreino;
+  if (Array.isArray(o.rotinas)) r.rotinas = o.rotinas.slice(0, 50).map(normRotina).filter(Boolean);
   return r;
 }
 function carregar(){
@@ -911,19 +1153,28 @@ async function protegerArmazenamento(){
 }
 
 
-const temDados = d => d.peso != null || REFEICOES.some(([k]) => d.refeicoes[k].length > 0);
+const temComida = d => !!d && Object.values(d.refeicoes).some(a => a.length > 0);
+const temTreino = d => !!d && (d.treino?.length > 0 || d.treinoKcal != null);
+const temDados = d => d.peso != null || temComida(d) || temTreino(d);
 const totalRef = arr => arr.reduce((s, i) => s + i.kcal * i.qtd, 0);
-const totalDia = d => d ? REFEICOES.reduce((s, [k]) => s + totalRef(d.refeicoes[k]), 0) : 0;
+const totalDia = d => d ? Object.values(d.refeicoes).reduce((s, a) => s + totalRef(a), 0) : 0;
 const metaDia = data => S.dias[data]?.meta ?? S.meta;
-const temComida = d => d && REFEICOES.some(([k]) => d.refeicoes[k].length > 0);
-const naMeta = (data) => { const d = S.dias[data]; if (!temComida(d)) return null; return totalDia(d) <= metaDia(data); };
+const itensRef = (d, k) => d?.refeicoes[k] ?? [];
+const refArr = (d, k) => (d.refeicoes[k] ??= []);
+const nomeRef = k => S.nomesRef[k] ?? 'Refeição';
+// Refeições de um dia: a lista própria do dia (se foi editada) ou a padrão, mais qualquer refeição com itens
+function listaDia(d){
+  const base = d?.lista ?? S.refeicoes;
+  const extra = d ? Object.keys(d.refeicoes).filter(k => d.refeicoes[k].length && !base.includes(k)) : [];
+  return [...base, ...extra];
+}
 function garantirDia(data){
   if (!S.dias[data]) S.dias[data] = diaVazio();
   const d = S.dias[data];
   if (d.meta == null) d.meta = S.meta;
   return d;
 }
-function limparDia(data){ const d = S.dias[data]; if (d && !temDados(d)) delete S.dias[data]; }
+function limparDia(data){ const d = S.dias[data]; if (d && !temDados(d) && !d.lista) delete S.dias[data]; }
 function pesos(){
   return Object.keys(S.dias).filter(k => S.dias[k].peso != null).sort().map(k => [k, S.dias[k].peso]);
 }
@@ -932,8 +1183,38 @@ function pesoAnterior(data){
   return ps.length ? ps[ps.length - 1] : null;
 }
 
+/* Treino: gasto líquido = (MET − 1) × peso × horas. Desconta o repouso, como as "calorias ativas" dos relógios. */
+function pesoRef(data){
+  const ps = pesos();
+  if (!ps.length) return null;
+  let r = null;
+  for (const p of ps) if (p[0] <= data) r = p[1];
+  return r ?? ps[0][1];
+}
+function minutosEx(e){
+  if (e.tipo === 'duracao') return e.min || 0;
+  if (e.tipo === 'tempo') return e.series.reduce((s, x) => s + (x.s > 0 ? (x.s + 45) / 60 : 0), 0);
+  return e.series.reduce((s, x) => s + (x.r > 0 ? (x.r * 4 + 90) / 60 : 0), 0); // ~4 s por repetição + 90 s de descanso
+}
+const kcalEx = (e, peso) => Math.max(0, e.met - 1) * peso * minutosEx(e) / 60;
+function resumoTreino(data){
+  const d = S.dias[data], exs = d?.treino ?? [];
+  const p = pesoRef(data), peso = p ?? 70;
+  let est = 0, min = 0, series = 0, volume = 0;
+  for (const e of exs) {
+    est += kcalEx(e, peso); min += minutosEx(e);
+    if (e.tipo !== 'duracao') series += e.series.filter(x => (x.r ?? x.s) > 0).length;
+    if (e.tipo === 'carga') volume += e.series.reduce((s, x) => s + x.r * x.kg, 0);
+  }
+  const informado = d?.treinoKcal != null;
+  return {kcal: informado ? d.treinoKcal : Math.round(est), est: Math.round(est), informado, min, series, volume, n: exs.length, peso, semPeso: p == null};
+}
+const gastoDia = data => temTreino(S.dias[data]) ? resumoTreino(data).kcal : 0;
+const metaEf = data => metaDia(data) + (S.somarTreino ? gastoDia(data) : 0);
+const naMeta = (data) => { const d = S.dias[data]; if (!temComida(d)) return null; return totalDia(d) <= metaEf(data); };
+
 let S = carregar();
-const ui = {aba: 'hoje', data: hoje(), filtro: 30, histLimite: 60, confirmar: null, importado: null, edit: null, copiaSel: null, persistente: undefined};
+const ui = {aba: 'hoje', data: hoje(), filtro: 30, histLimite: 60, confirmar: null, importado: null, edit: null, copiaSel: null, persistente: undefined, editRefs: false, exRec: []};
 
 /* ================= Aviso ================= */
 let tAviso;
@@ -950,6 +1231,7 @@ function render(){
   const foco = document.activeElement?.dataset?.foco;
   const v = $('#vista');
   if (ui.aba === 'hoje') v.innerHTML = vHoje();
+  else if (ui.aba === 'treino') v.innerHTML = vTreino();
   else if (ui.aba === 'historico') v.innerHTML = vHistorico();
   else if (ui.aba === 'graficos') v.innerHTML = vGraficos();
   else v.innerHTML = vAjustes();
@@ -965,20 +1247,17 @@ const sinalKg = d => (d > 0 ? '+' : d < 0 ? '−' : '') + kg(Math.abs(d)) + ' kg
 
 function vHoje(){
   const h = hoje(), data = ui.data, dia = S.dias[data];
-  const consumido = totalDia(dia), meta = metaDia(data);
+  const consumido = totalDia(dia), metaBase = metaDia(data);
+  const gasto = S.somarTreino ? gastoDia(data) : 0, meta = metaBase + gasto;
   const restante = meta - consumido, acima = restante < 0;
   const pct = meta > 0 ? consumido / meta * 100 : 0;
-  // escala da balança: a meta fica a ~80% da largura; o excesso aparece à direita dela
+  // escala da balança: a meta (com o treino somado) fica a ~80% da largura; o excesso aparece à direita dela
   const escala = Math.max(meta * 1.25, consumido) || 1;
   const wCons = consumido / escala * 100, xMeta = meta / escala * 100;
   const longo = fLongo.format(parse(data));
   const sub = longo.split(', ').slice(1).join(', ') || longo;
 
-  const navData = `<div class="passo-data" role="group" aria-label="Navegar entre dias">
-    <button type="button" class="icon-btn" data-acao="dia" data-passo="-1" data-foco="dia-ant" aria-label="Dia anterior">${ic('esq')}</button>
-    ${data !== h ? `<button type="button" class="btn btn-ghost btn-sm" data-acao="ir-hoje" data-foco="ir-hoje">Ir para hoje</button>` : ''}
-    <button type="button" class="icon-btn" data-acao="dia" data-passo="1" data-foco="dia-prox" aria-label="Próximo dia" ${data >= h ? 'disabled' : ''}>${ic('dir')}</button>
-  </div>`;
+  const navData = navDia(data);
 
   // Peso
   const peso = dia?.peso ?? null;
@@ -997,14 +1276,20 @@ function vHoje(){
     : ant ? `<span>Último: ${kg(ant[1])} kg em ${fDiaMes(ant[0])}</span>` : `<span>Um registro por dia. Pode editar depois.</span>`;
 
   const anteriorRef = S.dias[addDias(data, -1)]?.refeicoes ?? {};
-  const nItens = REFEICOES.reduce((s, [k]) => s + (dia?.refeicoes[k].length ?? 0), 0);
-  const refeicoes = REFEICOES.map(([k, nome]) => {
-    const itens = dia?.refeicoes[k] ?? [];
+  const ids = listaDia(dia);
+  const nItens = ids.reduce((s, k) => s + itensRef(dia, k).length, 0);
+  const editando = ui.editRefs;
+  const refeicoes = ids.map(k => {
+    const nome = esc(nomeRef(k));
+    const itens = itensRef(dia, k);
     const lista = itens.length ? `<ul>${itens.map(i => `<li><button type="button" class="linha item" data-acao="editar-item" data-ref="${k}" data-id="${esc(i.id)}" data-foco="item-${esc(i.id)}" aria-label="Editar ${esc(i.nome)}, ${kcal(i.kcal * i.qtd)} quilocalorias">
         <span class="linha-txt"><span class="nome">${esc(i.nome)}</span><span class="det">${esc(detalheItem(i))}</span></span>
         <span class="kcal tnum">${kcal(i.kcal * i.qtd)}</span></button></li>`).join('')}</ul>` : '';
     return `<div class="refeicao" role="group" aria-labelledby="r-${k}">
-      <div class="ref-cab"><h3 id="r-${k}">${nome}</h3><span class="tnum">${itens.length ? kcal(totalRef(itens)) + ' kcal' : ''}</span></div>
+      <div class="ref-cab"><h3 id="r-${k}">${nome}</h3>${editando
+        ? `<button type="button" class="btn-link t-over" data-acao="remover-ref" data-ref="${k}" data-foco="rm-${k}" aria-label="Remover ${nome} deste dia">Remover</button>`
+        : `<span class="tnum">${itens.length ? kcal(totalRef(itens)) + ' kcal' : ''}</span>`}</div>
+      ${blocoConfirma('ref:' + k, `Remover ${nome} e ${itens.length === 1 ? 'o item' : `os ${itens.length} itens`} (${kcal(totalRef(itens))} kcal) deste dia?`, 'Remover refeição')}
       ${lista}
       <button type="button" class="linha-add" data-acao="add-item" data-ref="${k}" data-foco="add-${k}">${ic('mais')}Adicionar alimento</button>
       ${!itens.length && anteriorRef[k]?.length ? `<button type="button" class="linha-add sec" data-acao="repetir" data-ref="${k}" data-foco="rep-${k}">${ic('rep')}Repetir ${data === h ? 'de ontem' : 'do dia anterior'} <span class="t-3 tnum">· ${kcal(totalRef(anteriorRef[k]))} kcal</span></button>` : ''}
@@ -1031,7 +1316,7 @@ function vHoje(){
           <i class="fiel" style="left:${xMeta.toFixed(2)}%"></i><span class="fiel-rot" style="left:${xMeta.toFixed(2)}%" aria-hidden="true">meta</span>
         </div>
         <div class="rd-rodape">
-          <p class="equacao tnum"><span><b>${kcal(meta)}</b> meta</span><span class="op">−</span><span><b class="t-acc" data-consumido>${kcal(consumido)}</b> consumido</span></p>
+          <p class="equacao tnum"><span><b>${kcal(metaBase)}</b> meta</span><span class="op">−</span><span><b class="t-acc" data-consumido>${kcal(consumido)}</b> consumido</span>${gasto ? `<span class="op">+</span><span><b class="t-pos" data-gasto>${kcal(gasto)}</b> treino</span>` : ''}</p>
           <button type="button" class="btn-link" data-acao="editar-meta" data-foco="editar-meta">Editar meta</button>
         </div>
       </section>
@@ -1049,13 +1334,141 @@ function vHoje(){
         ${tendencia}
         <div class="peso-rodape">${pesoRodape}</div>
       </section>
+      ${painelTreinoHoje(data)}
     </div>
 
     <section class="painel painel-lista" aria-labelledby="t-ref">
-      <div class="painel-cab"><h2 id="t-ref">Refeições</h2><span class="t-3" style="font-size:var(--fs-sm)">${nItens ? nItens + (nItens === 1 ? ' item' : ' itens') : 'Nada registrado'}</span></div>
-      ${refeicoes}
+      <div class="painel-cab"><h2 id="t-ref">Refeições</h2><span class="cab-dir"><span class="t-3">${nItens ? nItens + (nItens === 1 ? ' item' : ' itens') : 'Nada registrado'}</span><button type="button" class="btn-link" data-acao="editar-refs" data-foco="editar-refs" aria-pressed="${editando}">${editando ? 'Concluir' : 'Editar'}</button></span></div>
+      ${refeicoes || '<p class="lista-vazia">Nenhuma refeição neste dia.</p>'}
+      ${editando ? '<p class="dica ref-dica">Vale só para este dia. As refeições padrão ficam em Ajustes.</p>' : ''}
+      <button type="button" class="linha-add sec" data-acao="add-ref" data-foco="add-ref">${ic('mais')}Adicionar refeição</button>
     </section>
   </div>`;
+}
+
+function navDia(data){
+  const h = hoje();
+  return `<div class="passo-data" role="group" aria-label="Navegar entre dias">
+    <button type="button" class="icon-btn" data-acao="dia" data-passo="-1" data-foco="dia-ant" aria-label="Dia anterior">${ic('esq')}</button>
+    ${data !== h ? `<button type="button" class="btn btn-ghost btn-sm" data-acao="ir-hoje" data-foco="ir-hoje">Ir para hoje</button>` : ''}
+    <button type="button" class="icon-btn" data-acao="dia" data-passo="1" data-foco="dia-prox" aria-label="Próximo dia" ${data >= h ? 'disabled' : ''}>${ic('dir')}</button>
+  </div>`;
+}
+const rotinasDoDia = data => S.rotinas.filter(r => r.dias.includes(parse(data).getDay()));
+const nEx = n => `${n} exercício${n === 1 ? '' : 's'}`;
+function diasTxt(dias){
+  if (!dias.length) return 'Sem dia fixo';
+  if (dias.length === 7) return 'Todos os dias';
+  return dias.map(d => DIAS_SEM[d]).join(', ');
+}
+const resumoRotina = r => `${diasTxt(r.dias)} · ${nEx(r.exercicios.length)}`;
+function painelTreinoHoje(data){
+  const t = resumoTreino(data), prog = rotinasDoDia(data);
+  let txt, acao;
+  if (t.n || t.informado) {
+    txt = `${t.n ? nEx(t.n) + ' · ' + nf0.format(Math.round(t.min)) + ' min' : 'Calorias informadas'}${S.somarTreino ? ' · somado à meta' : ''}`;
+    acao = `<button type="button" class="btn btn-secondary btn-sm" data-acao="aba" data-aba="treino" data-foco="ver-treino">Ver treino</button>`;
+  } else if (prog.length) {
+    txt = `${esc(prog[0].nome)} programado${prog.length > 1 ? ` (+${prog.length - 1})` : ''} · ${nEx(prog[0].exercicios.length)}`;
+    acao = `<button type="button" class="btn btn-secondary btn-sm" data-acao="registrar-rotina" data-id="${esc(prog[0].id)}" data-foco="prog-h">Registrar</button>`;
+  } else {
+    txt = 'Nenhum treino registrado.';
+    acao = `<button type="button" class="btn btn-secondary btn-sm" data-acao="aba" data-aba="treino" data-foco="ver-treino">Registrar treino</button>`;
+  }
+  return `<section class="painel" aria-labelledby="t-treino-h">
+    <div class="painel-cab"><h2 id="t-treino-h">Treino</h2>${t.kcal ? `<span class="delta desce tnum">${kcal(t.kcal)} kcal gastas</span>` : ''}</div>
+    <div class="treino-resumo"><p class="t-2">${txt}</p>${acao}</div>
+  </section>`;
+}
+
+/* ---------- Treino ---------- */
+const fVolume = v => v >= 1000 ? `${nf1.format(v / 1000)} <small>t</small>` : `${nf0.format(v)} <small>kg</small>`;
+function resumoSeries(e){
+  if (e.tipo === 'duracao') return `${e.min || 0} min`;
+  const ss = e.series, n = ss.length;
+  if (!n) return 'sem séries';
+  if (e.tipo === 'tempo') return ss.every(x => x.s === ss[0].s) ? `${n} × ${ss[0].s} s` : `${n} séries`;
+  const r0 = ss[0].r, k0 = ss[0].kg;
+  const iguais = ss.every(x => x.r === r0 && x.kg === k0);
+  const maxKg = Math.max(...ss.map(x => x.kg));
+  return (iguais ? `${n} × ${r0}` : `${n} séries`) + (maxKg ? ` · ${nfQ.format(iguais ? k0 : maxKg)} kg` : '');
+}
+const grupoEx = e => e.ex ? EX_ID[e.ex].grupo : 'Personalizado';
+const inpSerie = (e, i, c, v, modo, rot) => `<input type="text" inputmode="${modo}" maxlength="5" autocomplete="off" aria-label="${rot}" data-campo="${c}" data-ex="${esc(e.id)}" data-i="${i}" data-foco="s-${esc(e.id)}-${i}-${c}" value="${v ? (c === 'kg' ? nfQ.format(v) : v) : ''}" placeholder="${c === 'kg' ? '—' : '0'}">`;
+function blocoEx(e, peso){
+  const nome = esc(e.nome), id = esc(e.id);
+  let corpo;
+  if (e.tipo === 'duracao') {
+    corpo = `<div class="serie dur"><label for="m-${id}">Duração</label><span class="campo-sufixo"><input id="m-${id}" type="text" inputmode="numeric" maxlength="4" autocomplete="off" data-campo="min" data-ex="${id}" data-foco="m-${id}" value="${e.min || ''}" placeholder="0"><span>min</span></span></div>`;
+  } else {
+    const tempo = e.tipo === 'tempo';
+    corpo = `<div class="series ${tempo ? 'tempo' : ''}">
+      <div class="serie-cab" aria-hidden="true"><span>Série</span>${tempo ? '<span>Segundos</span>' : '<span>kg</span><span>Reps</span>'}<span></span></div>
+      ${e.series.map((x, i) => `<div class="serie"><span class="n">${i + 1}</span>
+        ${tempo ? inpSerie(e, i, 's', x.s, 'numeric', `Segundos da série ${i + 1}`)
+                : inpSerie(e, i, 'kg', x.kg, 'decimal', `Carga da série ${i + 1}, em kg`) + inpSerie(e, i, 'r', x.r, 'numeric', `Repetições da série ${i + 1}`)}
+        <button type="button" class="icon-btn" data-acao="serie-remover" data-ex="${id}" data-i="${i}" data-foco="sr-${id}-${i}" aria-label="Remover série ${i + 1}">${ic('x')}</button></div>`).join('')}
+    </div>
+    <button type="button" class="linha-add sec" data-acao="serie-add" data-ex="${id}" data-foco="sa-${id}">${ic('mais')}Adicionar série</button>`;
+  }
+  return `<div class="exercicio" role="group" aria-labelledby="ex-${id}">
+    <div class="ex-cab"><div><h3 id="ex-${id}">${nome}</h3><p class="det">${esc(grupoEx(e))} · <span class="tnum" data-exkcal="${id}">${kcal(kcalEx(e, peso))}</span> kcal</p></div>
+      <button type="button" class="icon-btn" data-acao="ex-remover" data-ex="${id}" data-foco="exr-${id}" aria-label="Remover ${nome}">${ic('x')}</button></div>
+    ${blocoConfirma('ex:' + e.id, `Remover ${nome} do treino deste dia?`, 'Remover exercício')}
+    ${corpo}
+  </div>`;
+}
+function statsTreino(t){
+  return `<div class="stat"><p class="rotulo">Gasto</p><p class="stat-valor tnum t-pos">${kcal(t.kcal)} <small>kcal</small></p><p class="stat-nota">${t.informado ? 'informado' : t.n ? 'estimado' : 'sem exercícios'}</p></div>
+    <div class="stat"><p class="rotulo">Duração</p><p class="stat-valor tnum">${nf0.format(Math.round(t.min))} <small>min</small></p><p class="stat-nota">estimada</p></div>
+    <div class="stat"><p class="rotulo">Séries</p><p class="stat-valor tnum">${t.series}</p><p class="stat-nota">${nEx(t.n)}</p></div>
+    <div class="stat"><p class="rotulo">Volume</p><p class="stat-valor tnum">${fVolume(t.volume)}</p><p class="stat-nota">repetições × carga</p></div>`;
+}
+function vTreino(){
+  const data = ui.data, dia = S.dias[data], exs = dia?.treino ?? [];
+  const longo = fLongo.format(parse(data));
+  const sub = longo.split(', ').slice(1).join(', ') || longo;
+  const t = resumoTreino(data), prog = rotinasDoDia(data);
+  const programado = !exs.length && prog.length ? `<section class="painel programado o-prog" aria-label="Rotinas programadas">
+    ${prog.map(r => `<div class="prog-linha"><div><p class="rotulo">Programado para ${data === hoje() ? 'hoje' : 'este dia'}</p><h2>${esc(r.nome)}</h2><p class="t-2">${nEx(r.exercicios.length)}</p></div>
+      <button type="button" class="btn btn-primary" data-acao="registrar-rotina" data-id="${esc(r.id)}" data-foco="prog-${esc(r.id)}">Registrar treino</button></div>`).join('')}
+  </section>` : '';
+  const resumo = t.n || t.informado ? `<section class="painel stats o-stats" aria-label="Resumo do treino" data-stats-treino>${statsTreino(t)}</section>` : '';
+  const relogio = `<section class="painel painel-lista o-rel" aria-label="Calorias do relógio">
+    <form class="ajuste" data-form="treino-kcal">
+      <div class="ajuste-txt"><label for="tk-in">Calorias do relógio</label><p>Opcional. Substitui a estimativa${t.informado ? ` de ${kcal(t.est)} kcal` : ''}.${t.semPeso ? ' Sem peso registrado, a estimativa usa 70 kg.' : ''}</p></div>
+      <div class="ajuste-ctl">
+        <span class="campo-sufixo"><input id="tk-in" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="${t.est}" value="${t.informado ? dia.treinoKcal : ''}"><span>kcal</span></span>
+        <button type="submit" class="btn btn-secondary" data-foco="tk-salvar">Salvar</button>
+      </div>
+      ${t.informado ? `<button type="button" class="btn-link" data-acao="limpar-tk" data-foco="limpar-tk">Voltar para a estimativa</button>` : ''}
+    </form>
+  </section>`;
+  const exercicios = `<section class="painel painel-lista o-ex" aria-labelledby="t-ex">
+    <div class="painel-cab"><h2 id="t-ex">Exercícios</h2>${exs.length ? `<button type="button" class="btn-link" data-acao="salvar-rotina" data-foco="salvar-rotina">Salvar como rotina</button>` : ''}</div>
+    ${exs.length ? exs.map(e => blocoEx(e, t.peso)).join('') : '<p class="lista-vazia">Nenhum exercício neste dia.</p>'}
+    <button type="button" class="linha-add" data-acao="add-ex" data-foco="add-ex">${ic('mais')}Adicionar exercício</button>
+  </section>`;
+  const rotinas = `<section class="painel painel-lista o-rot" aria-labelledby="t-rot">
+    <div class="painel-cab"><h2 id="t-rot">Rotinas</h2></div>
+    ${S.rotinas.length ? `<ul class="lista-freq">${S.rotinas.map(r => `<li><span class="linha-txt"><span class="nome">${esc(r.nome)}</span><span class="det">${resumoRotina(r)}</span></span>
+        <button type="button" class="btn btn-secondary btn-sm" data-acao="registrar-rotina" data-id="${esc(r.id)}" data-foco="rr-${esc(r.id)}">Registrar</button>
+        <button type="button" class="icon-btn" data-acao="rotina-remover" data-id="${esc(r.id)}" data-foco="rot-rm-${esc(r.id)}" aria-label="Excluir a rotina ${esc(r.nome)}">${ic('x')}</button></li>
+        ${ui.confirmar === 'rot:' + r.id ? `<li>${blocoConfirma('rot:' + r.id, `Excluir a rotina ${esc(r.nome)}? Os treinos já registrados ficam.`, 'Excluir rotina')}</li>` : ''}`).join('')}</ul>`
+      : '<p class="lista-vazia">Monte o treino e toque em “Salvar como rotina” para repetir com um toque. Nos dias da semana escolhidos, o app sugere a rotina.</p>'}
+  </section>`;
+  return `${cabecalho(data === hoje() ? 'Treino de hoje' : `Treino · ${nomeDia(data)}`, esc(sub), navDia(data))}
+  <div class="pilha hoje-grid treino-grid">
+    <div class="pilha hoje-lateral">${programado}${resumo}${relogio}${rotinas}</div>
+    ${exercicios}
+  </div>`;
+}
+function atualizarTreinoDom(){
+  const t = resumoTreino(ui.data);
+  const st = $('[data-stats-treino]'); if (st) st.innerHTML = statsTreino(t);
+  $('[data-gasto]')?.replaceChildren(kcal(t.kcal));
+  for (const e of S.dias[ui.data]?.treino ?? []) { const el = document.querySelector(`[data-exkcal="${CSS.escape(e.id)}"]`); if (el) el.textContent = kcal(kcalEx(e, t.peso)); }
+  const tk = $('#tk-in'); if (tk) tk.placeholder = String(t.est);
 }
 
 function estadoVazio_(icone, titulo, texto, acao = ''){
@@ -1074,9 +1487,9 @@ function tendenciaPeso(data){
   return ws.length >= 2 ? Math.round(ws.reduce((a, b) => a + b, 0) / ws.length * 10) / 10 : null;
 }
 function vHistorico(){
-  const datas = Object.keys(S.dias).sort().reverse();
+  const datas = Object.keys(S.dias).filter(d => temDados(S.dias[d])).sort().reverse();
   if (!datas.length) return cabecalho('Histórico') + estadoVazio_('hist', 'Nenhum dia registrado',
-    'Os dias aparecem aqui assim que você adicionar um alimento ou o peso.',
+    'Os dias aparecem aqui assim que você registrar um alimento, o peso ou um treino.',
     `<button type="button" class="btn btn-secondary" data-acao="aba" data-aba="hoje" data-foco="vazio-hoje">Registrar hoje</button>`);
   // variação de peso por dia, em relação ao registro anterior
   const ps = pesos(), deltas = {};
@@ -1091,13 +1504,13 @@ function vHistorico(){
       const nm = fMes.format(parse(d)), rm = resumoMes(mes, datas);
       html += `<h2 class="tabela-mes"><span>${nm.charAt(0).toUpperCase() + nm.slice(1)}</span>${rm ? `<span class="t-3 tnum">média ${kcal(rm.media)} kcal · ${rm.ok} de ${rm.n} na meta</span>` : ''}</h2><ul>`;
     }
-    const dia = S.dias[d], t = totalDia(dia), m = metaDia(d), ok = naMeta(d);
+    const dia = S.dias[d], t = totalDia(dia), m = metaEf(d), ok = naMeta(d), g = gastoDia(d);
     const sem = d === hoje() ? 'Hoje' : fSemana.format(parse(d)).replace('.', '');
     const status = ok === null ? '<span class="status">sem refeições</span>' : ok ? '<span class="status ok">na meta</span>' : '<span class="status acima">acima da meta</span>';
     const dl = deltas[d];
     html += `<li><button type="button" class="tabela-linha" data-acao="abrir-dia" data-data="${d}" data-foco="h-${d}">
       <span class="c-dia"><b class="tnum">${fDiaMes(d)}</b><span>${esc(sem.charAt(0).toUpperCase() + sem.slice(1))}</span></span>
-      <span>${temComida(dia) ? `<span class="tnum">${kcal(t)}</span> <span class="t-3 tnum" style="font-size:var(--fs-sm)">/ ${kcal(m)}</span>` : '<span class="t-3">—</span>'}<span class="c-sub">${status}</span></span>
+      <span>${temComida(dia) ? `<span class="tnum">${kcal(t)}</span> <span class="t-3 tnum" style="font-size:var(--fs-sm)">/ ${kcal(m)}</span>` : '<span class="t-3">—</span>'}<span class="c-sub">${status}${g ? ` <span class="t-pos tnum">· treino ${kcal(g)}</span>` : ''}</span></span>
       <span class="dir">${dia.peso != null ? `<span class="tnum">${kg(dia.peso)} kg</span><span class="c-sub tnum ${dl < 0 ? 't-pos' : dl > 0 ? 't-over' : ''}">${dl != null ? (dl === 0 ? '=' : sinalKg(dl)) : '&nbsp;'}</span>` : '<span class="t-3">—</span>'}</span>
     </button></li>`;
   }
@@ -1190,7 +1603,7 @@ function svgPeso(ini, fim){
 function svgCalorias(ini, fim){
   const n = diffDias(ini, fim) + 1;
   const dias = [];
-  for (let i = 0; i < n; i++) { const d = addDias(ini, i); dias.push({d, v: totalDia(S.dias[d]), m: metaDia(d)}); }
+  for (let i = 0; i < n; i++) { const d = addDias(ini, i); dias.push({d, v: totalDia(S.dias[d]), m: metaEf(d)}); }
   if (!dias.some(x => x.v > 0)) return '<p class="graf-vazio">Sem refeições registradas neste período.</p>';
   const topo = Math.max(...dias.map(x => Math.max(x.v, x.m))) * 1.08;
   const passo = topo > 4000 ? 1000 : 500;
@@ -1219,8 +1632,26 @@ function svgCalorias(ini, fim){
     ${barras}<path class="meta" d="${meta}"/>
   </svg>`;
 }
+function svgTreino(ini, fim){
+  const n = diffDias(ini, fim) + 1, dias = [];
+  for (let i = 0; i < n; i++) { const d = addDias(ini, i); dias.push({d, v: gastoDia(d)}); }
+  const reg = dias.filter(x => x.v > 0);
+  if (!reg.length) return {svg: '<p class="graf-vazio">Sem treinos registrados neste período.</p>', n: 0};
+  const topo = Math.max(...reg.map(x => x.v)) * 1.12;
+  const passo = topo > 1500 ? 500 : topo > 600 ? 200 : 100;
+  const Y = v => T + (1 - v / topo) * (H - T - B);
+  const bw = (W - L - R) / n, Xc = d => L + (diffDias(ini, d) + 0.5) * bw;
+  let grade = '';
+  for (let v = 0; v <= topo; v += passo) { const y = Y(v).toFixed(1); grade += `<line class="grade" x1="${L}" x2="${W - R}" y1="${y}" y2="${y}"/><text x="${L - 6}" y="${(+y + 3.5).toFixed(1)}" text-anchor="end">${v}</text>`; }
+  const larg = Math.max(1, bw * (n > 60 ? 0.8 : 0.66));
+  const barras = reg.map(x => { const y = Y(x.v); return `<rect class="bar-treino" x="${(Xc(x.d) - larg / 2).toFixed(2)}" y="${y.toFixed(1)}" width="${larg.toFixed(2)}" height="${Math.max(0.5, Y(0) - y).toFixed(1)}" rx="${Math.min(2, larg / 3).toFixed(1)}"><title>${fDiaMes(x.d)}: ${kcal(x.v)} kcal</title></rect>`; }).join('');
+  const media = reg.reduce((s, x) => s + x.v, 0) / reg.length;
+  return {n: reg.length, media, svg: `<svg class="graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Calorias gastas em treino de ${fDiaMes(ini)} a ${fDiaMes(fim)}. ${reg.length} dias com treino, média de ${kcal(media)} kcal.">
+    ${grade}${eixoX(ini, fim, d => n === 1 ? Xc(d) : L + diffDias(ini, d) / (n - 1) * (W - L - R))}${barras}</svg>`};
+}
 function vGraficos(){
   const [ini, fim] = periodo();
+  const gt = svgTreino(ini, fim);
   const f = [[7, '7 dias'], [30, '30 dias'], [90, '90 dias'], [0, 'Tudo']];
   const seg = `<div class="segmentado" role="group" aria-label="Período dos gráficos">
     ${f.map(([v, t]) => `<button type="button" data-acao="filtro" data-v="${v}" data-foco="f-${v}" aria-pressed="${ui.filtro === v}">${t}</button>`).join('')}
@@ -1236,8 +1667,12 @@ function vGraficos(){
       </section>
       <section class="painel" aria-labelledby="g-cal">
         <div class="painel-cab"><h2 id="g-cal">Calorias</h2>
-          <div class="legenda"><span><i class="bar-meta" style="background:var(--accent);opacity:.55"></i>Na meta</span><span><i style="background:var(--over)"></i>Acima</span><span><i style="background:repeating-linear-gradient(90deg,var(--ink-2) 0 3px,transparent 3px 5px)"></i>Meta</span></div></div>
+          <div class="legenda"><span><i class="bar-meta" style="background:var(--accent);opacity:.55"></i>Na meta</span><span><i style="background:var(--over)"></i>Acima</span><span><i style="background:repeating-linear-gradient(90deg,var(--ink-2) 0 3px,transparent 3px 5px)"></i>${S.somarTreino ? 'Meta + treino' : 'Meta'}</span></div></div>
         ${svgCalorias(ini, fim)}
+      </section>
+      <section class="painel" aria-labelledby="g-treino">
+        <div class="painel-cab"><h2 id="g-treino">Treino</h2><span class="legenda">${gt.n ? `${gt.n} dia${gt.n === 1 ? '' : 's'} · média ${kcal(gt.media)} kcal` : ''}</span></div>
+        ${gt.svg}
       </section>
     </div>
   </div>`;
@@ -1288,6 +1723,35 @@ function vAjustes(){
           <button type="submit" class="btn btn-secondary" data-foco="salvar-meta-aj">Salvar meta</button>
         </div>
       </form>
+    </div>
+  </section>
+
+  <section class="grupo" aria-labelledby="a-ref">
+    <h2 class="grupo-titulo" id="a-ref">Refeições</h2>
+    <div class="painel painel-lista">
+      <div class="ajuste empilha"><div class="ajuste-txt"><h3>Refeições padrão</h3><p>Aparecem em todos os dias. Para mudar um dia só, toque em Editar na lista de refeições de Hoje.</p></div></div>
+      <ul class="lista-freq">${S.refeicoes.map((k, i) => `<li>
+        <span class="linha-txt"><span class="nome">${esc(nomeRef(k))}</span></span>
+        <button type="button" class="icon-btn" data-acao="ref-subir" data-ref="${k}" data-foco="rs-${k}" aria-label="Mover ${esc(nomeRef(k))} para cima" ${i === 0 ? 'disabled' : ''}>${ic('cima')}</button>
+        <button type="button" class="icon-btn" data-acao="ref-padrao-remover" data-ref="${k}" data-foco="rp-${k}" aria-label="Remover ${esc(nomeRef(k))} das refeições padrão" ${S.refeicoes.length === 1 ? 'disabled' : ''}>${ic('x')}</button></li>`).join('')}</ul>
+      <form class="ajuste empilha" data-form="nova-ref">
+        <div class="ajuste-txt"><label for="nr-nome">Nova refeição padrão</label></div>
+        <div class="ajuste-ctl">
+          <input id="nr-nome" type="text" maxlength="40" autocomplete="off" placeholder="Ex.: Pré-treino">
+          <button type="submit" class="btn btn-secondary" data-foco="nr-salvar">Adicionar</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="grupo" aria-labelledby="a-treino">
+    <h2 class="grupo-titulo" id="a-treino">Treino</h2>
+    <div class="painel painel-lista">
+      <div class="ajuste com-chave">
+        <div class="ajuste-txt"><label for="somar-treino">Somar o treino à meta do dia</label><p>As calorias gastas aumentam o quanto você pode comer naquele dia.</p></div>
+        <input type="checkbox" class="chave" id="somar-treino" data-foco="somar-treino" ${S.somarTreino ? 'checked' : ''}>
+      </div>
+      <div class="ajuste"><div class="ajuste-txt"><h3>Como o gasto é estimado</h3><p>MET do exercício × seu peso × tempo, descontando o que o corpo gasta em repouso (Compendium of Physical Activities). Usa o peso registrado mais próximo${pesos().length ? '' : '; sem peso, usa 70 kg'}. Se usa relógio, informe as calorias dele na aba Treino.</p></div></div>
     </div>
   </section>
 
@@ -1346,7 +1810,7 @@ function vAjustes(){
     <h2 class="grupo-titulo" id="a-risco">Zona de risco</h2>
     <div class="painel painel-lista">
       <div class="ajuste">
-        <div class="ajuste-txt"><h3>Apagar tudo</h3><p>Remove refeições, pesos, meta e frequentes deste aparelho. Uma cópia fica em Cópias automáticas, que você pode apagar à parte.</p></div>
+        <div class="ajuste-txt"><h3>Apagar tudo</h3><p>Remove refeições, pesos, treinos, rotinas, meta e frequentes deste aparelho. Uma cópia fica em Cópias automáticas, que você pode apagar à parte.</p></div>
         <div class="ajuste-ctl"><button type="button" class="btn btn-danger" data-acao="pedir" data-tipo="apagar" data-foco="apagar">Apagar tudo</button></div>
       </div>
       ${blocoConfirma('apagar', 'Apagar todos os dados deste aparelho? Não dá para desfazer. Exporte um backup antes, se quiser.', 'Apagar tudo')}
@@ -1398,7 +1862,7 @@ function abrirAlimento(ref, id){
   const item = id ? S.dias[ui.data]?.refeicoes[ref]?.find(i => i.id === id) : null;
   ui.edit = {ref, id: item ? item.id : null, tab: null};
   $('#al-titulo').textContent = item ? 'Editar alimento' : 'Adicionar alimento';
-  $('#al-refeicao').textContent = `${NOME_REF[ref]} · ${nomeDia(ui.data)}`;
+  $('#al-refeicao').textContent = `${nomeRef(ref)} · ${nomeDia(ui.data)}`;
   $('#al-nome').value = item?.nome ?? '';
   $('#al-kcal').value = item ? String(item.kcal) : '';
   $('#al-qtd').value = item ? nfQ.format(item.qtd) : '1';
@@ -1415,7 +1879,7 @@ function abrirAlimento(ref, id){
 function recentes(){
   const vistos = new Set(), lista = [];
   const datas = Object.keys(S.dias).filter(d => d <= hoje()).sort().reverse().slice(0, 21);
-  for (const d of datas) for (const [k] of REFEICOES) for (const it of [...S.dias[d].refeicoes[k]].reverse()) {
+  for (const d of datas) for (const arr of Object.values(S.dias[d].refeicoes)) for (const it of [...arr].reverse()) {
     const chave = semAcento(it.nome) + '|' + (it.medida || it.kcal) + '|' + it.qtd;
     if (vistos.has(chave)) continue;
     vistos.add(chave); lista.push(it);
@@ -1487,10 +1951,10 @@ $('#f-alimento').addEventListener('submit', e => {
   const {ref, id} = ui.edit;
   const dia = garantirDia(ui.data);
   if (id) {
-    const it = dia.refeicoes[ref].find(i => i.id === id);
+    const it = refArr(dia, ref).find(i => i.id === id);
     if (it) { delete it.medida; delete it.tab; Object.assign(it, novo); }
   } else {
-    dia.refeicoes[ref].push({id: novoId(), ...novo});
+    refArr(dia, ref).push({id: novoId(), ...novo});
     const f = S.alimentosFrequentes.find(x => semAcento(x.nome) === semAcento(novo.nome));
     if (f) f.usos++;
   }
@@ -1534,7 +1998,198 @@ $('#f-meta').addEventListener('submit', e => {
   $('[data-foco="editar-meta"]')?.focus();
 });
 
-for (const d of [dlgA, dlgM]) d.addEventListener('click', e => { if (e.target === d) d.close(); });
+/* ================= Refeições do dia ================= */
+const dlgR = $('#dlg-ref'), dlgE = $('#dlg-ex'), dlgRot = $('#dlg-rot');
+function abrirRefeicao(){
+  const usadas = new Set(listaDia(S.dias[ui.data]));
+  const ordem = [...S.refeicoes, ...Object.keys(S.nomesRef).filter(k => !S.refeicoes.includes(k))];
+  const livres = ordem.filter(k => !usadas.has(k));
+  $('#ref-sub').textContent = nomeDia(ui.data);
+  $('#ref-opcoes').innerHTML = livres.length ? `<p class="sug-titulo">Suas refeições</p><div class="sugestoes">${livres.map(k =>
+    `<button type="button" class="sug" data-acao="ref-escolher" data-ref="${k}"><b>${esc(nomeRef(k))}</b><span>${S.refeicoes.includes(k) ? '' : '<small class="t-3">só em alguns dias</small>'}</span></button>`).join('')}</div>` : '';
+  $('#ref-nome').value = ''; $('#ref-todos').checked = false; $('#ref-erro').textContent = '';
+  dlgR.showModal(); $('#ref-nome').focus();
+}
+function adicionarRefDia(k, todos){
+  const d = garantirDia(ui.data);
+  if (todos) {
+    if (!S.refeicoes.includes(k)) S.refeicoes.push(k);
+    if (d.lista && !d.lista.includes(k)) d.lista.push(k);
+  } else {
+    const l = listaDia(d);
+    if (!l.includes(k)) l.push(k);
+    d.lista = l;
+  }
+  limparDia(ui.data); salvar(); dlgR.close(); render();
+  aviso(`${nomeRef(k)} adicionado${todos ? ' a todos os dias' : ' a este dia'}.`);
+  $(`[data-foco="add-${k}"]`)?.focus();
+}
+function idRefPorNome(nome){
+  const n = semAcento(nome);
+  const k = Object.keys(S.nomesRef).find(x => semAcento(S.nomesRef[x]) === n);
+  if (k) return k;
+  const novo = 'r' + novoId();
+  S.nomesRef[novo] = nome;
+  return novo;
+}
+function removerRefDia(k){
+  const d = garantirDia(ui.data);
+  const nome = nomeRef(k);
+  d.lista = listaDia(d).filter(x => x !== k);
+  delete d.refeicoes[k];
+  limparDia(ui.data); salvar(); render();
+  aviso(`${nome} removido deste dia.`);
+  $('[data-foco="editar-refs"]')?.focus();
+}
+$('#f-ref').addEventListener('submit', e => {
+  e.preventDefault();
+  const nome = $('#ref-nome').value.trim().replace(/\s+/g, ' ');
+  if (!nome) { $('#ref-erro').textContent = 'Escolha uma refeição da lista ou digite um nome.'; $('#ref-nome').focus(); return; }
+  const k = idRefPorNome(nome);
+  if (listaDia(S.dias[ui.data]).includes(k) && !$('#ref-todos').checked) { $('#ref-erro').textContent = `${nomeRef(k)} já está neste dia.`; return; }
+  adicionarRefDia(k, $('#ref-todos').checked);
+});
+
+/* ================= Exercícios do dia ================= */
+function exRecentes(){
+  const vistos = new Set(), lista = [];
+  const datas = Object.keys(S.dias).filter(d => d <= ui.data).sort().reverse().slice(0, 60);
+  for (const d of datas) for (const e of S.dias[d].treino ?? []) {
+    const ch = e.ex || 'n:' + semAcento(e.nome);
+    if (vistos.has(ch)) continue;
+    vistos.add(ch); lista.push(e);
+  }
+  return lista;
+}
+// Última vez que o exercício foi feito antes do dia aberto (para repetir séries e carga)
+function ultimoEx(base){
+  const datas = Object.keys(S.dias).filter(d => d < ui.data).sort().reverse();
+  for (const d of datas) for (const e of S.dias[d].treino ?? [])
+    if (base.ex ? e.ex === base.ex : !e.ex && semAcento(e.nome) === semAcento(base.nome)) return e;
+  return null;
+}
+function novoEx(base){
+  const ult = ultimoEx(base);
+  const e = {id: novoId(), nome: base.nome, tipo: base.tipo, met: base.met};
+  if (base.ex) e.ex = base.ex;
+  if (e.tipo === 'duracao') e.min = ult?.min || 30;
+  else if (ult?.series?.length) e.series = ult.series.map(x => ({...x}));
+  else e.series = e.tipo === 'tempo' ? [{s: 30}, {s: 30}, {s: 30}] : [{r: 10, kg: 0}, {r: 10, kg: 0}, {r: 10, kg: 0}];
+  return e;
+}
+const secaoSug = (t, html) => `<div><p class="sug-titulo">${t}</p><div class="sugestoes">${html}</div></div>`;
+const itemEx = (attrs, nome, det, dir = '') => `<button type="button" class="sug sug-ex" data-acao="ex-escolher" ${attrs}><span><b>${esc(nome)}</b><small>${esc(det)}</small></span>${dir ? `<span>${esc(dir)}</span>` : ''}</button>`;
+function atualizarListaEx(){
+  const bruto = $('#ex-busca').value.trim().replace(/\s+/g, ' '), q = semAcento(bruto);
+  const rec = ui.exRec = exRecentes();
+  const blocos = [];
+  if (!q) {
+    if (rec.length) blocos.push(secaoSug('Recentes', rec.slice(0, 6).map((e, i) => itemEx(`data-rec="${i}"`, e.nome, grupoEx(e), 'Última: ' + resumoSeries(e))).join('')));
+    for (const g of GRUPOS_EX) blocos.push(secaoSug(g, EXERCICIOS.filter(e => e.grupo === g).map(e => itemEx(`data-id="${e.id}"`, e.nome, TIPO_TXT[e.tipo])).join('')));
+  } else {
+    const pr = rec.map((e, i) => [e, i]).filter(([e]) => !e.ex && semAcento(e.nome).includes(q));
+    const lib = EXERCICIOS.filter(e => semAcento(e.nome).includes(q) || semAcento(e.grupo).includes(q)).slice(0, 12);
+    const ult = new Map(rec.filter(e => e.ex).map(e => [e.ex, e]));
+    const html = pr.map(([e, i]) => itemEx(`data-rec="${i}"`, e.nome, 'Personalizado', 'Última: ' + resumoSeries(e))).join('')
+      + lib.map(e => itemEx(`data-id="${e.id}"`, e.nome, `${e.grupo} · ${TIPO_TXT[e.tipo]}`, ult.has(e.id) ? 'Última: ' + resumoSeries(ult.get(e.id)) : '')).join('');
+    if (html) blocos.push(secaoSug('Resultados', html));
+    if (!lib.some(e => semAcento(e.nome) === q) && !pr.some(([e]) => semAcento(e.nome) === q))
+      blocos.push(`<div><p class="sug-titulo">Criar “${esc(bruto)}”</p><div class="criar-tipos">
+        <button type="button" class="btn btn-secondary btn-sm" data-acao="ex-criar" data-tipo="carga">Séries e carga</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-acao="ex-criar" data-tipo="tempo">Séries por tempo</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-acao="ex-criar" data-tipo="duracao">Duração</button></div></div>`);
+  }
+  $('#ex-lista').innerHTML = blocos.join('');
+}
+function abrirExercicio(){
+  $('#ex-sub').textContent = nomeDia(ui.data);
+  $('#ex-busca').value = '';
+  atualizarListaEx();
+  dlgE.showModal(); $('#ex-busca').focus();
+}
+function adicionarExercicio(base){
+  const d = garantirDia(ui.data);
+  const e = novoEx(base);
+  d.treino.push(e);
+  salvar(); dlgE.close(); ui.aba = 'treino'; render();
+  aviso(`${e.nome} adicionado.`);
+  const alvo = document.querySelector(`[data-ex="${CSS.escape(e.id)}"][data-campo]`);
+  alvo?.focus(); alvo?.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+$('#ex-busca').addEventListener('input', atualizarListaEx);
+$('#f-ex').addEventListener('submit', e => { e.preventDefault(); $('#ex-lista [data-acao="ex-escolher"]')?.click(); });
+
+function registrarRotina(id){
+  const r = S.rotinas.find(x => x.id === id);
+  if (!r) return;
+  const d = garantirDia(ui.data);
+  for (const m of r.exercicios) {
+    const e = {...structuredClone(m), id: novoId()};
+    const ult = ultimoEx(m);
+    // repete a carga da última vez, para acompanhar a progressão
+    if (e.tipo === 'carga' && ult?.tipo === 'carga' && ult.series.length)
+      e.series.forEach((x, i) => { const u = ult.series[Math.min(i, ult.series.length - 1)]; if (u.kg) x.kg = u.kg; });
+    d.treino.push(e);
+  }
+  salvar(); ui.aba = 'treino'; ui.confirmar = null; render(); window.scrollTo(0, 0);
+  aviso(`${r.nome} registrado: ${nEx(r.exercicios.length)}. Ajuste séries e carga.`);
+}
+function abrirRotina(){
+  const exs = S.dias[ui.data]?.treino ?? [];
+  $('#rot-sub').textContent = `${nEx(exs.length)} de ${nomeDia(ui.data).toLowerCase()}`;
+  $('#rot-nome').value = '';
+  const wd = parse(ui.data).getDay();
+  $('#rot-dias').querySelectorAll('input').forEach(i => { i.checked = Number(i.value) === wd; });
+  $('#rot-erro').textContent = '';
+  $('#rot-dica').textContent = 'Nos dias marcados, o app sugere registrar esta rotina.';
+  dlgRot.showModal(); $('#rot-nome').focus();
+}
+$('#rot-nome').addEventListener('input', () => {
+  const n = semAcento($('#rot-nome').value.trim());
+  const ex = S.rotinas.find(r => semAcento(r.nome) === n);
+  $('#rot-dica').textContent = ex ? `Já existe a rotina ${ex.nome}. Ela será atualizada com este treino.` : 'Nos dias marcados, o app sugere registrar esta rotina.';
+});
+$('#f-rot').addEventListener('submit', e => {
+  e.preventDefault();
+  const nome = $('#rot-nome').value.trim().replace(/\s+/g, ' ');
+  if (!nome) { $('#rot-erro').textContent = 'Dê um nome à rotina.'; $('#rot-nome').focus(); return; }
+  const exs = S.dias[ui.data]?.treino ?? [];
+  if (!exs.length) { dlgRot.close(); return; }
+  const dias = [...$('#rot-dias').querySelectorAll('input:checked')].map(i => Number(i.value));
+  const nova = normRotina({nome, dias, exercicios: structuredClone(exs)});
+  const i = S.rotinas.findIndex(r => semAcento(r.nome) === semAcento(nome));
+  if (i >= 0) { nova.id = S.rotinas[i].id; S.rotinas[i] = nova; } else S.rotinas.push(nova);
+  salvar(); dlgRot.close(); render();
+  aviso(i >= 0 ? `Rotina ${nome} atualizada.` : `Rotina ${nome} salva.`);
+});
+
+/* Campos das séries: atualiza o modelo e os totais sem redesenhar (mantém o foco e o teclado) */
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.id === 'somar-treino') {
+    S.somarTreino = el.checked; salvar();
+    aviso(el.checked ? 'O treino agora soma à meta do dia.' : 'O treino não soma mais à meta.');
+    return;
+  }
+  const c = el.dataset?.campo;
+  if (!c) return;
+  const ex = S.dias[ui.data]?.treino?.find(x => x.id === el.dataset.ex);
+  if (!ex) return;
+  const lim = {kg: 999, r: 999, s: 3600, min: 1440}[c];
+  const v = el.value.trim() === '' ? 0 : num(el.value);
+  const atual = c === 'min' ? ex.min : ex.series[Number(el.dataset.i)]?.[c];
+  if (!Number.isFinite(v) || v < 0 || v > lim) {
+    aviso(`Valor inválido. Use de 0 a ${nf0.format(lim)}.`);
+    el.value = atual ? (c === 'kg' ? nfQ.format(atual) : String(atual)) : '';
+    return;
+  }
+  const nv = c === 'kg' ? Math.round(v * 10) / 10 : Math.round(v);
+  if (c === 'min') ex.min = nv; else if (ex.series[Number(el.dataset.i)]) ex.series[Number(el.dataset.i)][c] = nv;
+  el.value = nv ? (c === 'kg' ? nfQ.format(nv) : String(nv)) : '';
+  salvar(); atualizarTreinoDom();
+});
+
+for (const d of [dlgA, dlgM, dlgR, dlgE, dlgRot]) d.addEventListener('click', e => { if (e.target === d) d.close(); });
 
 /* ================= Ações ================= */
 document.addEventListener('click', e => {
@@ -1543,16 +2198,76 @@ document.addEventListener('click', e => {
   const a = b.dataset.acao;
   switch (a) {
     case 'aba':
-      ui.aba = b.dataset.aba; ui.confirmar = null;
+      ui.aba = b.dataset.aba; ui.confirmar = null; ui.editRefs = false;
       if (ui.aba === 'hoje' && b.closest('.abas')) ui.data = hoje();
       render(); window.scrollTo(0, 0); break;
     case 'dia': {
       const nd = addDias(ui.data, Number(b.dataset.passo));
-      if (nd <= hoje()) { ui.data = nd; render(); }
+      if (nd <= hoje()) { ui.data = nd; ui.confirmar = null; render(); }
       break;
     }
-    case 'ir-hoje': ui.data = hoje(); render(); $('[data-foco="dia-ant"]')?.focus(); break;
+    case 'ir-hoje': ui.data = hoje(); ui.confirmar = null; render(); $('[data-foco="dia-ant"]')?.focus(); break;
     case 'editar-meta': abrirMeta(); break;
+    case 'editar-refs': ui.editRefs = !ui.editRefs; ui.confirmar = null; render(); break;
+    case 'add-ref': abrirRefeicao(); break;
+    case 'ref-escolher': adicionarRefDia(b.dataset.ref, $('#ref-todos').checked); break;
+    case 'remover-ref': {
+      const k = b.dataset.ref;
+      if (itensRef(S.dias[ui.data], k).length) { ui.confirmar = 'ref:' + k; render(); $('[data-foco="c-nao"]')?.focus(); }
+      else removerRefDia(k);
+      break;
+    }
+    case 'ref-subir': {
+      const i = S.refeicoes.indexOf(b.dataset.ref);
+      if (i > 0) { [S.refeicoes[i - 1], S.refeicoes[i]] = [S.refeicoes[i], S.refeicoes[i - 1]]; salvar(); render(); }
+      break;
+    }
+    case 'ref-padrao-remover': {
+      const k = b.dataset.ref;
+      if (S.refeicoes.length <= 1) break;
+      S.refeicoes = S.refeicoes.filter(x => x !== k);
+      const dh = S.dias[hoje()];
+      if (dh?.lista && !itensRef(dh, k).length) dh.lista = dh.lista.filter(x => x !== k);
+      salvar(); render(); aviso(`${nomeRef(k)} saiu das refeições padrão. Dias com itens nela continuam iguais.`);
+      $('#nr-nome')?.focus();
+      break;
+    }
+    case 'add-ex': abrirExercicio(); break;
+    case 'ex-escolher': {
+      const base = b.dataset.id ? EX_ID[b.dataset.id] : ui.exRec[Number(b.dataset.rec)];
+      if (base) adicionarExercicio({ex: base.ex ?? (b.dataset.id ? base.id : undefined), nome: base.nome, tipo: base.tipo, met: base.met});
+      break;
+    }
+    case 'ex-criar': {
+      const nome = $('#ex-busca').value.trim().replace(/\s+/g, ' ').slice(0, 60);
+      if (nome) adicionarExercicio({nome, tipo: b.dataset.tipo, met: MET_PADRAO[b.dataset.tipo]});
+      break;
+    }
+    case 'ex-remover': ui.confirmar = 'ex:' + b.dataset.ex; render(); $('[data-foco="c-nao"]')?.focus(); break;
+    case 'serie-add': {
+      const ex = S.dias[ui.data]?.treino?.find(x => x.id === b.dataset.ex);
+      if (!ex || ex.series.length >= 30) break;
+      const u = ex.series[ex.series.length - 1];
+      ex.series.push(u ? {...u} : ex.tipo === 'tempo' ? {s: 30} : {r: 10, kg: 0});
+      salvar(); render();
+      $(`[data-foco="s-${CSS.escape(ex.id)}-${ex.series.length - 1}-${ex.tipo === 'tempo' ? 's' : 'kg'}"]`)?.focus();
+      break;
+    }
+    case 'serie-remover': {
+      const ex = S.dias[ui.data]?.treino?.find(x => x.id === b.dataset.ex);
+      if (!ex) break;
+      ex.series.splice(Number(b.dataset.i), 1);
+      salvar(); render(); $(`[data-foco="sa-${CSS.escape(ex.id)}"]`)?.focus();
+      break;
+    }
+    case 'registrar-rotina': registrarRotina(b.dataset.id); break;
+    case 'salvar-rotina': abrirRotina(); break;
+    case 'rotina-remover': ui.confirmar = 'rot:' + b.dataset.id; render(); $('[data-foco="c-nao"]')?.focus(); break;
+    case 'limpar-tk': {
+      const d = S.dias[ui.data];
+      if (d) { delete d.treinoKcal; limparDia(ui.data); salvar(); }
+      render(); aviso('Usando a estimativa do app.'); $('#tk-in')?.focus(); break;
+    }
     case 'add-item': abrirAlimento(b.dataset.ref, null); break;
     case 'editar-item': abrirAlimento(b.dataset.ref, b.dataset.id); break;
     case 'fechar': b.closest('dialog')?.close(); break;
@@ -1567,7 +2282,7 @@ document.addEventListener('click', e => {
       const r = ui.recentes?.[Number(b.dataset.i)];
       if (!r) break;
       const ref = ui.edit.ref;
-      garantirDia(ui.data).refeicoes[ref].push(comMedida({id: novoId(), nome: r.nome, kcal: r.kcal, qtd: r.qtd}, r));
+      refArr(garantirDia(ui.data), ref).push(comMedida({id: novoId(), nome: r.nome, kcal: r.kcal, qtd: r.qtd}, r));
       salvar(); dlgA.close(); render(); aviso(`${r.nome} adicionado.`);
       $(`[data-foco="add-${ref}"]`)?.focus();
       break;
@@ -1577,8 +2292,8 @@ document.addEventListener('click', e => {
       const origem = S.dias[addDias(ui.data, -1)]?.refeicoes[ref] ?? [];
       if (!origem.length) break;
       const dia = garantirDia(ui.data);
-      origem.forEach(it => dia.refeicoes[ref].push(comMedida({id: novoId(), nome: it.nome, kcal: it.kcal, qtd: it.qtd}, it)));
-      salvar(); render(); aviso(`${NOME_REF[ref]} repetido: ${kcal(totalRef(origem))} kcal.`);
+      origem.forEach(it => refArr(dia, ref).push(comMedida({id: novoId(), nome: it.nome, kcal: it.kcal, qtd: it.qtd}, it)));
+      salvar(); render(); aviso(`${nomeRef(ref)} repetido: ${kcal(totalRef(origem))} kcal.`);
       $(`[data-foco="add-${ref}"]`)?.focus();
       break;
     }
@@ -1587,7 +2302,7 @@ document.addEventListener('click', e => {
       if (!f) break;
       const q = lerQtd() ?? 1;
       const ref = ui.edit.ref;
-      garantirDia(ui.data).refeicoes[ref].push(comMedida({id: novoId(), nome: f.nome, kcal: f.kcal, qtd: q}, f));
+      refArr(garantirDia(ui.data), ref).push(comMedida({id: novoId(), nome: f.nome, kcal: f.kcal, qtd: q}, f));
       f.usos++;
       salvar(); dlgA.close(); render(); aviso(`${f.nome} adicionado.`);
       $(`[data-foco="add-${ref}"]`)?.focus();
@@ -1597,7 +2312,7 @@ document.addEventListener('click', e => {
       const {ref, id} = ui.edit || {};
       const dia = S.dias[ui.data];
       if (dia && id) {
-        dia.refeicoes[ref] = dia.refeicoes[ref].filter(i => i.id !== id);
+        dia.refeicoes[ref] = itensRef(dia, ref).filter(i => i.id !== id);
         limparDia(ui.data); salvar();
       }
       dlgA.close(); render(); aviso('Item excluído.');
@@ -1623,11 +2338,24 @@ document.addEventListener('click', e => {
       if (b.dataset.tipo === 'exemplo' && !Object.keys(S.dias).length) { carregarExemplo(); break; }
       ui.confirmar = b.dataset.tipo; render(); $('[data-foco="c-nao"]')?.focus(); break;
     case 'confirmar-nao': {
-      const t = ui.confirmar; ui.confirmar = null; ui.importado = null; ui.copiaSel = null; render();
-      $(`[data-foco="${t === 'apagar' ? 'apagar' : t === 'exemplo' ? 'exemplo' : t === 'restaurar' ? 'copias' : t === 'apagar-copias' ? 'apagar-copias' : 'importar'}"]`)?.focus(); break;
+      const t = ui.confirmar || ''; ui.confirmar = null; ui.importado = null; ui.copiaSel = null; render();
+      const alvo = t.startsWith('ref:') ? 'rm-' + t.slice(4) : t.startsWith('ex:') ? 'exr-' + t.slice(3) : t.startsWith('rot:') ? 'rot-rm-' + t.slice(4)
+        : ({apagar: 'apagar', exemplo: 'exemplo', restaurar: 'copias', 'apagar-copias': 'apagar-copias'}[t] ?? 'importar');
+      $(`[data-foco="${CSS.escape(alvo)}"]`)?.focus(); break;
     }
     case 'confirmar-sim': {
-      const t = ui.confirmar; ui.confirmar = null;
+      const t = ui.confirmar || ''; ui.confirmar = null;
+      if (t.startsWith('ref:')) { removerRefDia(t.slice(4)); break; }
+      if (t.startsWith('ex:')) {
+        const d = S.dias[ui.data];
+        if (d) { d.treino = d.treino.filter(x => x.id !== t.slice(3)); limparDia(ui.data); salvar(); }
+        render(); aviso('Exercício removido.'); $('[data-foco="add-ex"]')?.focus(); break;
+      }
+      if (t.startsWith('rot:')) {
+        const r = S.rotinas.find(x => x.id === t.slice(4));
+        S.rotinas = S.rotinas.filter(x => x.id !== t.slice(4)); salvar(); render();
+        aviso(r ? `Rotina ${r.nome} excluída.` : 'Rotina excluída.'); $('[data-foco="add-ex"]')?.focus(); break;
+      }
       if (t === 'apagar') { copiaAgora('Antes de apagar tudo'); S = estadoVazio(); salvar(); ui.data = hoje(); render(); aviso('Dados apagados. Uma cópia ficou em Cópias automáticas.'); }
       else if (t === 'exemplo') { copiaAgora('Antes do exemplo'); carregarExemplo(); }
       else if (t === 'importar' && ui.importado) {
@@ -1669,6 +2397,22 @@ document.addEventListener('submit', e => {
     const v = num($('#meta-aj').value);
     if (!validarMeta(v)) { aviso('Meta: use um número entre 500 e 10.000.'); $('#meta-aj').focus(); return; }
     aplicarMetaGlobal(v); salvar(); render(); aviso('Meta salva.');
+  } else if (f === 'nova-ref') {
+    const nome = $('#nr-nome').value.trim().replace(/\s+/g, ' ');
+    if (!nome) { aviso('Informe o nome da refeição.'); $('#nr-nome').focus(); return; }
+    const k = idRefPorNome(nome);
+    if (S.refeicoes.includes(k)) { aviso(`${nomeRef(k)} já está nas refeições padrão.`); return; }
+    S.refeicoes.push(k);
+    const dh = S.dias[hoje()];
+    if (dh?.lista && !dh.lista.includes(k)) dh.lista.push(k);
+    salvar(); render(); aviso(`${nomeRef(k)} adicionado às refeições padrão.`); $('#nr-nome')?.focus();
+  } else if (f === 'treino-kcal') {
+    const raw = $('#tk-in').value.trim();
+    const d = garantirDia(ui.data);
+    if (raw === '') { delete d.treinoKcal; limparDia(ui.data); salvar(); render(); aviso('Usando a estimativa do app.'); return; }
+    const v = num(raw);
+    if (!Number.isInteger(v) || v < 0 || v > 10000) { aviso('Calorias: use um número inteiro de 0 a 10.000.'); $('#tk-in').focus(); return; }
+    d.treinoKcal = v; salvar(); render(); aviso('Calorias do treino salvas.');
   } else if (f === 'novo-freq') {
     const nome = $('#nf-nome').value.trim().replace(/\s+/g, ' ');
     const k = num($('#nf-kcal').value);
@@ -1681,7 +2425,7 @@ document.addEventListener('submit', e => {
 
 /* ================= Backup ================= */
 function exportar(){
-  const dados = {app: 'mizan', versao: 1, exportadoEm: new Date().toISOString(), ...S};
+  const dados = {app: 'mizan', versao: 2, exportadoEm: new Date().toISOString(), ...S};
   const blob = new Blob([JSON.stringify(dados, null, 2)], {type: 'application/json'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -1720,6 +2464,15 @@ function carregarExemplo(){
   };
   const h = hoje(), r = estadoVazio();
   r.meta = 1800;
+  const ser = (n, reps, kgs) => Array.from({length: n}, () => ({r: reps, kg: kgs}));
+  const exL = (id, series) => ({id: novoId(), ex: id, nome: EX_ID[id].nome, tipo: EX_ID[id].tipo, met: EX_ID[id].met, ...(EX_ID[id].tipo === 'duracao' ? {min: series} : {series})});
+  const rotA = {id: novoId(), nome: 'Treino A · superiores', dias: [1, 4], exercicios: [
+    exL('supino-reto', ser(4, 10, 40)), exL('puxada-frente', ser(4, 10, 45)), exL('desenvolvimento', ser(3, 10, 20)),
+    exL('rosca-direta', ser(3, 12, 20)), exL('triceps-pulley', ser(3, 12, 25)), exL('prancha', [{s: 40}, {s: 40}, {s: 40}])]};
+  const rotB = {id: novoId(), nome: 'Treino B · inferiores', dias: [2, 5], exercicios: [
+    exL('agachamento', ser(4, 8, 50)), exL('leg-press', ser(4, 12, 120)), exL('stiff', ser(3, 10, 40)),
+    exL('cadeira-extensora', ser(3, 12, 35)), exL('panturrilha', ser(4, 15, 40)), exL('abdominal', ser(3, 20, 0))]};
+  const rotC = {id: novoId(), nome: 'Caminhada', dias: [6], exercicios: [exL('caminhada-rapida', 40)]};
   for (let i = 89; i >= 0; i--) {
     const d = addDias(h, -i), dia = diaVazio();
     dia.meta = i > 45 ? 2000 : 1800;
@@ -1735,15 +2488,25 @@ function carregarExemplo(){
         if (usados.has(nome)) continue;
         usados.add(nome);
         const qtd = nome === 'Pizza (fatia)' ? 2 + Math.floor(rnd() * 2) : grande ? pick([1, 1.5, 2, 2]) : pick([1, 1, 2]);
-        dia.refeicoes[rk].push({id: novoId(), nome, kcal: k, qtd});
+        refArr(dia, rk).push({id: novoId(), nome, kcal: k, qtd});
       }
     }
     if (i > 0 && rnd() > 0.15) {
       const base = 84.6 - 0.055 * (89 - i);
       dia.peso = Math.round((base + (rnd() - 0.5) * 0.9) * 10) / 10;
     }
+    // treinos: A às segundas e quintas, B às terças e sextas, caminhada aos sábados (carga sobe com o tempo)
+    const wd = parse(d).getDay(), prog = (89 - i) / 89;
+    const rot = wd === 1 || wd === 4 ? rotA : wd === 2 || wd === 5 ? rotB : wd === 6 ? rotC : null;
+    if (i > 0 && rot && rnd() > 0.18) dia.treino = rot.exercicios.map(e => {
+      const x = {...structuredClone(e), id: novoId()};
+      if (x.tipo === 'carga') x.series.forEach(s => { if (s.kg) s.kg = Math.round(s.kg * (0.85 + 0.2 * prog) / 2.5) * 2.5; });
+      if (x.tipo === 'duracao') x.min = 30 + Math.round(rnd() * 20);
+      return x;
+    });
     if (temDados(dia)) r.dias[d] = dia;
   }
+  r.rotinas = [rotA, rotB, rotC];
   r.alimentosFrequentes = [['Arroz branco', 130, 9], ['Feijão carioca', 95, 8], ['Frango grelhado', 165, 6], ['Pão francês', 135, 7], ['Banana', 90, 5], ['Café com leite', 90, 6], ['Salada verde', 30, 4]]
     .map(([nome, k, usos]) => ({id: novoId(), nome, kcal: k, usos}));
   S = r; salvar(); ui.data = h; ui.confirmar = null; render();

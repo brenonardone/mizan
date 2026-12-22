@@ -1,6 +1,6 @@
 # Mizan
 
-Contador de calorias e controle de peso diário. Pessoal, em português, funciona offline e pode ser instalado no celular (PWA). Os dados ficam só no aparelho (localStorage).
+Contador de calorias, controle de peso e registro de treino. Pessoal, em português, funciona offline e pode ser instalado no celular (PWA). Os dados ficam só no aparelho (localStorage).
 
 ## Arquivos
 
@@ -33,6 +33,8 @@ fonts/                        IBM Plex Sans (licença OFL), servida localmente p
 
 - O app calcula as calorias: busque o alimento (ex.: "arroz"), escolha a medida (gramas, colher, unidade, fatia…) e a quantidade. A tabela embutida tem cerca de 150 alimentos com valores aproximados (base TACO). Se não achar, digite as calorias do rótulo.
 
+- **Refeições:** a lista padrão fica em **Ajustes > Refeições** (adicionar, remover, reordenar). Para mudar um dia só, toque em **Editar** na lista de refeições de Hoje ou em **Adicionar refeição**.
+- **Treino:** registre exercícios com séries, repetições e carga (ou tempo/duração). O gasto é estimado por MET × peso × tempo, descontando o repouso (Compendium of Physical Activities); dá para informar as calorias do relógio. Salve o treino como rotina, escolha os dias da semana e registre com um toque. Por padrão, o gasto soma à meta do dia (desligue em **Ajustes > Treino**).
 - Para testar os gráficos: **Ajustes > Carregar exemplo**.
 - Faça backup em **Ajustes > Exportar JSON** de vez em quando.
 - Ao publicar uma versão nova, mude `VERSAO` em `sw.js` para os aparelhos pegarem a atualização.
