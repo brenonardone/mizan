@@ -30,6 +30,8 @@ icons/                        ícones SVG e PNG
 
 ## Dicas
 
+- O app calcula as calorias: busque o alimento (ex.: "arroz"), escolha a medida (gramas, colher, unidade, fatia…) e a quantidade. A tabela embutida tem cerca de 150 alimentos com valores aproximados (base TACO). Se não achar, digite as calorias do rótulo.
+
 - Para testar os gráficos: **Ajustes > Carregar exemplo**.
 - Faça backup em **Ajustes > Exportar JSON** de vez em quando.
 - Ao publicar uma versão nova, mude `VERSAO` em `sw.js` para os aparelhos pegarem a atualização.
