@@ -1,5 +1,5 @@
 // Mizan — service worker. Mude VERSAO a cada publicação para atualizar o cache.
-const VERSAO = 'mizan-v4';
+const VERSAO = 'mizan-v5';
 const ARQUIVOS = [
   './',
   './index.html',

@@ -181,16 +181,26 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .passo-data .btn{height:40px}
 
 .resumo-dia{padding:var(--s5) var(--s4) var(--s4)}
-.rd-topo{display:flex; align-items:flex-end; justify-content:space-between; gap:var(--s4); flex-wrap:wrap}
 .valor-display{font-size:var(--fs-display); font-weight:var(--fw-semibold); line-height:1; letter-spacing:-.02em; color:var(--accent); margin-top:6px}
 .valor-display .unid{font-size:var(--fs-base); font-weight:var(--fw-medium); color:var(--ink-2); letter-spacing:0; margin-left:6px}
-.rd-stats{display:flex; gap:var(--s6)}
-.rd-stats dt{font-size:var(--fs-xs); font-weight:var(--fw-medium); color:var(--ink-2); letter-spacing:var(--tracking-label)}
-.rd-stats dd{font-size:var(--fs-lg); font-weight:var(--fw-semibold); line-height:1.2; margin-top:2px}
-.progresso{height:6px; border-radius:3px; background:var(--track); overflow:hidden; margin-top:var(--s5)}
-.progresso > span{display:block; height:100%; background:var(--accent); border-radius:3px}
-.progresso.acima > span{background:var(--over)}
-.rd-rodape{display:flex; justify-content:space-between; align-items:center; margin-top:var(--s2); font-size:var(--fs-sm); color:var(--ink-2)}
+.valor-display.neutro{color:var(--ink)}
+.valor-display.acima{color:var(--over)}
+/* Balança: a barra mostra a meta como um ponto fixo (o fiel) e o excesso além dele */
+.balanca{position:relative; height:8px; border-radius:4px; background:var(--track); margin:var(--s5) 0 var(--s5)}
+.balanca .cheio{position:absolute; left:0; top:0; bottom:0; background:var(--accent); border-radius:4px}
+.balanca.acima .cheio{border-radius:4px 0 0 4px}
+.balanca .excesso{position:absolute; top:0; bottom:0; background:var(--over); border-radius:0 4px 4px 0}
+.balanca .fiel{position:absolute; top:-5px; bottom:-5px; width:2px; margin-left:-1px; background:var(--ink); border-radius:1px}
+.balanca .fiel-rot{position:absolute; top:14px; transform:translateX(-50%); font-size:var(--fs-2xs); color:var(--ink-3); white-space:nowrap}
+.equacao{display:flex; align-items:baseline; gap:var(--s2); font-size:var(--fs-sm); color:var(--ink-2); flex-wrap:wrap}
+.equacao b{font-weight:var(--fw-semibold); color:var(--ink)}
+.equacao .op{color:var(--ink-3)}
+.rd-rodape{display:flex; justify-content:space-between; align-items:center; gap:var(--s3); margin-top:var(--s3); font-size:var(--fs-sm); color:var(--ink-2)}
+.tendencia{font-size:var(--fs-sm); color:var(--ink-2); margin-top:var(--s3)}
+.tendencia b{font-weight:var(--fw-semibold); color:var(--ink)}
+.linha-add.sec{color:var(--ink-2); font-weight:var(--fw-medium)}
+.linha-add.sec:hover{color:var(--ink)}
+.linha-add .t-3{font-weight:var(--fw-regular)}
 
 .peso-form{display:flex; gap:var(--s2)}
 .peso-form .campo-sufixo{flex:1}
@@ -227,7 +237,8 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 /* ---------- Histórico (tabela) ---------- */
 .tabela-cab,.tabela-linha{display:grid; grid-template-columns:76px 1fr 96px; gap:var(--s3); align-items:center; padding:0 var(--s4)}
 .tabela-cab{height:40px; font-size:var(--fs-xs); font-weight:var(--fw-medium); color:var(--ink-3); letter-spacing:var(--tracking-label); border-bottom:1px solid var(--line-soft)}
-.tabela-mes{padding:var(--s4) var(--s4) var(--s2); font-size:var(--fs-xs); font-weight:var(--fw-semibold); color:var(--ink-2); letter-spacing:var(--tracking-label)}
+.tabela-mes .t-3{font-weight:var(--fw-regular); letter-spacing:0}
+.tabela-mes{display:flex; justify-content:space-between; gap:var(--s3); flex-wrap:wrap; padding:var(--s4) var(--s4) var(--s2); font-size:var(--fs-xs); font-weight:var(--fw-semibold); color:var(--ink-2); letter-spacing:var(--tracking-label)}
 .tabela-linha{width:100%; min-height:56px; border:0; background:none; text-align:left; border-radius:0; padding-top:var(--s2); padding-bottom:var(--s2)}
 .tabela-linha:hover{background:var(--surface-2)}
 li + li > .tabela-linha{border-top:1px solid var(--line-soft)}
@@ -374,7 +385,7 @@ dialog form{display:grid}
   .btn,.icon-btn,.linha,.linha-add,.tabela-linha,.sug,.segmentado button,.abas-itens button,input,select{
     transition:background-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease),transform var(--t-fast) var(--ease);
   }
-  .progresso > span{transition:width 400ms var(--ease)}
+  .balanca .cheio,.balanca .excesso,.balanca .fiel,.balanca .fiel-rot{transition:width 400ms var(--ease),left 400ms var(--ease)}
   #toast{transition:opacity var(--t-base) var(--ease),transform var(--t-base) var(--ease)}
   #vista.entrar{animation:entrar var(--t-base) var(--ease)}
   dialog[open]{animation:subir 220ms var(--ease)}
@@ -429,8 +440,6 @@ dialog form{display:grid}
 }
 @media (max-width:380px){
   .valor-display{font-size:34px}
-  .rd-stats{gap:var(--s4)}
-  .rd-stats dd{font-size:var(--fs-md)}
   .segmentado button{padding:0 10px}
 }
 </style>
@@ -445,6 +454,7 @@ dialog form{display:grid}
     <symbol id="i-esq" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
     <symbol id="i-dir" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
     <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+    <symbol id="i-rep" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3L19.5 9"/><path d="M19.5 4.5V9H15"/><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3L4.5 15"/><path d="M4.5 19.5V15H9"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
     <symbol id="i-balanca" viewBox="0 0 24 24"><path d="M12 4v15M6 7h12M4.5 14l1.5-7 1.5 7M16.5 14l1.5-7 1.5 7M8.5 19.5h7"/><path d="M4 14a2 1.5 0 0 0 4 0M16 14a2 1.5 0 0 0 4 0"/></symbol>
   </defs>
@@ -957,7 +967,10 @@ function vHoje(){
   const h = hoje(), data = ui.data, dia = S.dias[data];
   const consumido = totalDia(dia), meta = metaDia(data);
   const restante = meta - consumido, acima = restante < 0;
-  const pct = meta > 0 ? Math.min(100, consumido / meta * 100) : 0;
+  const pct = meta > 0 ? consumido / meta * 100 : 0;
+  // escala da balança: a meta fica a ~80% da largura; o excesso aparece à direita dela
+  const escala = Math.max(meta * 1.25, consumido) || 1;
+  const wCons = consumido / escala * 100, xMeta = meta / escala * 100;
   const longo = fLongo.format(parse(data));
   const sub = longo.split(', ').slice(1).join(', ') || longo;
 
@@ -976,10 +989,14 @@ function vHoje(){
     const cls = dlt < 0 ? 'desce' : dlt > 0 ? 'sobe' : 'igual';
     variacao = `<span class="delta ${cls}">${dlt === 0 ? 'Sem variação' : sinalKg(dlt)} <span class="t-3">desde ${fDiaMes(ant[0])}</span></span>`;
   }
+  const tend = tendenciaPeso(data), tendAnt = tendenciaPeso(addDias(data, -7));
+  const ritmo = tend != null && tendAnt != null ? Math.round((tend - tendAnt) * 10) / 10 : null;
+  const tendencia = tend != null ? `<p class="tendencia" title="Média dos registros dos últimos 7 dias">Tendência <b class="tnum">${kg(tend)} kg</b>${ritmo != null ? ` · <span class="tnum ${ritmo < 0 ? 't-pos' : ritmo > 0 ? 't-over' : ''}">${ritmo === 0 ? 'estável' : sinalKg(ritmo) + ' por semana'}</span>` : ''}<span class="sr"> (média dos últimos 7 dias)</span></p>` : '';
   const pesoRodape = peso != null
     ? `<span></span><button type="button" class="btn-link" data-acao="remover-peso" data-foco="remover-peso">Remover peso do dia</button>`
     : ant ? `<span>Último: ${kg(ant[1])} kg em ${fDiaMes(ant[0])}</span>` : `<span>Um registro por dia. Pode editar depois.</span>`;
 
+  const anteriorRef = S.dias[addDias(data, -1)]?.refeicoes ?? {};
   const nItens = REFEICOES.reduce((s, [k]) => s + (dia?.refeicoes[k].length ?? 0), 0);
   const refeicoes = REFEICOES.map(([k, nome]) => {
     const itens = dia?.refeicoes[k] ?? [];
@@ -990,6 +1007,7 @@ function vHoje(){
       <div class="ref-cab"><h3 id="r-${k}">${nome}</h3><span class="tnum">${itens.length ? kcal(totalRef(itens)) + ' kcal' : ''}</span></div>
       ${lista}
       <button type="button" class="linha-add" data-acao="add-item" data-ref="${k}" data-foco="add-${k}">${ic('mais')}Adicionar alimento</button>
+      ${!itens.length && anteriorRef[k]?.length ? `<button type="button" class="linha-add sec" data-acao="repetir" data-ref="${k}" data-foco="rep-${k}">${ic('rep')}Repetir ${data === h ? 'de ontem' : 'do dia anterior'} <span class="t-3 tnum">· ${kcal(totalRef(anteriorRef[k]))} kcal</span></button>` : ''}
     </div>`;
   }).join('');
 
@@ -1005,16 +1023,15 @@ function vHoje(){
   <div class="pilha hoje-grid">
     <div class="pilha hoje-lateral">
       <section class="painel resumo-dia" aria-label="Calorias do dia">
-        <div class="rd-topo">
-          <div><p class="rotulo">Consumido</p><p class="valor-display tnum">${kcal(consumido)}<span class="unid">kcal</span></p></div>
-          <dl class="rd-stats">
-            <div><dt>Meta</dt><dd class="tnum">${kcal(meta)}</dd></div>
-            <div><dt>${acima ? 'Acima' : 'Restante'}</dt><dd class="tnum ${acima ? 't-over' : 't-pos'}">${kcal(Math.abs(restante))}</dd></div>
-          </dl>
+        <p class="rotulo">${acima ? 'Acima da meta' : 'Restam'}</p>
+        <p class="valor-display tnum ${acima ? 'acima' : 'neutro'}" data-restante="${Math.round(restante)}">${kcal(Math.abs(restante))}<span class="unid">kcal</span></p>
+        <div class="balanca ${acima ? 'acima' : ''}" role="progressbar" aria-label="Calorias consumidas em relação à meta" aria-valuemin="0" aria-valuemax="${meta}" aria-valuenow="${Math.round(consumido)}" aria-valuetext="${kcal(consumido)} de ${kcal(meta)} kcal (${Math.round(pct)}%)">
+          <span class="cheio" style="width:${Math.min(wCons, xMeta).toFixed(2)}%"></span>
+          ${acima ? `<span class="excesso" style="left:${xMeta.toFixed(2)}%;width:${(wCons - xMeta).toFixed(2)}%"></span>` : ''}
+          <i class="fiel" style="left:${xMeta.toFixed(2)}%"></i><span class="fiel-rot" style="left:${xMeta.toFixed(2)}%" aria-hidden="true">meta</span>
         </div>
-        <div class="progresso ${acima ? 'acima' : ''}" role="progressbar" aria-label="Progresso da meta" aria-valuemin="0" aria-valuemax="${meta}" aria-valuenow="${Math.round(consumido)}" aria-valuetext="${kcal(consumido)} de ${kcal(meta)} kcal"><span style="width:${pct.toFixed(1)}%"></span></div>
         <div class="rd-rodape">
-          <span>${acima ? `<span class="t-over">${kcal(-restante)} kcal acima da meta</span>` : Math.round(pct) + '% da meta'}</span>
+          <p class="equacao tnum"><span><b>${kcal(meta)}</b> meta</span><span class="op">−</span><span><b class="t-acc" data-consumido>${kcal(consumido)}</b> consumido</span></p>
           <button type="button" class="btn-link" data-acao="editar-meta" data-foco="editar-meta">Editar meta</button>
         </div>
       </section>
@@ -1029,6 +1046,7 @@ function vHoje(){
           </span>
           <button type="submit" class="btn btn-secondary" data-foco="salvar-peso">Salvar peso</button>
         </form>
+        ${tendencia}
         <div class="peso-rodape">${pesoRodape}</div>
       </section>
     </div>
@@ -1044,6 +1062,17 @@ function estadoVazio_(icone, titulo, texto, acao = ''){
   return `<div class="painel vazio">${ic(icone)}<h2>${titulo}</h2><p>${texto}</p>${acao}</div>`;
 }
 
+function resumoMes(mes, datas){
+  const ds = datas.filter(d => d.startsWith(mes) && temComida(S.dias[d]));
+  if (!ds.length) return null;
+  const media = ds.reduce((s, d) => s + totalDia(S.dias[d]), 0) / ds.length;
+  return {media, n: ds.length, ok: ds.filter(d => naMeta(d)).length};
+}
+function tendenciaPeso(data){
+  const de = addDias(data, -6);
+  const ws = pesos().filter(([d]) => d >= de && d <= data).map(p => p[1]);
+  return ws.length >= 2 ? Math.round(ws.reduce((a, b) => a + b, 0) / ws.length * 10) / 10 : null;
+}
 function vHistorico(){
   const datas = Object.keys(S.dias).sort().reverse();
   if (!datas.length) return cabecalho('Histórico') + estadoVazio_('hist', 'Nenhum dia registrado',
@@ -1059,7 +1088,8 @@ function vHistorico(){
     if (d.slice(0, 7) !== mes) {
       if (mes) html += '</ul>';
       mes = d.slice(0, 7);
-      const nm = fMes.format(parse(d)); html += `<h2 class="tabela-mes">${nm.charAt(0).toUpperCase() + nm.slice(1)}</h2><ul>`;
+      const nm = fMes.format(parse(d)), rm = resumoMes(mes, datas);
+      html += `<h2 class="tabela-mes"><span>${nm.charAt(0).toUpperCase() + nm.slice(1)}</span>${rm ? `<span class="t-3 tnum">média ${kcal(rm.media)} kcal · ${rm.ok} de ${rm.n} na meta</span>` : ''}</h2><ul>`;
     }
     const dia = S.dias[d], t = totalDia(dia), m = metaDia(d), ok = naMeta(d);
     const sem = d === hoje() ? 'Hoje' : fSemana.format(parse(d)).replace('.', '');
@@ -1382,16 +1412,33 @@ function abrirAlimento(ref, id){
   atualizarSugestoes(); atualizarTotal();
   if (!item) $('#al-nome').focus();
 }
+function recentes(){
+  const vistos = new Set(), lista = [];
+  const datas = Object.keys(S.dias).filter(d => d <= hoje()).sort().reverse().slice(0, 21);
+  for (const d of datas) for (const [k] of REFEICOES) for (const it of [...S.dias[d].refeicoes[k]].reverse()) {
+    const chave = semAcento(it.nome) + '|' + (it.medida || it.kcal) + '|' + it.qtd;
+    if (vistos.has(chave)) continue;
+    vistos.add(chave); lista.push(it);
+    if (lista.length >= 30) return lista;
+  }
+  return lista;
+}
 function atualizarSugestoes(){
   const bloco = $('#al-sug-bloco');
   const texto = $('#al-nome').value.trim();
   const q = semAcento(texto);
   let html = '';
+  ui.recentes = [];
   if (!ui.edit?.id) {
+    const casa = n => !q || q.split(/\s+/).every(x => semAcento(n).includes(x));
+    const nomesFreq = new Set(S.alimentosFrequentes.map(f => semAcento(f.nome)));
+    ui.recentes = recentes().filter(r => casa(r.nome) && !nomesFreq.has(semAcento(r.nome))).slice(0, q ? 3 : 5);
+    if (ui.recentes.length) html += `<p class="sug-titulo">Recentes · toque para adicionar</p>` +
+      ui.recentes.map((r, i) => `<button type="button" class="sug" data-acao="usar-recente" data-i="${i}"><b>${esc(r.nome)}<small>${esc(detalheItem(r))}</small></b><span>${kcal(r.kcal * r.qtd)} kcal</span></button>`).join('');
     let fr = S.alimentosFrequentes.filter(f => !q || q.split(/\s+/).every(x => semAcento(f.nome).includes(x)));
     fr.sort((a, b) => (b.usos - a.usos) || a.nome.localeCompare(b.nome, 'pt-BR'));
     fr = fr.slice(0, q ? 4 : 6);
-    if (fr.length) html += `<p class="sug-titulo">Frequentes · toque para adicionar</p>` +
+    if (fr.length) html += `<p class="sug-titulo"${html ? ' style="margin-top:8px"' : ''}>Frequentes · toque para adicionar</p>` +
       fr.map(f => `<button type="button" class="sug" data-acao="usar-freq" data-id="${esc(f.id)}"><b>${esc(f.nome)}${f.medida ? `<small>${esc(f.medida)}</small>` : ''}</b><span>${kcal(f.kcal)} kcal</span></button>`).join('');
   }
   const tab = buscarTabela(texto);
@@ -1515,6 +1562,25 @@ document.addEventListener('click', e => {
       const q = num($('#al-qtd').value);
       const nv = Math.max(0.5, Math.min(50, (Number.isFinite(q) ? q : 1) + Number(b.dataset.passo)));
       $('#al-qtd').value = nfQ.format(Math.round(nv * 100) / 100); atualizarTotal(); break;
+    }
+    case 'usar-recente': {
+      const r = ui.recentes?.[Number(b.dataset.i)];
+      if (!r) break;
+      const ref = ui.edit.ref;
+      garantirDia(ui.data).refeicoes[ref].push(comMedida({id: novoId(), nome: r.nome, kcal: r.kcal, qtd: r.qtd}, r));
+      salvar(); dlgA.close(); render(); aviso(`${r.nome} adicionado.`);
+      $(`[data-foco="add-${ref}"]`)?.focus();
+      break;
+    }
+    case 'repetir': {
+      const ref = b.dataset.ref;
+      const origem = S.dias[addDias(ui.data, -1)]?.refeicoes[ref] ?? [];
+      if (!origem.length) break;
+      const dia = garantirDia(ui.data);
+      origem.forEach(it => dia.refeicoes[ref].push(comMedida({id: novoId(), nome: it.nome, kcal: it.kcal, qtd: it.qtd}, it)));
+      salvar(); render(); aviso(`${NOME_REF[ref]} repetido: ${kcal(totalRef(origem))} kcal.`);
+      $(`[data-foco="add-${ref}"]`)?.focus();
+      break;
     }
     case 'usar-freq': {
       const f = S.alimentosFrequentes.find(x => x.id === b.dataset.id);
