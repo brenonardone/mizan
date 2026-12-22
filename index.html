@@ -41,7 +41,7 @@ h1,h2,h3{margin:0; line-height:1.2}
 h2{font-size:1.05rem}
 h3{font-size:1rem}
 p{margin:0}
-button,input{font:inherit; color:inherit}
+button,input,select{font:inherit; color:inherit}
 :focus-visible{outline:3px solid var(--laranja); outline-offset:2px; border-radius:8px}
 .sr{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 [hidden]{display:none!important}
@@ -103,10 +103,11 @@ button,input{font:inherit; color:inherit}
 .variacao.desce{color:var(--verde)}
 .variacao.sobe{color:var(--acima)}
 
-input[type=text],input[type=search],input:not([type]){
+input[type=text],input[type=search],input:not([type]),select{
   min-height:48px; padding:8px 12px; border-radius:12px; border:1px solid var(--borda);
   background:var(--fundo); width:100%;
 }
+select{appearance:auto; padding-right:8px}
 input::placeholder{color:var(--suave); opacity:.8}
 label{display:block; font-weight:600; font-size:.9rem}
 label > input{margin-top:4px}
@@ -220,6 +221,14 @@ dialog form{display:grid; gap:12px}
 .sug b{font-weight:600; overflow-wrap:anywhere}
 .sug span{color:var(--laranja); font-weight:800; white-space:nowrap}
 
+.calc{border:2px solid var(--laranja); border-radius:12px; padding:12px; display:grid; gap:10px; background:var(--fundo)}
+.calc-cab{display:flex; justify-content:space-between; align-items:flex-start; gap:8px}
+.calc-cab b{font-size:1.05rem; overflow-wrap:anywhere}
+.calc-cab .link{padding-top:0; min-height:32px}
+.calc .duas{grid-template-columns:1fr 1.4fr}
+.sug small{display:block; color:var(--suave); font-weight:500; font-size:.8rem}
+.dica{font-size:.85rem; color:var(--suave)}
+
 /* Aviso */
 #toast{
   position:fixed; left:50%; bottom:calc(var(--abas) + env(safe-area-inset-bottom) + 12px); transform:translateX(-50%);
@@ -264,14 +273,29 @@ dialog form{display:grid; gap:12px}
       <h2 id="al-titulo">Adicionar alimento</h2>
     </div>
     <p class="sub" id="al-refeicao"></p>
-    <label>Nome
-      <input id="al-nome" type="search" autocomplete="off" maxlength="60" placeholder="Buscar ou digitar o nome" enterkeyhint="next">
-    </label>
-    <div id="al-sug-bloco">
-      <p class="sug-titulo" id="al-sug-titulo">Frequentes · toque para adicionar</p>
-      <div class="sugestoes" id="al-sugestoes"></div>
+    <div id="al-busca">
+      <label>Alimento
+        <input id="al-nome" type="search" autocomplete="off" maxlength="60" placeholder="Ex.: arroz, banana, frango" enterkeyhint="search">
+      </label>
+      <div id="al-sug-bloco" style="margin-top:12px">
+        <div class="sugestoes" id="al-sugestoes"></div>
+      </div>
     </div>
-    <div class="duas">
+    <div id="al-calc" class="calc" hidden>
+      <div class="calc-cab">
+        <div><b id="calc-nome"></b><p class="peq suave" id="calc-info"></p></div>
+        <button type="button" class="link" data-acao="trocar-alimento">Trocar</button>
+      </div>
+      <div class="duas">
+        <label>Quantidade
+          <input id="calc-q" type="text" inputmode="decimal" autocomplete="off" maxlength="6">
+        </label>
+        <label>Medida
+          <select id="calc-u"></select>
+        </label>
+      </div>
+    </div>
+    <div id="al-manual" class="duas">
       <label>Calorias por porção
         <input id="al-kcal" type="text" inputmode="numeric" autocomplete="off" placeholder="0" maxlength="5">
       </label>
@@ -282,6 +306,7 @@ dialog form{display:grid; gap:12px}
           <button type="button" class="icone" data-acao="qtd" data-passo="0.5" aria-label="Mais meia porção">+</button>
         </span>
       </label>
+      <p class="dica" style="grid-column:1/-1;margin-top:-4px">Não achou na lista? Digite o nome e as calorias do rótulo.</p>
     </div>
     <p class="total-item" id="al-total" aria-live="polite">Total: 0 kcal</p>
     <label class="check"><input type="checkbox" id="al-freq"> Salvar nos frequentes</label>
@@ -349,6 +374,183 @@ function nomeDia(s){
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
 
+/* ================= Tabela de alimentos =================
+   Calorias aproximadas por 100 g (ou 100 ml nos líquidos), com base em tabelas
+   brasileiras de composição de alimentos (TACO) e rótulos comuns.
+   Formato: [nome, kcal por 100, 'medida:gramas;medida:gramas', líquido?] */
+const TABELA_BRUTA = [
+  // Arroz, feijão, massas e grãos
+  ['Arroz branco cozido', 128, 'colher de servir:45;colher de sopa:25;xícara:160'],
+  ['Arroz integral cozido', 124, 'colher de servir:45;colher de sopa:25;xícara:160'],
+  ['Feijão carioca cozido', 76, 'concha:140;colher de sopa:17'],
+  ['Feijão preto cozido', 77, 'concha:140;colher de sopa:17'],
+  ['Feijoada', 117, 'concha:180;prato fundo:300'],
+  ['Lentilha cozida', 93, 'concha:140;colher de sopa:20'],
+  ['Grão-de-bico cozido', 164, 'colher de sopa:22;xícara:160'],
+  ['Macarrão cozido', 158, 'pegador:110;xícara:140;prato raso:200'],
+  ['Macarrão integral cozido', 124, 'pegador:110;xícara:140'],
+  ['Lasanha à bolonhesa', 140, 'pedaço:250'],
+  ['Nhoque ao sugo', 120, 'prato raso:250'],
+  ['Cuscuz de milho', 113, 'pedaço:135;colher de sopa:25'],
+  ['Polenta cozida', 70, 'fatia:100'],
+  ['Farofa pronta', 406, 'colher de sopa:15'],
+  ['Farinha de mandioca', 361, 'colher de sopa:16'],
+  ['Aveia em flocos', 394, 'colher de sopa:15'],
+  ['Granola', 420, 'colher de sopa:12;xícara:100'],
+  ['Cereal matinal de milho', 380, 'xícara:30'],
+  ['Pipoca', 400, 'xícara:12'],
+  // Pães, bolos e salgados
+  ['Pão francês', 300, 'unidade:50'],
+  ['Pão de forma', 253, 'fatia:25'],
+  ['Pão de forma integral', 253, 'fatia:25'],
+  ['Pão sírio', 275, 'unidade:60'],
+  ['Pão doce', 330, 'unidade:50'],
+  ['Pão de queijo', 363, 'unidade pequena:20;unidade grande:50'],
+  ['Tapioca (goma hidratada)', 240, 'tapioca média:60;colher de sopa:15'],
+  ['Tortilha (wrap)', 300, 'unidade:40'],
+  ['Croissant', 410, 'unidade:60'],
+  ['Torrada', 377, 'unidade:8'],
+  ['Biscoito cream cracker', 432, 'unidade:6'],
+  ['Biscoito recheado', 472, 'unidade:13'],
+  ['Biscoito de arroz', 380, 'unidade:9'],
+  ['Bolo simples', 311, 'fatia:60'],
+  ['Bolo de chocolate', 410, 'fatia:60'],
+  ['Misto quente', 280, 'unidade:100'],
+  ['Sanduíche natural', 200, 'unidade:150'],
+  ['Hambúrguer (sanduíche simples)', 255, 'unidade:110'],
+  ['Pizza de muçarela', 270, 'fatia:110'],
+  ['Coxinha', 283, 'unidade:80'],
+  ['Pastel de carne frito', 388, 'unidade:80'],
+  ['Esfiha de carne', 320, 'unidade:75'],
+  // Carnes, ovos e peixes
+  ['Ovo cozido', 146, 'unidade:50'],
+  ['Ovo frito', 240, 'unidade:50'],
+  ['Ovo mexido', 207, 'ovo:60;colher de sopa:25'],
+  ['Omelete simples', 200, 'unidade (2 ovos):110'],
+  ['Ovo de codorna', 177, 'unidade:10'],
+  ['Peito de frango grelhado', 159, 'filé:100;colher de sopa desfiado:20'],
+  ['Coxa de frango assada', 215, 'unidade:90'],
+  ['Frango à milanesa', 260, 'filé:120'],
+  ['Strogonoff de frango', 157, 'colher de servir:60;concha:120'],
+  ['Patinho grelhado', 219, 'bife:100'],
+  ['Alcatra grelhada', 241, 'bife:100'],
+  ['Picanha grelhada', 289, 'fatia:80'],
+  ['Carne moída refogada', 212, 'colher de sopa:25'],
+  ['Lombo de porco assado', 210, 'fatia:80'],
+  ['Linguiça grelhada', 296, 'gomo:60'],
+  ['Salsicha', 257, 'unidade:50'],
+  ['Presunto', 94, 'fatia:15'],
+  ['Peito de peru', 110, 'fatia:15'],
+  ['Tilápia grelhada', 128, 'filé:100'],
+  ['Salmão grelhado', 230, 'filé:120'],
+  ['Peixe frito', 230, 'filé:100'],
+  ['Atum em lata (em água)', 116, 'colher de sopa:20;lata drenada:120'],
+  ['Sardinha em lata (em óleo)', 285, 'unidade:25;lata drenada:84'],
+  ['Camarão cozido', 90, 'colher de sopa:20'],
+  // Laticínios
+  ['Leite integral', 61, 'copo (200 ml):200;xícara:240', 1],
+  ['Leite desnatado', 35, 'copo (200 ml):200;xícara:240', 1],
+  ['Café com leite (sem açúcar)', 33, 'xícara:200', 1],
+  ['Achocolatado com leite', 85, 'copo (200 ml):200', 1],
+  ['Iogurte natural', 51, 'pote:170'],
+  ['Iogurte de frutas', 90, 'pote:170'],
+  ['Queijo muçarela', 330, 'fatia:15'],
+  ['Queijo minas frescal', 264, 'fatia:30'],
+  ['Queijo prato', 360, 'fatia:15'],
+  ['Queijo cottage', 100, 'colher de sopa:30'],
+  ['Ricota', 140, 'fatia:30'],
+  ['Requeijão', 257, 'colher de sopa:30'],
+  ['Creme de leite', 221, 'colher de sopa:15'],
+  ['Leite condensado', 313, 'colher de sopa:20'],
+  ['Leite em pó', 497, 'colher de sopa:16'],
+  ['Whey protein', 380, 'scoop:30'],
+  // Frutas
+  ['Banana prata', 98, 'unidade:65'],
+  ['Banana nanica', 92, 'unidade:100'],
+  ['Maçã', 56, 'unidade:130'],
+  ['Pera', 53, 'unidade:130'],
+  ['Laranja', 37, 'unidade:150'],
+  ['Mexerica (tangerina)', 38, 'unidade:135'],
+  ['Mamão papaia', 40, 'metade:150;fatia:100'],
+  ['Melancia', 33, 'fatia:200'],
+  ['Melão', 29, 'fatia:100'],
+  ['Abacaxi', 48, 'fatia:75'],
+  ['Manga', 51, 'unidade:200'],
+  ['Uva', 53, 'cacho pequeno:100;unidade:5'],
+  ['Morango', 30, 'unidade:12;xícara:150'],
+  ['Abacate', 96, 'colher de sopa:30'],
+  ['Goiaba', 54, 'unidade:170'],
+  ['Kiwi', 51, 'unidade:76'],
+  ['Açaí na tigela (com xarope)', 110, 'tigela pequena:200;tigela média:300'],
+  // Verduras e legumes
+  ['Salada verde (alface e tomate)', 15, 'prato raso:100'],
+  ['Alface', 11, 'folha:10;prato raso:40'],
+  ['Tomate', 15, 'unidade:100;fatia:15'],
+  ['Pepino', 10, 'unidade:200;fatia:10'],
+  ['Cenoura crua', 34, 'unidade:100;colher de sopa ralada:12'],
+  ['Cenoura cozida', 30, 'colher de sopa:25'],
+  ['Beterraba cozida', 32, 'colher de sopa:30;fatia:10'],
+  ['Brócolis cozido', 25, 'ramo:20;xícara:90'],
+  ['Couve refogada', 90, 'colher de sopa:20'],
+  ['Abobrinha cozida', 15, 'colher de sopa:30'],
+  ['Chuchu cozido', 17, 'colher de sopa:30'],
+  ['Vagem cozida', 25, 'colher de sopa:25'],
+  ['Abóbora cozida', 48, 'colher de sopa:35'],
+  ['Batata cozida', 52, 'unidade:130;colher de sopa:30'],
+  ['Purê de batata', 106, 'colher de sopa:30;colher de servir:60'],
+  ['Batata frita', 267, 'porção pequena:100'],
+  ['Batata-doce cozida', 77, 'unidade:150;pedaço:100'],
+  ['Mandioca cozida', 125, 'pedaço:100'],
+  ['Milho verde cozido', 98, 'espiga:100;colher de sopa:24'],
+  ['Sopa de legumes', 40, 'prato fundo:300;concha:150'],
+  // Gorduras, molhos e doces
+  ['Azeite de oliva', 884, 'colher de sopa:8;colher de chá:3'],
+  ['Óleo de soja', 884, 'colher de sopa:8;colher de chá:3'],
+  ['Manteiga', 726, 'colher de chá:5;colher de sopa:15'],
+  ['Margarina', 596, 'colher de chá:5;colher de sopa:15'],
+  ['Maionese', 302, 'colher de sopa:15'],
+  ['Ketchup', 100, 'colher de sopa:15'],
+  ['Pasta de amendoim', 600, 'colher de sopa:15'],
+  ['Açúcar', 387, 'colher de chá:5;colher de sopa:12'],
+  ['Mel', 309, 'colher de sopa:20'],
+  ['Doce de leite', 306, 'colher de sopa:20'],
+  ['Chocolate ao leite', 540, 'quadradinho:5;barra pequena:25'],
+  ['Brigadeiro', 400, 'unidade:20'],
+  ['Sorvete', 200, 'bola:60'],
+  ['Pudim de leite', 306, 'fatia:80'],
+  ['Gelatina pronta', 60, 'taça:120'],
+  ['Barra de cereal', 400, 'unidade:22'],
+  // Castanhas
+  ['Castanha-de-caju', 570, 'punhado:30;unidade:2.5'],
+  ['Castanha-do-pará', 643, 'unidade:4'],
+  ['Amendoim torrado', 606, 'punhado:30;colher de sopa:15'],
+  // Bebidas
+  ['Café sem açúcar', 2, 'xícara de café:50;xícara:200', 1],
+  ['Chá sem açúcar', 1, 'xícara:200', 1],
+  ['Suco de laranja natural', 45, 'copo (200 ml):200', 1],
+  ['Vitamina de banana com leite', 85, 'copo (300 ml):300', 1],
+  ['Água de coco', 22, 'copo (200 ml):200', 1],
+  ['Refrigerante', 41, 'lata (350 ml):350;copo (200 ml):200', 1],
+  ['Refrigerante zero', 1, 'lata (350 ml):350;copo (200 ml):200', 1],
+  ['Cerveja', 41, 'lata (350 ml):350;long neck (355 ml):355', 1],
+  ['Vinho tinto', 85, 'taça (150 ml):150', 1],
+  ['Energético', 45, 'lata (250 ml):250', 1]
+];
+const TABELA = TABELA_BRUTA.map(([nome, k100, med, liquido]) => {
+  const un = liquido ? 'ml' : 'g';
+  const medidas = [{rot: liquido ? 'mililitros (ml)' : 'gramas (g)', g: 1, base: true}]
+    .concat(med.split(';').map(m => { const i = m.lastIndexOf(':'); return {rot: m.slice(0, i), g: Number(m.slice(i + 1))}; }));
+  return {id: semAcento(nome).replace(/[^a-z0-9]+/g, '-'), nome, k100, un, medidas, busca: semAcento(nome)};
+});
+const TAB_ID = Object.fromEntries(TABELA.map(t => [t.id, t]));
+function buscarTabela(q, max = 8){
+  const termos = semAcento(q).split(/\s+/).filter(Boolean);
+  if (!termos.length) return [];
+  return TABELA.filter(t => termos.every(x => t.busca.includes(x)))
+    .sort((a, b) => (b.busca.startsWith(termos[0]) - a.busca.startsWith(termos[0])) || a.nome.length - b.nome.length)
+    .slice(0, max);
+}
+
 /* ================= Dados ================= */
 function estadoVazio(){ return {meta: 2000, alimentosFrequentes: [], dias: {}}; }
 function diaVazio(){ return {refeicoes: Object.fromEntries(REFEICOES.map(([k]) => [k, []])), peso: null}; }
@@ -358,7 +560,15 @@ function normItem(i){
   const nome = String(i.nome ?? '').trim().slice(0, 60);
   const k = Number(i.kcal), q = Number(i.qtd ?? 1);
   if (!nome || !Number.isFinite(k) || k < 0 || !Number.isFinite(q) || q <= 0) return null;
-  return {id: String(i.id || novoId()), nome, kcal: Math.round(k), qtd: Math.round(q * 100) / 100};
+  const r = {id: String(i.id || novoId()), nome, kcal: Math.round(k), qtd: Math.round(q * 100) / 100};
+  return comMedida(r, i);
+}
+function comMedida(r, i){
+  if (typeof i.medida === 'string' && i.medida.trim()) r.medida = i.medida.trim().slice(0, 80);
+  const t = i.tab;
+  if (t && typeof t === 'object' && TAB_ID[t.id] && Number(t.q) > 0 && Number.isInteger(Number(t.u)) && Number(t.u) >= 0 && Number(t.u) < TAB_ID[t.id].medidas.length)
+    r.tab = {id: String(t.id), q: Number(t.q), u: Number(t.u)};
+  return r;
 }
 function normalizar(o){
   if (!o || typeof o !== 'object' || Array.isArray(o)) throw new Error('formato');
@@ -372,7 +582,7 @@ function normalizar(o){
       nome: String(f?.nome ?? '').trim().slice(0, 60),
       kcal: Math.max(0, Math.round(Number(f?.kcal) || 0)),
       usos: Math.max(0, Math.round(Number(f?.usos) || 0))
-    })).filter(f => f.nome);
+    })).map((f, n) => comMedida(f, o.alimentosFrequentes[n] || {})).filter(f => f.nome);
   }
   if (o.dias && typeof o.dias === 'object') {
     for (const [k, v] of Object.entries(o.dias)) {
@@ -398,6 +608,8 @@ function carregar(){
     return normalizar(JSON.parse(raw));
   } catch (e) {
     console.warn('Mizan: não foi possível ler os dados.', e);
+    // Guarda uma cópia do conteúdo original para não perdê-lo na próxima gravação.
+    try { const raw = localStorage.getItem(CHAVE); if (raw) localStorage.setItem(CHAVE + ':copia-' + Date.now(), raw); } catch (_) {}
     return estadoVazio();
   }
 }
@@ -406,8 +618,6 @@ function salvar(){
   catch (e) { console.warn(e); aviso('Não foi possível salvar neste aparelho.'); return false; }
 }
 
-let S = carregar();
-const ui = {aba: 'hoje', data: hoje(), filtro: 30, histLimite: 60, confirmar: null, importado: null, edit: null};
 
 const temDados = d => d.peso != null || REFEICOES.some(([k]) => d.refeicoes[k].length > 0);
 const totalRef = arr => arr.reduce((s, i) => s + i.kcal * i.qtd, 0);
@@ -429,6 +639,9 @@ function pesoAnterior(data){
   const ps = pesos().filter(([d]) => d < data);
   return ps.length ? ps[ps.length - 1] : null;
 }
+
+let S = carregar();
+const ui = {aba: 'hoje', data: hoje(), filtro: 30, histLimite: 60, confirmar: null, importado: null, edit: null};
 
 /* ================= Aviso ================= */
 let tAviso;
@@ -478,7 +691,7 @@ function vHoje(){
     const lista = itens.length
       ? `<ul class="itens">${itens.map(i => `<li><button type="button" class="item" data-acao="editar-item" data-ref="${k}" data-id="${esc(i.id)}" data-foco="item-${esc(i.id)}" aria-label="Editar ${esc(i.nome)}, ${kcal(i.kcal * i.qtd)} quilocalorias">
           <span class="nome">${esc(i.nome)}</span><span class="kcal">${kcal(i.kcal * i.qtd)}</span>
-          <span class="det">${nfQ.format(i.qtd)} × ${kcal(i.kcal)} kcal</span></button></li>`).join('')}</ul>`
+          <span class="det">${esc(detalheItem(i))}</span></button></li>`).join('')}</ul>`
       : `<p class="vazio">Nada registrado.</p>`;
     return `<section class="card refeicao" aria-labelledby="r-${k}">
       <div class="cab"><h3 id="r-${k}">${nome}</h3><span class="total">${kcal(totalRef(itens))} kcal</span></div>
@@ -738,9 +951,45 @@ function vAjustes(){
 /* ================= Folha de alimento ================= */
 const dlgA = $('#dlg-alimento'), dlgM = $('#dlg-meta');
 
+function detalheItem(i){
+  if (i.medida) return i.qtd === 1 ? i.medida : `${nfQ.format(i.qtd)} × ${i.medida}`;
+  return `${nfQ.format(i.qtd)} × ${kcal(i.kcal)} kcal`;
+}
+function textoMedida(t, q, u){
+  const m = t.medidas[u];
+  if (m.base) return `${nfQ.format(q)} ${t.un}`;
+  return `${nfQ.format(q)} ${m.rot} (${nf0.format(q * m.g)} ${t.un})`;
+}
+function calcular(){
+  const t = ui.edit?.tab;
+  if (!t) return null;
+  const q = num($('#calc-q').value), u = Number($('#calc-u').value);
+  if (!Number.isFinite(q) || q <= 0 || q > 5000 || !t.medidas[u]) return {t, ok: false};
+  const gramas = q * t.medidas[u].g;
+  return {t, ok: true, q: Math.round(q * 100) / 100, u, kcal: Math.round(gramas * t.k100 / 100)};
+}
+function entrarCalculo(t, q, u){
+  if (!t) return;
+  ui.edit.tab = t;
+  $('#calc-nome').textContent = t.nome;
+  $('#calc-info').textContent = `${kcal(t.k100)} kcal a cada 100 ${t.un}`;
+  $('#calc-u').innerHTML = t.medidas.map((m, i) => `<option value="${i}">${esc(m.base ? m.rot : `${m.rot} (${nf0.format(m.g)} ${t.un})`)}</option>`).join('');
+  const ui0 = u ?? (t.medidas.length > 1 ? 1 : 0);
+  $('#calc-u').value = String(ui0);
+  $('#calc-q').value = nfQ.format(q ?? (t.medidas[ui0].base ? 100 : 1));
+  $('#al-busca').hidden = true; $('#al-manual').hidden = true; $('#al-calc').hidden = false;
+  $('#al-erro').textContent = '';
+  atualizarTotal();
+  $('#calc-q').focus(); $('#calc-q').select();
+}
+function sairCalculo(){
+  ui.edit.tab = null;
+  $('#al-busca').hidden = false; $('#al-manual').hidden = false; $('#al-calc').hidden = true;
+  atualizarSugestoes(); atualizarTotal();
+}
 function abrirAlimento(ref, id){
   const item = id ? S.dias[ui.data]?.refeicoes[ref]?.find(i => i.id === id) : null;
-  ui.edit = {ref, id: item ? item.id : null};
+  ui.edit = {ref, id: item ? item.id : null, tab: null};
   $('#al-titulo').textContent = item ? 'Editar alimento' : 'Adicionar alimento';
   $('#al-refeicao').textContent = `${NOME_REF[ref]} · ${nomeDia(ui.data)}`;
   $('#al-nome').value = item?.nome ?? '';
@@ -750,31 +999,44 @@ function abrirAlimento(ref, id){
   $('#al-salvar').textContent = item ? 'Salvar' : 'Adicionar';
   $('#al-excluir').hidden = !item;
   $('#al-erro').textContent = '';
-  atualizarSugestoes(); atualizarTotal();
+  $('#al-busca').hidden = false; $('#al-manual').hidden = false; $('#al-calc').hidden = true;
   dlgA.showModal();
+  if (item?.tab && TAB_ID[item.tab.id]) { entrarCalculo(TAB_ID[item.tab.id], item.tab.q, item.tab.u); return; }
+  atualizarSugestoes(); atualizarTotal();
   if (!item) $('#al-nome').focus();
 }
 function atualizarSugestoes(){
   const bloco = $('#al-sug-bloco');
-  if (ui.edit?.id || !S.alimentosFrequentes.length) { bloco.hidden = true; return; }
-  const q = semAcento($('#al-nome').value.trim());
-  let lista = S.alimentosFrequentes.filter(f => !q || semAcento(f.nome).includes(q));
-  lista.sort((a, b) => (b.usos - a.usos) || a.nome.localeCompare(b.nome, 'pt-BR'));
-  lista = lista.slice(0, 6);
-  bloco.hidden = !lista.length;
-  $('#al-sug-titulo').textContent = q ? 'Encontrados · toque para adicionar' : 'Frequentes · toque para adicionar';
-  $('#al-sugestoes').innerHTML = lista.map(f => `<button type="button" class="sug" data-acao="usar-freq" data-id="${esc(f.id)}"><b>${esc(f.nome)}</b><span>${kcal(f.kcal)} kcal</span></button>`).join('');
+  const texto = $('#al-nome').value.trim();
+  const q = semAcento(texto);
+  let html = '';
+  if (!ui.edit?.id) {
+    let fr = S.alimentosFrequentes.filter(f => !q || q.split(/\s+/).every(x => semAcento(f.nome).includes(x)));
+    fr.sort((a, b) => (b.usos - a.usos) || a.nome.localeCompare(b.nome, 'pt-BR'));
+    fr = fr.slice(0, q ? 4 : 6);
+    if (fr.length) html += `<p class="sug-titulo">Frequentes · toque para adicionar</p>` +
+      fr.map(f => `<button type="button" class="sug" data-acao="usar-freq" data-id="${esc(f.id)}"><b>${esc(f.nome)}${f.medida ? `<small>${esc(f.medida)}</small>` : ''}</b><span>${kcal(f.kcal)} kcal</span></button>`).join('');
+  }
+  const tab = buscarTabela(texto);
+  if (tab.length) html += `<p class="sug-titulo"${html ? ' style="margin-top:8px"' : ''}>Tabela de alimentos · toque para calcular</p>` +
+    tab.map(t => `<button type="button" class="sug" data-acao="usar-tab" data-id="${t.id}"><b>${esc(t.nome)}<small>${esc(t.medidas[1] ? t.medidas[1].rot + ' ≈ ' + kcal(t.medidas[1].g * t.k100 / 100) + ' kcal' : '')}</small></b><span>${kcal(t.k100)}<small>/100 ${t.un}</small></span></button>`).join('');
+  else if (q.length >= 2) html += `<p class="dica">Nada na tabela para “${esc(texto)}”. Informe as calorias abaixo.</p>`;
+  if (!q && !html) html = `<p class="dica">Digite para buscar entre ${TABELA.length} alimentos com calorias já calculadas.</p>`;
+  $('#al-sugestoes').innerHTML = html;
+  bloco.hidden = !html;
 }
 function atualizarTotal(){
-  const k = num($('#al-kcal').value), q = num($('#al-qtd').value);
-  const t = Number.isFinite(k) && Number.isFinite(q) ? k * q : 0;
+  let t;
+  if (ui.edit?.tab) { const c = calcular(); t = c?.ok ? c.kcal : 0; }
+  else { const k = num($('#al-kcal').value), q = num($('#al-qtd').value); t = Number.isFinite(k) && Number.isFinite(q) ? k * q : 0; }
   $('#al-total').textContent = `Total: ${kcal(Math.max(0, t))} kcal`;
 }
-function salvarFrequente(nome, k, usar){
+function salvarFrequente(nome, k, usar, extra){
   const n = semAcento(nome);
   let f = S.alimentosFrequentes.find(x => semAcento(x.nome) === n);
-  if (f) { f.kcal = k; f.nome = nome; }
+  if (f) { f.kcal = k; f.nome = nome; delete f.medida; delete f.tab; }
   else { f = {id: novoId(), nome, kcal: k, usos: 0}; S.alimentosFrequentes.push(f); }
+  if (extra) comMedida(f, extra);
   if (usar) f.usos++;
   return f;
 }
@@ -784,30 +1046,45 @@ function lerQtd(){
 }
 $('#f-alimento').addEventListener('submit', e => {
   e.preventDefault();
-  const nome = $('#al-nome').value.trim().replace(/\s+/g, ' ');
-  const k = num($('#al-kcal').value), q = lerQtd();
   const erro = $('#al-erro');
-  if (!nome) { erro.textContent = 'Informe o nome do alimento.'; $('#al-nome').focus(); return; }
-  if (!Number.isInteger(k) || k < 0 || k > 9999) { erro.textContent = 'Calorias: use um número inteiro de 0 a 9999.'; $('#al-kcal').focus(); return; }
-  if (q == null) { erro.textContent = 'Porções: use um número maior que zero (ex.: 1 ou 1,5).'; $('#al-qtd').focus(); return; }
+  let novo;
+  if (ui.edit.tab) {
+    const c = calcular();
+    if (!c.ok) { erro.textContent = 'Quantidade: use um número maior que zero (ex.: 1, 1,5 ou 150).'; $('#calc-q').focus(); return; }
+    novo = {nome: c.t.nome, kcal: c.kcal, qtd: 1, medida: textoMedida(c.t, c.q, c.u), tab: {id: c.t.id, q: c.q, u: c.u}};
+  } else {
+    const nome = $('#al-nome').value.trim().replace(/\s+/g, ' ');
+    const k = num($('#al-kcal').value), q = lerQtd();
+    if (!nome) { erro.textContent = 'Busque um alimento ou digite o nome.'; $('#al-nome').focus(); return; }
+    if (!Number.isInteger(k) || k < 0 || k > 9999) { erro.textContent = 'Escolha um alimento da tabela ou informe as calorias (0 a 9999).'; $('#al-kcal').focus(); return; }
+    if (q == null) { erro.textContent = 'Porções: use um número maior que zero (ex.: 1 ou 1,5).'; $('#al-qtd').focus(); return; }
+    novo = {nome, kcal: k, qtd: q};
+  }
   const {ref, id} = ui.edit;
   const dia = garantirDia(ui.data);
   if (id) {
     const it = dia.refeicoes[ref].find(i => i.id === id);
-    if (it) Object.assign(it, {nome, kcal: k, qtd: q});
+    if (it) { delete it.medida; delete it.tab; Object.assign(it, novo); }
   } else {
-    dia.refeicoes[ref].push({id: novoId(), nome, kcal: k, qtd: q});
-    const f = S.alimentosFrequentes.find(x => semAcento(x.nome) === semAcento(nome));
+    dia.refeicoes[ref].push({id: novoId(), ...novo});
+    const f = S.alimentosFrequentes.find(x => semAcento(x.nome) === semAcento(novo.nome));
     if (f) f.usos++;
   }
-  if ($('#al-freq').checked) salvarFrequente(nome, k, false);
+  if ($('#al-freq').checked) salvarFrequente(novo.nome, novo.kcal, false, novo);
   salvar(); dlgA.close(); render();
-  aviso(id ? 'Alimento atualizado.' : `${nome} adicionado.`);
+  aviso(id ? 'Alimento atualizado.' : `${novo.nome}: ${kcal(novo.kcal * novo.qtd)} kcal adicionadas.`);
   $(`[data-foco="add-${ref}"]`)?.focus();
 });
 $('#al-nome').addEventListener('input', atualizarSugestoes);
 $('#al-kcal').addEventListener('input', atualizarTotal);
 $('#al-qtd').addEventListener('input', atualizarTotal);
+$('#calc-q').addEventListener('input', atualizarTotal);
+$('#calc-u').addEventListener('change', () => {
+  const t = ui.edit?.tab; if (!t) return;
+  $('#calc-q').value = t.medidas[Number($('#calc-u').value)].base ? '100' : '1';
+  atualizarTotal();
+});
+
 
 /* ================= Meta ================= */
 function abrirMeta(){
@@ -855,6 +1132,8 @@ document.addEventListener('click', e => {
     case 'add-item': abrirAlimento(b.dataset.ref, null); break;
     case 'editar-item': abrirAlimento(b.dataset.ref, b.dataset.id); break;
     case 'fechar': b.closest('dialog')?.close(); break;
+    case 'trocar-alimento': sairCalculo(); $('#al-nome').focus(); break;
+    case 'usar-tab': entrarCalculo(TAB_ID[b.dataset.id]); break;
     case 'qtd': {
       const q = num($('#al-qtd').value);
       const nv = Math.max(0.5, Math.min(50, (Number.isFinite(q) ? q : 1) + Number(b.dataset.passo)));
@@ -865,7 +1144,7 @@ document.addEventListener('click', e => {
       if (!f) break;
       const q = lerQtd() ?? 1;
       const ref = ui.edit.ref;
-      garantirDia(ui.data).refeicoes[ref].push({id: novoId(), nome: f.nome, kcal: f.kcal, qtd: q});
+      garantirDia(ui.data).refeicoes[ref].push(comMedida({id: novoId(), nome: f.nome, kcal: f.kcal, qtd: q}, f));
       f.usos++;
       salvar(); dlgA.close(); render(); aviso(`${f.nome} adicionado.`);
       $(`[data-foco="add-${ref}"]`)?.focus();
