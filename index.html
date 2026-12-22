@@ -181,16 +181,26 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .passo-data .btn{height:40px}
 
 .resumo-dia{padding:var(--s5) var(--s4) var(--s4)}
-.rd-topo{display:flex; align-items:flex-end; justify-content:space-between; gap:var(--s4); flex-wrap:wrap}
 .valor-display{font-size:var(--fs-display); font-weight:var(--fw-semibold); line-height:1; letter-spacing:-.02em; color:var(--accent); margin-top:6px}
 .valor-display .unid{font-size:var(--fs-base); font-weight:var(--fw-medium); color:var(--ink-2); letter-spacing:0; margin-left:6px}
-.rd-stats{display:flex; gap:var(--s6)}
-.rd-stats dt{font-size:var(--fs-xs); font-weight:var(--fw-medium); color:var(--ink-2); letter-spacing:var(--tracking-label)}
-.rd-stats dd{font-size:var(--fs-lg); font-weight:var(--fw-semibold); line-height:1.2; margin-top:2px}
-.progresso{height:6px; border-radius:3px; background:var(--track); overflow:hidden; margin-top:var(--s5)}
-.progresso > span{display:block; height:100%; background:var(--accent); border-radius:3px}
-.progresso.acima > span{background:var(--over)}
-.rd-rodape{display:flex; justify-content:space-between; align-items:center; margin-top:var(--s2); font-size:var(--fs-sm); color:var(--ink-2)}
+.valor-display.neutro{color:var(--ink)}
+.valor-display.acima{color:var(--over)}
+/* Balança: a barra mostra a meta como um ponto fixo (o fiel) e o excesso além dele */
+.balanca{position:relative; height:8px; border-radius:4px; background:var(--track); margin:var(--s5) 0 var(--s5)}
+.balanca .cheio{position:absolute; left:0; top:0; bottom:0; background:var(--accent); border-radius:4px}
+.balanca.acima .cheio{border-radius:4px 0 0 4px}
+.balanca .excesso{position:absolute; top:0; bottom:0; background:var(--over); border-radius:0 4px 4px 0}
+.balanca .fiel{position:absolute; top:-5px; bottom:-5px; width:2px; margin-left:-1px; background:var(--ink); border-radius:1px}
+.balanca .fiel-rot{position:absolute; top:14px; transform:translateX(-50%); font-size:var(--fs-2xs); color:var(--ink-3); white-space:nowrap}
+.equacao{display:flex; align-items:baseline; gap:var(--s2); font-size:var(--fs-sm); color:var(--ink-2); flex-wrap:wrap}
+.equacao b{font-weight:var(--fw-semibold); color:var(--ink)}
+.equacao .op{color:var(--ink-3)}
+.rd-rodape{display:flex; justify-content:space-between; align-items:center; gap:var(--s3); margin-top:var(--s3); font-size:var(--fs-sm); color:var(--ink-2)}
+.tendencia{font-size:var(--fs-sm); color:var(--ink-2); margin-top:var(--s3)}
+.tendencia b{font-weight:var(--fw-semibold); color:var(--ink)}
+.linha-add.sec{color:var(--ink-2); font-weight:var(--fw-medium)}
+.linha-add.sec:hover{color:var(--ink)}
+.linha-add .t-3{font-weight:var(--fw-regular)}
 
 .peso-form{display:flex; gap:var(--s2)}
 .peso-form .campo-sufixo{flex:1}
@@ -227,7 +237,8 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 /* ---------- Histórico (tabela) ---------- */
 .tabela-cab,.tabela-linha{display:grid; grid-template-columns:76px 1fr 96px; gap:var(--s3); align-items:center; padding:0 var(--s4)}
 .tabela-cab{height:40px; font-size:var(--fs-xs); font-weight:var(--fw-medium); color:var(--ink-3); letter-spacing:var(--tracking-label); border-bottom:1px solid var(--line-soft)}
-.tabela-mes{padding:var(--s4) var(--s4) var(--s2); font-size:var(--fs-xs); font-weight:var(--fw-semibold); color:var(--ink-2); letter-spacing:var(--tracking-label)}
+.tabela-mes .t-3{font-weight:var(--fw-regular); letter-spacing:0}
+.tabela-mes{display:flex; justify-content:space-between; gap:var(--s3); flex-wrap:wrap; padding:var(--s4) var(--s4) var(--s2); font-size:var(--fs-xs); font-weight:var(--fw-semibold); color:var(--ink-2); letter-spacing:var(--tracking-label)}
 .tabela-linha{width:100%; min-height:56px; border:0; background:none; text-align:left; border-radius:0; padding-top:var(--s2); padding-bottom:var(--s2)}
 .tabela-linha:hover{background:var(--surface-2)}
 li + li > .tabela-linha{border-top:1px solid var(--line-soft)}
@@ -272,11 +283,20 @@ li + li > .tabela-linha{border-top:1px solid var(--line-soft)}
 .vazio p{color:var(--ink-2); font-size:var(--fs-sm); max-width:32ch}
 .vazio .btn{margin-top:var(--s3)}
 
+/* Faixa de aviso (informação) */
+.faixa{display:flex; align-items:center; justify-content:space-between; gap:var(--s2) var(--s4); flex-wrap:wrap;
+  background:var(--surface); border-radius:var(--r-lg); padding:var(--s3) var(--s3) var(--s3) var(--s4); margin-bottom:var(--s4);
+  box-shadow:inset 3px 0 0 var(--accent); font-size:var(--fs-sm)}
+.faixa b{font-weight:var(--fw-semibold)}
+.faixa-acoes{display:flex; gap:var(--s1)}
+.ajuste-txt .status{margin-right:6px}
+.ajuste-txt h3[tabindex]{outline:none}
+
 /* ---------- Ajustes ---------- */
 .grupo + .grupo{margin-top:var(--s6)}
 .grupo-titulo{font-size:var(--fs-xs); font-weight:var(--fw-semibold); color:var(--ink-2); letter-spacing:var(--tracking-label); margin:0 var(--s1) var(--s2)}
 .ajuste{display:grid; gap:var(--s3); padding:var(--s4)}
-.ajuste + .ajuste,.ajuste + .confirma,.confirma + .ajuste,.lista-freq + .ajuste{border-top:1px solid var(--line-soft)}
+.ajuste + .ajuste,.ajuste + .confirma,.confirma + .ajuste,.lista-freq + .confirma,.ajuste + .lista-freq,.confirma + .confirma,.lista-freq + .ajuste{border-top:1px solid var(--line-soft)}
 .ajuste-txt label,.ajuste-txt h3{display:block; font-size:var(--fs-base); font-weight:var(--fw-medium)}
 .ajuste-txt p{font-size:var(--fs-sm); color:var(--ink-2); margin-top:2px}
 .ajuste-ctl{display:flex; gap:var(--s2); align-items:center}
@@ -365,7 +385,7 @@ dialog form{display:grid}
   .btn,.icon-btn,.linha,.linha-add,.tabela-linha,.sug,.segmentado button,.abas-itens button,input,select{
     transition:background-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease),transform var(--t-fast) var(--ease);
   }
-  .progresso > span{transition:width 400ms var(--ease)}
+  .balanca .cheio,.balanca .excesso,.balanca .fiel,.balanca .fiel-rot{transition:width 400ms var(--ease),left 400ms var(--ease)}
   #toast{transition:opacity var(--t-base) var(--ease),transform var(--t-base) var(--ease)}
   #vista.entrar{animation:entrar var(--t-base) var(--ease)}
   dialog[open]{animation:subir 220ms var(--ease)}
@@ -420,8 +440,6 @@ dialog form{display:grid}
 }
 @media (max-width:380px){
   .valor-display{font-size:34px}
-  .rd-stats{gap:var(--s4)}
-  .rd-stats dd{font-size:var(--fs-md)}
   .segmentado button{padding:0 10px}
 }
 </style>
@@ -436,6 +454,7 @@ dialog form{display:grid}
     <symbol id="i-esq" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
     <symbol id="i-dir" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
     <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+    <symbol id="i-rep" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3L19.5 9"/><path d="M19.5 4.5V9H15"/><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3L4.5 15"/><path d="M4.5 19.5V15H9"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
     <symbol id="i-balanca" viewBox="0 0 24 24"><path d="M12 4v15M6 7h12M4.5 14l1.5-7 1.5 7M16.5 14l1.5-7 1.5 7M8.5 19.5h7"/><path d="M4 14a2 1.5 0 0 0 4 0M16 14a2 1.5 0 0 0 4 0"/></symbol>
   </defs>
@@ -812,14 +831,83 @@ function carregar(){
     return normalizar(JSON.parse(raw));
   } catch (e) {
     console.warn('Mizan: não foi possível ler os dados.', e);
-    // Guarda uma cópia do conteúdo original para não perdê-lo na próxima gravação.
-    try { const raw = localStorage.getItem(CHAVE); if (raw) localStorage.setItem(CHAVE + ':copia-' + Date.now(), raw); } catch (_) {}
+    // Guarda o conteúdo original entre as cópias para não perdê-lo na próxima gravação.
+    try { adicionarCopia(localStorage.getItem(CHAVE), 'Leitura com erro', true); } catch (_) {}
     return estadoVazio();
   }
 }
 function salvar(){
-  try { localStorage.setItem(CHAVE, JSON.stringify(S)); return true; }
+  let anterior = null;
+  try { anterior = localStorage.getItem(CHAVE); } catch (_) {}
+  try { localStorage.setItem(CHAVE, JSON.stringify(S)); }
   catch (e) { console.warn(e); aviso('Não foi possível salvar neste aparelho.'); return false; }
+  copiaDoDia(anterior);
+  // Se a gravação diminuiu o número de dias registrados, guarda o estado anterior.
+  try { if (anterior && resumoDados(anterior).dias > Object.keys(S.dias).length) adicionarCopia(anterior, 'Antes de remover dias'); } catch (_) {}
+  return true;
+}
+
+/* ---------- Cópias automáticas (no próprio aparelho) ----------
+   Uma cópia por dia, feita antes da primeira alteração do dia, e uma cópia
+   antes de apagar, importar, carregar exemplo ou restaurar. */
+const CHAVE_COPIAS = 'mizan:copias', CHAVE_BACKUP = 'mizan:backup', MAX_COPIAS = 8;
+let diaDaCopia = null;
+function lerCopias(){
+  try {
+    const a = JSON.parse(localStorage.getItem(CHAVE_COPIAS) || '[]');
+    return Array.isArray(a) ? a.filter(c => c && typeof c.dados === 'string' && typeof c.em === 'string') : [];
+  } catch (_) { return []; }
+}
+function gravarCopias(lista){
+  while (lista.length) {
+    try { localStorage.setItem(CHAVE_COPIAS, JSON.stringify(lista)); return true; }
+    catch (_) { lista.shift(); } // sem espaço: descarta a mais antiga e tenta de novo
+  }
+  try { localStorage.removeItem(CHAVE_COPIAS); } catch (_) {}
+  return false;
+}
+function resumoDados(raw){
+  try { const o = JSON.parse(raw); const ds = Object.keys(o?.dias || {}).sort(); return {dias: ds.length, ultimo: ds[ds.length - 1] || null}; }
+  catch (_) { return {dias: 0, ultimo: null}; }
+}
+function adicionarCopia(raw, motivo, mesmoVazia = false){
+  if (!raw) return false;
+  const r = resumoDados(raw);
+  if (!r.dias && !mesmoVazia) return false;
+  const lista = lerCopias();
+  if (lista.length && lista[lista.length - 1].dados === raw) return false;
+  lista.push({id: novoId(), em: new Date().toISOString(), dia: hoje(), motivo, dias: r.dias, ultimo: r.ultimo, dados: raw});
+  while (lista.length > MAX_COPIAS) lista.shift();
+  return gravarCopias(lista);
+}
+function copiaDoDia(anterior){
+  const h = hoje();
+  if (diaDaCopia === h) return;
+  try {
+    if (lerCopias().some(c => c.dia === h && c.motivo === 'Início do dia') || adicionarCopia(anterior, 'Início do dia')) diaDaCopia = h;
+  } catch (_) {}
+}
+function copiaAgora(motivo){ try { adicionarCopia(localStorage.getItem(CHAVE), motivo); } catch (_) {} }
+
+/* ---------- Lembrete de backup ---------- */
+function infoBackup(){ try { return JSON.parse(localStorage.getItem(CHAVE_BACKUP) || '{}') || {}; } catch (_) { return {}; } }
+function gravarInfoBackup(o){ try { localStorage.setItem(CHAVE_BACKUP, JSON.stringify({...infoBackup(), ...o})); } catch (_) {} }
+function lembreteBackup(){
+  if (Object.keys(S.dias).length < 3) return null;
+  const b = infoBackup(), h = hoje();
+  if (b.adiadoAte && b.adiadoAte > h) return null;
+  if (!b.exportado) return {nunca: true};
+  const d = diffDias(b.exportado, h);
+  return d >= 7 ? {dias: d} : null;
+}
+
+/* ---------- Armazenamento persistente ---------- */
+async function protegerArmazenamento(){
+  try {
+    if (!navigator.storage?.persist) { ui.persistente = null; return; }
+    ui.persistente = (await navigator.storage.persisted()) || (await navigator.storage.persist());
+  } catch (_) { ui.persistente = null; }
+  if (ui.aba === 'ajustes') render();
 }
 
 
@@ -845,7 +933,7 @@ function pesoAnterior(data){
 }
 
 let S = carregar();
-const ui = {aba: 'hoje', data: hoje(), filtro: 30, histLimite: 60, confirmar: null, importado: null, edit: null};
+const ui = {aba: 'hoje', data: hoje(), filtro: 30, histLimite: 60, confirmar: null, importado: null, edit: null, copiaSel: null, persistente: undefined};
 
 /* ================= Aviso ================= */
 let tAviso;
@@ -879,7 +967,10 @@ function vHoje(){
   const h = hoje(), data = ui.data, dia = S.dias[data];
   const consumido = totalDia(dia), meta = metaDia(data);
   const restante = meta - consumido, acima = restante < 0;
-  const pct = meta > 0 ? Math.min(100, consumido / meta * 100) : 0;
+  const pct = meta > 0 ? consumido / meta * 100 : 0;
+  // escala da balança: a meta fica a ~80% da largura; o excesso aparece à direita dela
+  const escala = Math.max(meta * 1.25, consumido) || 1;
+  const wCons = consumido / escala * 100, xMeta = meta / escala * 100;
   const longo = fLongo.format(parse(data));
   const sub = longo.split(', ').slice(1).join(', ') || longo;
 
@@ -898,10 +989,14 @@ function vHoje(){
     const cls = dlt < 0 ? 'desce' : dlt > 0 ? 'sobe' : 'igual';
     variacao = `<span class="delta ${cls}">${dlt === 0 ? 'Sem variação' : sinalKg(dlt)} <span class="t-3">desde ${fDiaMes(ant[0])}</span></span>`;
   }
+  const tend = tendenciaPeso(data), tendAnt = tendenciaPeso(addDias(data, -7));
+  const ritmo = tend != null && tendAnt != null ? Math.round((tend - tendAnt) * 10) / 10 : null;
+  const tendencia = tend != null ? `<p class="tendencia" title="Média dos registros dos últimos 7 dias">Tendência <b class="tnum">${kg(tend)} kg</b>${ritmo != null ? ` · <span class="tnum ${ritmo < 0 ? 't-pos' : ritmo > 0 ? 't-over' : ''}">${ritmo === 0 ? 'estável' : sinalKg(ritmo) + ' por semana'}</span>` : ''}<span class="sr"> (média dos últimos 7 dias)</span></p>` : '';
   const pesoRodape = peso != null
     ? `<span></span><button type="button" class="btn-link" data-acao="remover-peso" data-foco="remover-peso">Remover peso do dia</button>`
     : ant ? `<span>Último: ${kg(ant[1])} kg em ${fDiaMes(ant[0])}</span>` : `<span>Um registro por dia. Pode editar depois.</span>`;
 
+  const anteriorRef = S.dias[addDias(data, -1)]?.refeicoes ?? {};
   const nItens = REFEICOES.reduce((s, [k]) => s + (dia?.refeicoes[k].length ?? 0), 0);
   const refeicoes = REFEICOES.map(([k, nome]) => {
     const itens = dia?.refeicoes[k] ?? [];
@@ -912,23 +1007,31 @@ function vHoje(){
       <div class="ref-cab"><h3 id="r-${k}">${nome}</h3><span class="tnum">${itens.length ? kcal(totalRef(itens)) + ' kcal' : ''}</span></div>
       ${lista}
       <button type="button" class="linha-add" data-acao="add-item" data-ref="${k}" data-foco="add-${k}">${ic('mais')}Adicionar alimento</button>
+      ${!itens.length && anteriorRef[k]?.length ? `<button type="button" class="linha-add sec" data-acao="repetir" data-ref="${k}" data-foco="rep-${k}">${ic('rep')}Repetir ${data === h ? 'de ontem' : 'do dia anterior'} <span class="t-3 tnum">· ${kcal(totalRef(anteriorRef[k]))} kcal</span></button>` : ''}
     </div>`;
   }).join('');
 
+  const lb = data === h ? lembreteBackup() : null;
+  const faixa = lb ? `<div class="faixa" role="note">
+      <p><b>Faça um backup.</b> ${lb.nunca ? 'Seus dados ainda não foram exportados.' : `O último foi há ${lb.dias} dias.`}</p>
+      <div class="faixa-acoes">
+        <button type="button" class="btn btn-secondary btn-sm" data-acao="exportar" data-foco="faixa-exportar">Exportar</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-acao="adiar-backup" data-foco="faixa-adiar">Depois</button>
+      </div></div>` : '';
   return `${cabecalho(nomeDia(data), esc(sub), navData)}
+  ${faixa}
   <div class="pilha hoje-grid">
     <div class="pilha hoje-lateral">
       <section class="painel resumo-dia" aria-label="Calorias do dia">
-        <div class="rd-topo">
-          <div><p class="rotulo">Consumido</p><p class="valor-display tnum">${kcal(consumido)}<span class="unid">kcal</span></p></div>
-          <dl class="rd-stats">
-            <div><dt>Meta</dt><dd class="tnum">${kcal(meta)}</dd></div>
-            <div><dt>${acima ? 'Acima' : 'Restante'}</dt><dd class="tnum ${acima ? 't-over' : 't-pos'}">${kcal(Math.abs(restante))}</dd></div>
-          </dl>
+        <p class="rotulo">${acima ? 'Acima da meta' : 'Restam'}</p>
+        <p class="valor-display tnum ${acima ? 'acima' : 'neutro'}" data-restante="${Math.round(restante)}">${kcal(Math.abs(restante))}<span class="unid">kcal</span></p>
+        <div class="balanca ${acima ? 'acima' : ''}" role="progressbar" aria-label="Calorias consumidas em relação à meta" aria-valuemin="0" aria-valuemax="${meta}" aria-valuenow="${Math.round(consumido)}" aria-valuetext="${kcal(consumido)} de ${kcal(meta)} kcal (${Math.round(pct)}%)">
+          <span class="cheio" style="width:${Math.min(wCons, xMeta).toFixed(2)}%"></span>
+          ${acima ? `<span class="excesso" style="left:${xMeta.toFixed(2)}%;width:${(wCons - xMeta).toFixed(2)}%"></span>` : ''}
+          <i class="fiel" style="left:${xMeta.toFixed(2)}%"></i><span class="fiel-rot" style="left:${xMeta.toFixed(2)}%" aria-hidden="true">meta</span>
         </div>
-        <div class="progresso ${acima ? 'acima' : ''}" role="progressbar" aria-label="Progresso da meta" aria-valuemin="0" aria-valuemax="${meta}" aria-valuenow="${Math.round(consumido)}" aria-valuetext="${kcal(consumido)} de ${kcal(meta)} kcal"><span style="width:${pct.toFixed(1)}%"></span></div>
         <div class="rd-rodape">
-          <span>${acima ? `<span class="t-over">${kcal(-restante)} kcal acima da meta</span>` : Math.round(pct) + '% da meta'}</span>
+          <p class="equacao tnum"><span><b>${kcal(meta)}</b> meta</span><span class="op">−</span><span><b class="t-acc" data-consumido>${kcal(consumido)}</b> consumido</span></p>
           <button type="button" class="btn-link" data-acao="editar-meta" data-foco="editar-meta">Editar meta</button>
         </div>
       </section>
@@ -943,6 +1046,7 @@ function vHoje(){
           </span>
           <button type="submit" class="btn btn-secondary" data-foco="salvar-peso">Salvar peso</button>
         </form>
+        ${tendencia}
         <div class="peso-rodape">${pesoRodape}</div>
       </section>
     </div>
@@ -958,6 +1062,17 @@ function estadoVazio_(icone, titulo, texto, acao = ''){
   return `<div class="painel vazio">${ic(icone)}<h2>${titulo}</h2><p>${texto}</p>${acao}</div>`;
 }
 
+function resumoMes(mes, datas){
+  const ds = datas.filter(d => d.startsWith(mes) && temComida(S.dias[d]));
+  if (!ds.length) return null;
+  const media = ds.reduce((s, d) => s + totalDia(S.dias[d]), 0) / ds.length;
+  return {media, n: ds.length, ok: ds.filter(d => naMeta(d)).length};
+}
+function tendenciaPeso(data){
+  const de = addDias(data, -6);
+  const ws = pesos().filter(([d]) => d >= de && d <= data).map(p => p[1]);
+  return ws.length >= 2 ? Math.round(ws.reduce((a, b) => a + b, 0) / ws.length * 10) / 10 : null;
+}
 function vHistorico(){
   const datas = Object.keys(S.dias).sort().reverse();
   if (!datas.length) return cabecalho('Histórico') + estadoVazio_('hist', 'Nenhum dia registrado',
@@ -973,7 +1088,8 @@ function vHistorico(){
     if (d.slice(0, 7) !== mes) {
       if (mes) html += '</ul>';
       mes = d.slice(0, 7);
-      const nm = fMes.format(parse(d)); html += `<h2 class="tabela-mes">${nm.charAt(0).toUpperCase() + nm.slice(1)}</h2><ul>`;
+      const nm = fMes.format(parse(d)), rm = resumoMes(mes, datas);
+      html += `<h2 class="tabela-mes"><span>${nm.charAt(0).toUpperCase() + nm.slice(1)}</span>${rm ? `<span class="t-3 tnum">média ${kcal(rm.media)} kcal · ${rm.ok} de ${rm.n} na meta</span>` : ''}</h2><ul>`;
     }
     const dia = S.dias[d], t = totalDia(dia), m = metaDia(d), ok = naMeta(d);
     const sem = d === hoje() ? 'Hoje' : fSemana.format(parse(d)).replace('.', '');
@@ -1128,6 +1244,23 @@ function vGraficos(){
 }
 
 /* ---------- Ajustes ---------- */
+const fHora = new Intl.DateTimeFormat('pt-BR', {hour: '2-digit', minute: '2-digit'});
+function ultimoBackupTxt(){
+  const b = infoBackup();
+  if (!b.exportado) return 'Nenhum backup exportado ainda.';
+  const d = diffDias(b.exportado, hoje());
+  return `Último backup: ${d === 0 ? 'hoje' : d === 1 ? 'ontem' : `há ${d} dias`}.`;
+}
+function listaCopias(){
+  const cs = lerCopias().slice().reverse();
+  if (!cs.length) return `<div class="ajuste"><div class="ajuste-txt"><p>Nenhuma cópia ainda. A primeira é feita na próxima alteração.</p></div></div>`;
+  return `<ul class="lista-freq">${cs.map(c => {
+    const dt = new Date(c.em), quando = Number.isNaN(+dt) ? c.dia : `${nomeDia(ymd(dt))}, ${fDiaMes(ymd(dt))} às ${fHora.format(dt)}`;
+    return `<li><span class="linha-txt"><span class="nome">${esc(quando)}</span><span class="det">${esc(c.motivo)} · ${c.dias} dia${c.dias === 1 ? '' : 's'}${c.ultimo ? ' · até ' + fDiaMes(c.ultimo) : ''}</span></span>
+      <button type="button" class="btn btn-secondary btn-sm" data-acao="restaurar-copia" data-id="${esc(c.id)}" data-foco="rc-${esc(c.id)}">Restaurar</button></li>`;
+  }).join('')}</ul>
+  <div class="ajuste"><div class="ajuste-ctl"><button type="button" class="btn-link" data-acao="pedir" data-tipo="apagar-copias" data-foco="apagar-copias">Apagar cópias automáticas</button></div></div>`;
+}
 function blocoConfirma(tipo, msg, rotulo){
   if (ui.confirmar !== tipo) return '';
   return `<div class="confirma" role="alertdialog" aria-labelledby="c-${tipo}">
@@ -1177,7 +1310,7 @@ function vAjustes(){
     <h2 class="grupo-titulo" id="a-dados">Dados</h2>
     <div class="painel painel-lista">
       <div class="ajuste">
-        <div class="ajuste-txt"><h3>Backup</h3><p>${nDias} dia${nDias === 1 ? '' : 's'} registrado${nDias === 1 ? '' : 's'}. Os dados ficam só neste aparelho.</p></div>
+        <div class="ajuste-txt"><h3>Backup</h3><p>${nDias} dia${nDias === 1 ? '' : 's'} registrado${nDias === 1 ? '' : 's'}. ${ultimoBackupTxt()} Guarde o arquivo fora do celular.</p></div>
         <div class="ajuste-ctl">
           <button type="button" class="btn btn-secondary" data-acao="exportar" data-foco="exportar">Exportar JSON</button>
           <button type="button" class="btn btn-secondary" data-acao="importar" data-foco="importar">Importar JSON</button>
@@ -1188,7 +1321,24 @@ function vAjustes(){
         <div class="ajuste-txt"><h3>Dados de exemplo</h3><p>90 dias fictícios para conhecer o histórico e os gráficos.</p></div>
         <div class="ajuste-ctl"><button type="button" class="btn btn-secondary" data-acao="pedir" data-tipo="exemplo" data-foco="exemplo">Carregar exemplo</button></div>
       </div>
-      ${blocoConfirma('exemplo', 'Carregar 90 dias de exemplo? Isso substitui os dados atuais.', 'Carregar exemplo')}
+      ${blocoConfirma('exemplo', 'Carregar 90 dias de exemplo? Isso substitui os dados atuais. Uma cópia deles fica em Cópias automáticas.', 'Carregar exemplo')}
+    </div>
+  </section>
+
+  <section class="grupo" aria-labelledby="a-copias">
+    <h2 class="grupo-titulo" id="a-copias">Proteção</h2>
+    <div class="painel painel-lista">
+      <div class="ajuste">
+        <div class="ajuste-txt"><h3>Armazenamento</h3><p>${ui.persistente === true ? '<span class="status ok">protegido</span> O navegador não apaga os dados para liberar espaço.'
+          : ui.persistente === false ? '<span class="status acima">não protegido</span> O navegador pode apagar os dados se o aparelho ficar sem espaço. Instale o app na tela inicial e exporte backups.'
+          : 'Este navegador não informa se os dados estão protegidos. Exporte backups com frequência.'}</p></div>
+      </div>
+      <div class="ajuste empilha">
+        <div class="ajuste-txt"><h3 id="t-copias" tabindex="-1" data-foco="copias">Cópias automáticas</h3><p>O app guarda sozinho uma cópia por dia, outra antes de apagar, importar ou restaurar, e outra sempre que dias somem dos registros. Ficam só neste aparelho (as ${MAX_COPIAS} mais recentes).</p></div>
+      </div>
+      ${listaCopias()}
+      ${blocoConfirma('restaurar', 'Substituir os dados atuais por esta cópia? Os dados atuais viram uma nova cópia antes.', 'Restaurar cópia')}
+      ${blocoConfirma('apagar-copias', 'Apagar todas as cópias automáticas deste aparelho?', 'Apagar cópias')}
     </div>
   </section>
 
@@ -1196,7 +1346,7 @@ function vAjustes(){
     <h2 class="grupo-titulo" id="a-risco">Zona de risco</h2>
     <div class="painel painel-lista">
       <div class="ajuste">
-        <div class="ajuste-txt"><h3>Apagar tudo</h3><p>Remove refeições, pesos, meta e frequentes deste aparelho.</p></div>
+        <div class="ajuste-txt"><h3>Apagar tudo</h3><p>Remove refeições, pesos, meta e frequentes deste aparelho. Uma cópia fica em Cópias automáticas, que você pode apagar à parte.</p></div>
         <div class="ajuste-ctl"><button type="button" class="btn btn-danger" data-acao="pedir" data-tipo="apagar" data-foco="apagar">Apagar tudo</button></div>
       </div>
       ${blocoConfirma('apagar', 'Apagar todos os dados deste aparelho? Não dá para desfazer. Exporte um backup antes, se quiser.', 'Apagar tudo')}
@@ -1262,16 +1412,33 @@ function abrirAlimento(ref, id){
   atualizarSugestoes(); atualizarTotal();
   if (!item) $('#al-nome').focus();
 }
+function recentes(){
+  const vistos = new Set(), lista = [];
+  const datas = Object.keys(S.dias).filter(d => d <= hoje()).sort().reverse().slice(0, 21);
+  for (const d of datas) for (const [k] of REFEICOES) for (const it of [...S.dias[d].refeicoes[k]].reverse()) {
+    const chave = semAcento(it.nome) + '|' + (it.medida || it.kcal) + '|' + it.qtd;
+    if (vistos.has(chave)) continue;
+    vistos.add(chave); lista.push(it);
+    if (lista.length >= 30) return lista;
+  }
+  return lista;
+}
 function atualizarSugestoes(){
   const bloco = $('#al-sug-bloco');
   const texto = $('#al-nome').value.trim();
   const q = semAcento(texto);
   let html = '';
+  ui.recentes = [];
   if (!ui.edit?.id) {
+    const casa = n => !q || q.split(/\s+/).every(x => semAcento(n).includes(x));
+    const nomesFreq = new Set(S.alimentosFrequentes.map(f => semAcento(f.nome)));
+    ui.recentes = recentes().filter(r => casa(r.nome) && !nomesFreq.has(semAcento(r.nome))).slice(0, q ? 3 : 5);
+    if (ui.recentes.length) html += `<p class="sug-titulo">Recentes · toque para adicionar</p>` +
+      ui.recentes.map((r, i) => `<button type="button" class="sug" data-acao="usar-recente" data-i="${i}"><b>${esc(r.nome)}<small>${esc(detalheItem(r))}</small></b><span>${kcal(r.kcal * r.qtd)} kcal</span></button>`).join('');
     let fr = S.alimentosFrequentes.filter(f => !q || q.split(/\s+/).every(x => semAcento(f.nome).includes(x)));
     fr.sort((a, b) => (b.usos - a.usos) || a.nome.localeCompare(b.nome, 'pt-BR'));
     fr = fr.slice(0, q ? 4 : 6);
-    if (fr.length) html += `<p class="sug-titulo">Frequentes · toque para adicionar</p>` +
+    if (fr.length) html += `<p class="sug-titulo"${html ? ' style="margin-top:8px"' : ''}>Frequentes · toque para adicionar</p>` +
       fr.map(f => `<button type="button" class="sug" data-acao="usar-freq" data-id="${esc(f.id)}"><b>${esc(f.nome)}${f.medida ? `<small>${esc(f.medida)}</small>` : ''}</b><span>${kcal(f.kcal)} kcal</span></button>`).join('');
   }
   const tab = buscarTabela(texto);
@@ -1396,6 +1563,25 @@ document.addEventListener('click', e => {
       const nv = Math.max(0.5, Math.min(50, (Number.isFinite(q) ? q : 1) + Number(b.dataset.passo)));
       $('#al-qtd').value = nfQ.format(Math.round(nv * 100) / 100); atualizarTotal(); break;
     }
+    case 'usar-recente': {
+      const r = ui.recentes?.[Number(b.dataset.i)];
+      if (!r) break;
+      const ref = ui.edit.ref;
+      garantirDia(ui.data).refeicoes[ref].push(comMedida({id: novoId(), nome: r.nome, kcal: r.kcal, qtd: r.qtd}, r));
+      salvar(); dlgA.close(); render(); aviso(`${r.nome} adicionado.`);
+      $(`[data-foco="add-${ref}"]`)?.focus();
+      break;
+    }
+    case 'repetir': {
+      const ref = b.dataset.ref;
+      const origem = S.dias[addDias(ui.data, -1)]?.refeicoes[ref] ?? [];
+      if (!origem.length) break;
+      const dia = garantirDia(ui.data);
+      origem.forEach(it => dia.refeicoes[ref].push(comMedida({id: novoId(), nome: it.nome, kcal: it.kcal, qtd: it.qtd}, it)));
+      salvar(); render(); aviso(`${NOME_REF[ref]} repetido: ${kcal(totalRef(origem))} kcal.`);
+      $(`[data-foco="add-${ref}"]`)?.focus();
+      break;
+    }
     case 'usar-freq': {
       const f = S.alimentosFrequentes.find(x => x.id === b.dataset.id);
       if (!f) break;
@@ -1431,20 +1617,38 @@ document.addEventListener('click', e => {
       salvar(); render(); aviso('Alimento removido dos frequentes.'); break;
     case 'exportar': exportar(); break;
     case 'importar': $('#arquivo').value = ''; $('#arquivo').click(); break;
+    case 'restaurar-copia': ui.confirmar = 'restaurar'; ui.copiaSel = b.dataset.id; render(); $('[data-foco="c-nao"]')?.focus(); break;
+    case 'adiar-backup': gravarInfoBackup({adiadoAte: addDias(hoje(), 3)}); render(); aviso('Vou lembrar de novo em 3 dias.'); break;
     case 'pedir':
       if (b.dataset.tipo === 'exemplo' && !Object.keys(S.dias).length) { carregarExemplo(); break; }
       ui.confirmar = b.dataset.tipo; render(); $('[data-foco="c-nao"]')?.focus(); break;
     case 'confirmar-nao': {
-      const t = ui.confirmar; ui.confirmar = null; ui.importado = null; render();
-      $(`[data-foco="${t === 'apagar' ? 'apagar' : t === 'exemplo' ? 'exemplo' : 'importar'}"]`)?.focus(); break;
+      const t = ui.confirmar; ui.confirmar = null; ui.importado = null; ui.copiaSel = null; render();
+      $(`[data-foco="${t === 'apagar' ? 'apagar' : t === 'exemplo' ? 'exemplo' : t === 'restaurar' ? 'copias' : t === 'apagar-copias' ? 'apagar-copias' : 'importar'}"]`)?.focus(); break;
     }
     case 'confirmar-sim': {
       const t = ui.confirmar; ui.confirmar = null;
-      if (t === 'apagar') { S = estadoVazio(); salvar(); ui.data = hoje(); render(); aviso('Todos os dados foram apagados.'); }
-      else if (t === 'exemplo') carregarExemplo();
+      if (t === 'apagar') { copiaAgora('Antes de apagar tudo'); S = estadoVazio(); salvar(); ui.data = hoje(); render(); aviso('Dados apagados. Uma cópia ficou em Cópias automáticas.'); }
+      else if (t === 'exemplo') { copiaAgora('Antes do exemplo'); carregarExemplo(); }
       else if (t === 'importar' && ui.importado) {
+        copiaAgora('Antes de importar');
         S = ui.importado; ui.importado = null; salvar(); render();
         aviso(`Backup importado: ${Object.keys(S.dias).length} dias.`);
+      }
+      else if (t === 'restaurar') {
+        const c = lerCopias().find(x => x.id === ui.copiaSel);
+        ui.copiaSel = null;
+        try {
+          if (!c) throw new Error('sem cópia');
+          const novo = normalizar(JSON.parse(c.dados));
+          copiaAgora('Antes de restaurar');
+          S = novo; salvar(); ui.data = hoje(); render();
+          aviso(`Cópia restaurada: ${Object.keys(S.dias).length} dias.`);
+        } catch (err) { console.warn(err); render(); aviso('Não foi possível ler esta cópia.'); }
+      }
+      else if (t === 'apagar-copias') {
+        try { localStorage.removeItem(CHAVE_COPIAS); } catch (_) {}
+        diaDaCopia = null; render(); aviso('Cópias automáticas apagadas.');
       }
       $('[data-foco="exportar"]')?.focus();
       break;
@@ -1484,7 +1688,9 @@ function exportar(){
   a.href = url; a.download = `mizan-backup-${hoje()}.json`;
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
-  aviso('Backup exportado.');
+  gravarInfoBackup({exportado: hoje(), adiadoAte: null});
+  aviso('Backup exportado. Guarde o arquivo fora do celular, como no Drive ou no e-mail.');
+  if (ui.aba !== 'ajustes') render();
 }
 $('#arquivo').addEventListener('change', async e => {
   const arq = e.target.files?.[0];
@@ -1553,6 +1759,7 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('storage', e => { if (e.key === CHAVE) { S = carregar(); render(); } });
 render();
+protegerArmazenamento();
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW:', err)));
 }
