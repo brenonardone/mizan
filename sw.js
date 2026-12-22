@@ -1,5 +1,5 @@
 // Mizan — service worker. Mude VERSAO a cada publicação para atualizar o cache.
-const VERSAO = 'mizan-v2';
+const VERSAO = 'mizan-v3';
 const ARQUIVOS = [
   './',
   './index.html',
@@ -8,7 +8,10 @@ const ARQUIVOS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './fonts/plex-sans-400.woff2',
+  './fonts/plex-sans-500.woff2',
+  './fonts/plex-sans-600.woff2'
 ];
 
 self.addEventListener('install', e => {
