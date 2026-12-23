@@ -157,7 +157,7 @@ main{
 /* ---------- Campos ---------- */
 .campo{display:grid; gap:6px}
 .campo > span:first-child,.campo-rotulo{font-size:var(--fs-sm); font-weight:var(--fw-medium); color:var(--ink-2)}
-input[type=text],input[type=search],select{
+input[type=text],input[type=search],input[type=password],select{
   width:100%; height:var(--h-control); padding:0 var(--s3);
   border:1px solid var(--line); border-radius:var(--r-md); background:var(--bg); color:var(--ink);
   font-size:16px; /* evita zoom no iOS */
@@ -365,6 +365,10 @@ li + li > .tabela-linha{border-top:1px solid var(--line-soft)}
 .confirma{padding:var(--s4); background:var(--surface-2)}
 .confirma p{font-weight:var(--fw-medium); margin-bottom:var(--s3)}
 .confirma .acoes{display:flex; gap:var(--s2); flex-wrap:wrap}
+.sync-campos{display:grid; gap:var(--s3)}
+.ajuste .dica a{color:var(--ink); text-underline-offset:3px}
+.ajuste .dica b{font-weight:var(--fw-semibold); color:var(--ink-2)}
+.confirma .dica{margin-top:var(--s3)}
 .rodape-app{text-align:center; font-size:var(--fs-xs); color:var(--ink-3); margin-top:var(--s8)}
 
 /* ---------- Navegação ---------- */
@@ -464,6 +468,8 @@ dialog form{display:grid}
   .ajuste-ctl{min-width:260px}
   .ajuste-ctl.duas{min-width:0}
   .ajuste.empilha{grid-template-columns:1fr}
+  .sync-campos{grid-template-columns:2fr 1fr}
+  .sync-campos .campo:last-child{grid-column:1 / -1}
   dialog{width:var(--w-dialog); margin:auto; border-radius:var(--r-lg); max-height:86dvh}
   dialog[open]{animation-name:aparecer}
   .dlg-rodape{padding-bottom:var(--s4)}
@@ -1086,6 +1092,7 @@ function salvar(){
   copiaDoDia(anterior);
   // Se a gravação diminuiu o número de dias registrados, guarda o estado anterior.
   try { if (anterior && resumoDados(anterior).dias > Object.keys(S.dias).length) adicionarCopia(anterior, 'Antes de remover dias'); } catch (_) {}
+  if (!aplicandoRemoto) marcarAlteracao();
   return true;
 }
 
@@ -1131,11 +1138,183 @@ function copiaDoDia(anterior){
 }
 function copiaAgora(motivo){ try { adicionarCopia(localStorage.getItem(CHAVE), motivo); } catch (_) {} }
 
+/* ---------- Sincronização com o GitHub ----------
+   Grava os dados no arquivo dados.json de um repositório, numa branch própria, pela API do GitHub.
+   O token fica só neste aparelho, em outra chave: não entra no backup nem nas cópias. */
+const CHAVE_SYNC = 'mizan:sync', API_GH = 'https://api.github.com', ARQ_SYNC = 'dados.json';
+function lerSync(){
+  try { const o = JSON.parse(localStorage.getItem(CHAVE_SYNC) || 'null'); return o && o.token && o.repo && o.branch ? o : null; }
+  catch (_) { return null; }
+}
+function gravarSync(o){ try { if (o) localStorage.setItem(CHAVE_SYNC, JSON.stringify(o)); else localStorage.removeItem(CHAVE_SYNC); } catch (_) {} }
+let sync = lerSync(), aplicandoRemoto = false;
+const syncEstado = {rodando: false, erro: null, timer: null, deNovo: false};
+function marcarAlteracao(){
+  if (!sync) return;
+  sync.pendente = true; sync.alteradoEm = new Date().toISOString(); gravarSync(sync);
+  clearTimeout(syncEstado.timer); syncEstado.timer = setTimeout(() => sincronizar(), 4000);
+  atualizarSyncUi();
+}
+const paraB64 = t => { const b = new TextEncoder().encode(t); let r = ''; for (let i = 0; i < b.length; i += 0x8000) r += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(r); };
+const deB64 = t => new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g, '')), c => c.charCodeAt(0)));
+function gh(caminho, op = {}, cfg = sync){
+  return fetch(API_GH + caminho, {...op, cache: 'no-store', headers: {
+    Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + cfg.token, 'X-GitHub-Api-Version': '2022-11-28',
+    ...(op.body ? {'Content-Type': 'application/json'} : {}), ...(op.headers || {})}});
+}
+function erroGh(r){
+  const m = r.status === 401 ? 'Token inválido ou expirado. Gere outro e conecte de novo.'
+    : r.status === 403 && r.headers.get('x-ratelimit-remaining') === '0' ? 'Limite de uso da API do GitHub atingido. Tento de novo mais tarde.'
+    : r.status === 403 ? 'Sem permissão. O token precisa de acesso de escrita em Contents neste repositório.'
+    : r.status === 404 ? 'Repositório não encontrado, ou o token não tem acesso a ele.'
+    : `O GitHub respondeu com erro ${r.status}. Tento de novo mais tarde.`;
+  const e = new Error(m); e.status = r.status; return e;
+}
+const msgErro = e => e instanceof TypeError ? 'Sem conexão com o GitHub. Tento de novo quando voltar.' : e.message;
+const caminhoArq = cfg => `/repos/${cfg.repo}/contents/${ARQ_SYNC}`;
+async function lerRemoto(cfg = sync){
+  const url = `${caminhoArq(cfg)}?ref=${encodeURIComponent(cfg.branch)}`;
+  const r = await gh(url, {}, cfg);
+  if (r.status === 404) return null;
+  if (!r.ok) throw erroGh(r);
+  const j = await r.json();
+  let texto;
+  if (j.encoding === 'base64' && j.content) texto = deB64(j.content);
+  else { // arquivo acima de 1 MB: a API manda o conteúdo bruto
+    const r2 = await gh(url, {headers: {Accept: 'application/vnd.github.raw'}}, cfg);
+    if (!r2.ok) throw erroGh(r2);
+    texto = await r2.text();
+  }
+  return {sha: j.sha, texto};
+}
+async function escreverRemoto(texto, sha, cfg = sync){
+  const corpo = {message: `Mizan: dados de ${fDiaMes(hoje())}`, content: paraB64(texto), branch: cfg.branch};
+  if (sha) corpo.sha = sha;
+  const r = await gh(caminhoArq(cfg), {method: 'PUT', body: JSON.stringify(corpo)}, cfg);
+  if (r.status === 409 || r.status === 422) { const e = new Error('O arquivo mudou no GitHub durante o envio.'); e.conflito = true; throw e; }
+  if (!r.ok) throw erroGh(r);
+  return (await r.json()).content.sha;
+}
+async function garantirBranch(cfg, padrao){
+  const r = await gh(`/repos/${cfg.repo}/branches/${encodeURIComponent(cfg.branch)}`, {}, cfg);
+  if (r.ok) return;
+  if (r.status !== 404) throw erroGh(r);
+  const rr = await gh(`/repos/${cfg.repo}/git/ref/heads/${encodeURIComponent(padrao)}`, {}, cfg);
+  if (!rr.ok) throw erroGh(rr);
+  const base = (await rr.json()).object.sha;
+  const rc = await gh(`/repos/${cfg.repo}/git/refs`, {method: 'POST', body: JSON.stringify({ref: 'refs/heads/' + cfg.branch, sha: base})}, cfg);
+  if (!rc.ok) throw erroGh(rc);
+}
+const textoLocal = () => JSON.stringify({app: 'mizan', versao: 2, atualizadoEm: sync?.alteradoEm || new Date().toISOString(), ...S}, null, 1);
+function aplicarRemoto(texto){
+  let novo;
+  try { novo = normalizar(JSON.parse(texto)); }
+  catch (_) { throw new Error('O arquivo dados.json no GitHub não é um backup válido do Mizan.'); }
+  copiaAgora('Antes de sincronizar');
+  aplicandoRemoto = true;
+  try { S = novo; salvar(); } finally { aplicandoRemoto = false; }
+  render();
+}
+async function sincronizar(manual = false){
+  if (!sync) return;
+  if (syncEstado.rodando) { syncEstado.deNovo = true; return; }
+  clearTimeout(syncEstado.timer);
+  syncEstado.rodando = true; syncEstado.erro = null; atualizarSyncUi();
+  let repetir = false;
+  try {
+    const rem = await lerRemoto();
+    const marca = sync.alteradoEm;
+    if (rem && rem.sha !== sync.sha) {
+      // o arquivo mudou em outro aparelho desde a última sincronização
+      let remEm = '';
+      try { remEm = JSON.parse(rem.texto).atualizadoEm || ''; } catch (_) {}
+      if (!sync.pendente || remEm > (sync.alteradoEm || '')) {
+        const tinhaLocal = sync.pendente;
+        aplicarRemoto(rem.texto);
+        sync.sha = rem.sha; sync.pendente = false;
+        if (tinhaLocal) aviso('Os dados de outro aparelho eram mais novos. Os deste ficaram em Cópias automáticas.');
+      } else {
+        adicionarCopia(rem.texto, 'Versão do GitHub substituída');
+        sync.sha = await escreverRemoto(textoLocal(), rem.sha);
+        if (sync.alteradoEm === marca) sync.pendente = false;
+      }
+    } else if (sync.pendente || !rem) {
+      sync.sha = await escreverRemoto(textoLocal(), rem?.sha);
+      if (sync.alteradoEm === marca) sync.pendente = false;
+    }
+    sync.ultimo = new Date().toISOString(); gravarSync(sync);
+    if (manual) aviso('Sincronizado com o GitHub.');
+  } catch (e) {
+    console.warn('Sync:', e);
+    if (e.conflito && !manual) repetir = true;
+    else { syncEstado.erro = msgErro(e); if (manual) aviso(syncEstado.erro); }
+  } finally {
+    syncEstado.rodando = false;
+    if (sync && (repetir || syncEstado.deNovo || sync.pendente && !syncEstado.erro)) {
+      syncEstado.deNovo = false;
+      if (repetir || sync.pendente) syncEstado.timer = setTimeout(() => sincronizar(), repetir ? 300 : 4000);
+    }
+    atualizarSyncUi();
+    if (ui.aba === 'hoje') render();
+  }
+}
+async function conectar(cfg){
+  const r = await gh(`/repos/${cfg.repo}`, {}, cfg);
+  if (!r.ok) throw erroGh(r);
+  const info = await r.json();
+  if (info.permissions && !info.permissions.push) throw new Error('O token só pode ler este repositório. Dê a permissão Contents: Read and write.');
+  if (cfg.branch === info.default_branch) throw new Error(`Use uma branch separada (ex.: dados). Gravar na ${info.default_branch} publicaria o site a cada alteração.`);
+  cfg.privado = !!info.private;
+  await garantirBranch(cfg, info.default_branch);
+  const rem = await lerRemoto(cfg);
+  const novo = {...cfg, sha: null, pendente: false};
+  if (!rem) {
+    sync = {...novo, pendente: true, alteradoEm: new Date().toISOString()}; gravarSync(sync);
+    await sincronizar();
+    if (!syncEstado.erro) aviso('Conectado. Seus dados foram enviados ao GitHub.');
+    return;
+  }
+  let remoto;
+  try { remoto = normalizar(JSON.parse(rem.texto)); }
+  catch (_) { throw new Error('O arquivo dados.json no GitHub não é um backup válido do Mizan.'); }
+  const nRem = Object.keys(remoto.dias).length;
+  if (!Object.keys(S.dias).length) {
+    sync = {...novo, sha: rem.sha}; aplicarRemoto(rem.texto);
+    sync.ultimo = new Date().toISOString(); gravarSync(sync);
+    aviso(`Conectado. ${nRem} dia${nRem === 1 ? '' : 's'} recuperado${nRem === 1 ? '' : 's'} do GitHub.`);
+    return;
+  }
+  if (JSON.stringify(remoto) === JSON.stringify(normalizar(JSON.parse(JSON.stringify(S))))) {
+    sync = {...novo, sha: rem.sha, ultimo: new Date().toISOString()}; gravarSync(sync);
+    aviso('Conectado. Os dados já estavam iguais.');
+    return;
+  }
+  // os dois lados têm dados diferentes: a pessoa escolhe
+  const ds = Object.keys(remoto.dias).sort();
+  ui.syncEscolha = {cfg: novo, rem, nRem, ultRem: ds[ds.length - 1] || null};
+  ui.confirmar = 'sync-escolha';
+}
+function statusSync(){
+  if (syncEstado.rodando) return 'Sincronizando…';
+  if (syncEstado.erro) return `<span class="status acima">erro</span> ${esc(syncEstado.erro)}`;
+  if (sync.pendente) return 'Alterações aguardando envio.';
+  if (sync.ultimo) { const d = new Date(sync.ultimo); return `<span class="status ok">em dia</span> Última sincronização: ${nomeDia(ymd(d)).toLowerCase()} às ${fHora.format(d)}.`; }
+  return 'Ainda não sincronizado.';
+}
+function atualizarSyncUi(){ const el = $('[data-sync-status]'); if (el && sync) el.innerHTML = statusSync(); }
+function repoPadrao(){
+  const h = location.hostname;
+  if (!h.endsWith('.github.io')) return '';
+  const dono = h.split('.')[0], pasta = location.pathname.split('/').filter(Boolean)[0];
+  return `${dono}/${pasta || h}`;
+}
+
 /* ---------- Lembrete de backup ---------- */
 function infoBackup(){ try { return JSON.parse(localStorage.getItem(CHAVE_BACKUP) || '{}') || {}; } catch (_) { return {}; } }
 function gravarInfoBackup(o){ try { localStorage.setItem(CHAVE_BACKUP, JSON.stringify({...infoBackup(), ...o})); } catch (_) {} }
 function lembreteBackup(){
   if (Object.keys(S.dias).length < 3) return null;
+  if (sync?.ultimo && diffDias(ymd(new Date(sync.ultimo)), hoje()) < 7) return null;
   const b = infoBackup(), h = hoje();
   if (b.adiadoAte && b.adiadoAte > h) return null;
   if (!b.exportado) return {nunca: true};
@@ -1297,12 +1476,15 @@ function vHoje(){
   }).join('');
 
   const lb = data === h ? lembreteBackup() : null;
-  const faixa = lb ? `<div class="faixa" role="note">
+  const faixaSync = data === h && sync && syncEstado.erro ? `<div class="faixa" role="note">
+      <p><b>A sincronização falhou.</b> ${esc(syncEstado.erro)}</p>
+      <div class="faixa-acoes"><button type="button" class="btn btn-secondary btn-sm" data-acao="aba" data-aba="ajustes" data-foco="faixa-sync">Ver ajustes</button></div></div>` : '';
+  const faixa = faixaSync || lb ? faixaSync + (lb ? `<div class="faixa" role="note">
       <p><b>Faça um backup.</b> ${lb.nunca ? 'Seus dados ainda não foram exportados.' : `O último foi há ${lb.dias} dias.`}</p>
       <div class="faixa-acoes">
         <button type="button" class="btn btn-secondary btn-sm" data-acao="exportar" data-foco="faixa-exportar">Exportar</button>
         <button type="button" class="btn btn-ghost btn-sm" data-acao="adiar-backup" data-foco="faixa-adiar">Depois</button>
-      </div></div>` : '';
+      </div></div>` : '') : '';
   return `${cabecalho(nomeDia(data), esc(sub), navData)}
   ${faixa}
   <div class="pilha hoje-grid">
@@ -1705,6 +1887,39 @@ function blocoConfirma(tipo, msg, rotulo){
       <button type="button" class="btn btn-secondary btn-sm" data-acao="confirmar-nao" data-foco="c-nao">Cancelar</button>
     </div></div>`;
 }
+function blocoSync(){
+  if (!sync) {
+    const f = ui.syncForm || {repo: repoPadrao(), branch: 'dados'};
+    const e = ui.syncEscolha;
+    const escolha = ui.confirmar === 'sync-escolha' && e ? `<div class="confirma" role="alertdialog" aria-labelledby="c-sync">
+      <p id="c-sync">O GitHub já tem dados (${e.nRem} dia${e.nRem === 1 ? '' : 's'}${e.ultRem ? ', até ' + fDiaMes(e.ultRem) : ''}) e este aparelho também (${Object.keys(S.dias).length} dias). Quais manter?</p>
+      <div class="acoes">
+        <button type="button" class="btn btn-secondary btn-sm" data-acao="sync-remoto" data-foco="c-sim">Usar os do GitHub</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-acao="sync-local">Enviar os deste aparelho</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-acao="confirmar-nao" data-foco="c-nao">Cancelar</button>
+      </div>
+      <p class="dica">A versão que não for escolhida fica guardada em Cópias automáticas.</p></div>` : '';
+    return `<form class="ajuste empilha" data-form="sync-conectar">
+      <div class="ajuste-txt"><h3>Sincronizar com o GitHub</h3><p>Guarda seus dados no arquivo ${ARQ_SYNC} de um repositório seu, poucos segundos depois de cada alteração. Se limpar o navegador ou trocar de celular, é só conectar de novo para recuperar tudo.</p></div>
+      <div class="sync-campos">
+        <label class="campo"><span>Repositório</span><input id="sy-repo" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="usuario/repositorio" value="${esc(f.repo)}"></label>
+        <label class="campo"><span>Branch</span><input id="sy-branch" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" value="${esc(f.branch)}"></label>
+        <label class="campo"><span>Token de acesso</span><input id="sy-token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+      </div>
+      <p class="dica">Crie o token em <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com › Settings › Developer settings › Fine-grained tokens</a>. Em Repository access, escolha só este repositório; em Permissions, dê <b>Contents: Read and write</b>. O token fica só neste aparelho: guarde uma cópia num gerenciador de senhas para conectar de novo.</p>
+      ${ui.syncErro ? `<p class="erro" role="alert">${esc(ui.syncErro)}</p>` : ''}
+      <div class="ajuste-ctl"><button type="submit" class="btn btn-primary" data-foco="sy-conectar" ${ui.syncConectando ? 'disabled' : ''}>${ui.syncConectando ? 'Conectando…' : 'Conectar'}</button></div>
+    </form>${escolha}`;
+  }
+  return `<div class="ajuste">
+      <div class="ajuste-txt"><h3>Sincronizar com o GitHub</h3><p data-sync-status aria-live="polite">${statusSync()}</p><p class="t-3">${esc(sync.repo)} · branch ${esc(sync.branch)} · ${ARQ_SYNC}</p></div>
+      <div class="ajuste-ctl">
+        <button type="button" class="btn btn-secondary" data-acao="sync-agora" data-foco="sync-agora">Sincronizar agora</button>
+        <button type="button" class="btn btn-ghost" data-acao="sync-sair" data-foco="sync-sair">Desconectar</button>
+      </div>
+    </div>
+    ${sync.privado ? '' : `<div class="ajuste"><div class="ajuste-txt"><p><span class="status acima">repositório público</span> Qualquer pessoa pode ver seu peso, refeições e treinos no github.com. O arquivo não aparece no site do app. Para manter privado, desconecte e conecte um repositório privado.</p></div></div>`}`;
+}
 function vAjustes(){
   const fr = [...S.alimentosFrequentes].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
   const nDias = Object.keys(S.dias).length;
@@ -1789,6 +2004,11 @@ function vAjustes(){
     </div>
   </section>
 
+  <section class="grupo" aria-labelledby="a-sync">
+    <h2 class="grupo-titulo" id="a-sync">Sincronização</h2>
+    <div class="painel painel-lista">${blocoSync()}</div>
+  </section>
+
   <section class="grupo" aria-labelledby="a-copias">
     <h2 class="grupo-titulo" id="a-copias">Proteção</h2>
     <div class="painel painel-lista">
@@ -1813,7 +2033,7 @@ function vAjustes(){
         <div class="ajuste-txt"><h3>Apagar tudo</h3><p>Remove refeições, pesos, treinos, rotinas, meta e frequentes deste aparelho. Uma cópia fica em Cópias automáticas, que você pode apagar à parte.</p></div>
         <div class="ajuste-ctl"><button type="button" class="btn btn-danger" data-acao="pedir" data-tipo="apagar" data-foco="apagar">Apagar tudo</button></div>
       </div>
-      ${blocoConfirma('apagar', 'Apagar todos os dados deste aparelho? Não dá para desfazer. Exporte um backup antes, se quiser.', 'Apagar tudo')}
+      ${blocoConfirma('apagar', sync ? 'Apagar todos os dados deste aparelho e do arquivo no GitHub? As versões antigas ficam no histórico de commits da branch.' : 'Apagar todos os dados deste aparelho? Não dá para desfazer. Exporte um backup antes, se quiser.', 'Apagar tudo')}
     </div>
   </section>
   <p class="rodape-app">Mizan · funciona offline</p>`;
@@ -2233,6 +2453,25 @@ document.addEventListener('click', e => {
       break;
     }
     case 'add-ex': abrirExercicio(); break;
+    case 'sync-agora': sincronizar(true); break;
+    case 'sync-sair':
+      clearTimeout(syncEstado.timer); sync = null; syncEstado.erro = null; gravarSync(null); render();
+      aviso('Desconectado. Os dados continuam neste aparelho e no GitHub.'); $('[data-foco="sy-conectar"]')?.focus(); break;
+    case 'sync-remoto': case 'sync-local': {
+      const e = ui.syncEscolha; ui.syncEscolha = null; ui.confirmar = null;
+      if (!e) break;
+      if (a === 'sync-remoto') {
+        sync = {...e.cfg, sha: e.rem.sha};
+        try { aplicarRemoto(e.rem.texto); sync.ultimo = new Date().toISOString(); gravarSync(sync); aviso(`Conectado. Usando os ${e.nRem} dias do GitHub; os deste aparelho ficaram em Cópias automáticas.`); }
+        catch (err) { sync = null; ui.syncErro = err.message; }
+        render();
+      } else {
+        adicionarCopia(e.rem.texto, 'Versão do GitHub substituída');
+        sync = {...e.cfg, sha: e.rem.sha, pendente: true, alteradoEm: new Date().toISOString()}; gravarSync(sync);
+        render(); sincronizar().then(() => { if (!syncEstado.erro) aviso('Conectado. Os dados deste aparelho foram enviados ao GitHub.'); });
+      }
+      break;
+    }
     case 'ex-escolher': {
       const base = b.dataset.id ? EX_ID[b.dataset.id] : ui.exRec[Number(b.dataset.rec)];
       if (base) adicionarExercicio({ex: base.ex ?? (b.dataset.id ? base.id : undefined), nome: base.nome, tipo: base.tipo, met: base.met});
@@ -2338,9 +2577,9 @@ document.addEventListener('click', e => {
       if (b.dataset.tipo === 'exemplo' && !Object.keys(S.dias).length) { carregarExemplo(); break; }
       ui.confirmar = b.dataset.tipo; render(); $('[data-foco="c-nao"]')?.focus(); break;
     case 'confirmar-nao': {
-      const t = ui.confirmar || ''; ui.confirmar = null; ui.importado = null; ui.copiaSel = null; render();
+      const t = ui.confirmar || ''; ui.confirmar = null; ui.importado = null; ui.copiaSel = null; ui.syncEscolha = null; render();
       const alvo = t.startsWith('ref:') ? 'rm-' + t.slice(4) : t.startsWith('ex:') ? 'exr-' + t.slice(3) : t.startsWith('rot:') ? 'rot-rm-' + t.slice(4)
-        : ({apagar: 'apagar', exemplo: 'exemplo', restaurar: 'copias', 'apagar-copias': 'apagar-copias'}[t] ?? 'importar');
+        : ({apagar: 'apagar', exemplo: 'exemplo', restaurar: 'copias', 'apagar-copias': 'apagar-copias', 'sync-escolha': 'sy-conectar'}[t] ?? 'importar');
       $(`[data-foco="${CSS.escape(alvo)}"]`)?.focus(); break;
     }
     case 'confirmar-sim': {
@@ -2397,6 +2636,19 @@ document.addEventListener('submit', e => {
     const v = num($('#meta-aj').value);
     if (!validarMeta(v)) { aviso('Meta: use um número entre 500 e 10.000.'); $('#meta-aj').focus(); return; }
     aplicarMetaGlobal(v); salvar(); render(); aviso('Meta salva.');
+  } else if (f === 'sync-conectar') {
+    const repo = $('#sy-repo').value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/, '').replace(/\/+$/, '');
+    const branch = $('#sy-branch').value.trim() || 'dados';
+    const token = $('#sy-token').value.trim();
+    ui.syncForm = {repo, branch};
+    ui.syncErro = !/^[\w.-]+\/[\w.-]+$/.test(repo) ? 'Repositório: use o formato usuario/repositorio.'
+      : !/^[\w.-]+(\/[\w.-]+)*$/.test(branch) ? 'Nome de branch inválido.'
+      : !token ? 'Cole o token de acesso.' : null;
+    if (ui.syncErro) { render(); $('[data-foco="sy-conectar"]')?.focus(); return; }
+    ui.syncConectando = true; render();
+    conectar({repo, branch, token})
+      .catch(err => { console.warn(err); sync = null; gravarSync(null); ui.syncErro = msgErro(err); })
+      .finally(() => { ui.syncConectando = false; render(); $(ui.confirmar === 'sync-escolha' ? '[data-foco="c-nao"]' : sync ? '[data-foco="sync-agora"]' : '[data-foco="sy-conectar"]')?.focus(); });
   } else if (f === 'nova-ref') {
     const nome = $('#nr-nome').value.trim().replace(/\s+/g, ' ');
     if (!nome) { aviso('Informe o nome da refeição.'); $('#nr-nome').focus(); return; }
@@ -2520,9 +2772,16 @@ document.addEventListener('visibilitychange', () => {
   const h = hoje();
   if (h !== diaAberto) { if (ui.data === diaAberto) ui.data = h; diaAberto = h; render(); }
 });
-window.addEventListener('storage', e => { if (e.key === CHAVE) { S = carregar(); render(); } });
+// Sincroniza ao voltar para o app, ao sair dele (envia o que ficou pendente) e quando a conexão volta
+document.addEventListener('visibilitychange', () => { if (sync && (document.visibilityState === 'visible' || sync.pendente)) sincronizar(); });
+window.addEventListener('online', () => { if (sync) sincronizar(); });
+window.addEventListener('storage', e => {
+  if (e.key === CHAVE) { S = carregar(); render(); }
+  if (e.key === CHAVE_SYNC) { sync = lerSync(); if (ui.aba === 'ajustes') render(); }
+});
 render();
 protegerArmazenamento();
+if (sync) sincronizar();
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW:', err)));
 }

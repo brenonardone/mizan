@@ -35,6 +35,7 @@ fonts/                        IBM Plex Sans (licença OFL), servida localmente p
 
 - **Refeições:** a lista padrão fica em **Ajustes > Refeições** (adicionar, remover, reordenar). Para mudar um dia só, toque em **Editar** na lista de refeições de Hoje ou em **Adicionar refeição**.
 - **Treino:** registre exercícios com séries, repetições e carga (ou tempo/duração). O gasto é estimado por MET × peso × tempo, descontando o repouso (Compendium of Physical Activities); dá para informar as calorias do relógio. Salve o treino como rotina, escolha os dias da semana e registre com um toque. Por padrão, o gasto soma à meta do dia (desligue em **Ajustes > Treino**).
+- **Sincronização com o GitHub (Ajustes > Sincronização):** grava `dados.json` na branch `dados` do repositório, poucos segundos depois de cada alteração, e busca as mudanças ao abrir o app. Use um token *fine-grained* com acesso só ao repositório e permissão **Contents: Read and write**; ele fica só no aparelho. Depois de limpar o navegador ou trocar de celular, conecte de novo para recuperar tudo. Cada sincronização vira um commit, então versões antigas ficam no histórico da branch. **Atenção:** se o repositório for público, qualquer pessoa pode ver o arquivo no github.com (ele não aparece no site do app).
 - Para testar os gráficos: **Ajustes > Carregar exemplo**.
 - Faça backup em **Ajustes > Exportar JSON** de vez em quando.
 - Ao publicar uma versão nova, mude `VERSAO` em `sw.js` para os aparelhos pegarem a atualização.
