@@ -258,7 +258,7 @@ function resolverPecas(anim, p, res){
         out.push({...base, tipo: 'alavanca', a: e.de, b: add(fim, mul(dir, e.sobra ?? 0.12)), r: 0.025, anilha: e.anilha || 0.225, fim});
       } else if (e.tipo === 'kettlebell') {
         const c = pontoNomeado(res, e.para || 'M'), dir = norm(sub(mul(add(res.pts.We, res.pts.Wd), 0.5), c));
-        out.push({...base, tipo: 'kettlebell', c: add(c, mul(dir, -0.11)), alca: c, r: 0.1});
+        out.push({...base, tipo: 'kettlebell', c: add(c, mul(dir, -0.15)), alca: c, r: 0.1});
       }
       else if (e.tipo === 'halter') {
         for (const k of e.lado ? [e.lado] : ['e', 'd']) {
@@ -424,7 +424,7 @@ export function validar(anim, passos = 80){
         const sola = Math.min(pe.a[1], pe.b[1]) - FORMA.pe[2];
         if (Math.abs(sola) > 0.006) reg(t, `pé ${nomeLado(s)} fora do chão (${(sola * 100).toFixed(1)} cm)`);
       }
-      if (mao.erroMao > 0.008) reg(t, `mão ${nomeLado(s)} fora do equipamento (${(mao.erroMao * 100).toFixed(1)} cm)`);
+      if (mao.erroMao > 0.008 && !ct.maosLivres) reg(t, `mão ${nomeLado(s)} fora do equipamento (${(mao.erroMao * 100).toFixed(1)} cm)`);
     }
     /* Chão */
     const caps = capsulas(res);
@@ -488,6 +488,7 @@ export function validar(anim, passos = 80){
       for (const f of formas) for (const c of caps) {
         if (pc.tipo === 'halter' && (c.id === 'mao' || c.id === 'antebraco') && c.s === (pc.mao === 'e' ? 1 : -1)) continue;
         if (pc.pega && c.id === 'mao') continue;
+        if (pc.tipo === 'kettlebell' && c.id === 'mao') continue;
         const d = f.caixa ? distCapsCaixa(c, f.caixa) : distSegSeg(c.a, c.b, f.a, f.b) - c.r - f.r;
         const pid = pc.id.replace(/(D|e|d)$/, '');
         const lista = k => (k[pc.id] || k[pid] || []);

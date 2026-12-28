@@ -1,0 +1,294 @@
+{
+ "supino-reto": {
+  "nome": "Supino reto",
+  "grupo": "peito"
+ },
+ "supino-inclinado": {
+  "nome": "Supino inclinado",
+  "grupo": "peito"
+ },
+ "supino-declinado": {
+  "nome": "Supino declinado",
+  "grupo": "peito"
+ },
+ "supino-halteres": {
+  "nome": "Supino com halteres",
+  "grupo": "peito"
+ },
+ "crucifixo": {
+  "nome": "Crucifixo",
+  "grupo": "peito"
+ },
+ "peck-deck": {
+  "nome": "Peck deck",
+  "grupo": "peito"
+ },
+ "crossover": {
+  "nome": "Crossover",
+  "grupo": "peito"
+ },
+ "flexao": {
+  "nome": "Flexão de braço",
+  "grupo": "peito"
+ },
+ "barra-fixa": {
+  "nome": "Barra fixa",
+  "grupo": "costas"
+ },
+ "puxada-frente": {
+  "nome": "Puxada frontal",
+  "grupo": "costas"
+ },
+ "remada-curvada": {
+  "nome": "Remada curvada",
+  "grupo": "costas"
+ },
+ "remada-unilateral": {
+  "nome": "Remada unilateral",
+  "grupo": "costas"
+ },
+ "remada-baixa": {
+  "nome": "Remada baixa",
+  "grupo": "costas"
+ },
+ "remada-cavalinho": {
+  "nome": "Remada cavalinho",
+  "grupo": "costas"
+ },
+ "pulldown": {
+  "nome": "Pulldown",
+  "grupo": "costas"
+ },
+ "levantamento-terra": {
+  "nome": "Levantamento terra",
+  "grupo": "costas"
+ },
+ "desenvolvimento": {
+  "nome": "Desenvolvimento com barra",
+  "grupo": "ombros"
+ },
+ "desenvolvimento-halteres": {
+  "nome": "Desenvolvimento com halteres",
+  "grupo": "ombros"
+ },
+ "elevacao-lateral": {
+  "nome": "Elevação lateral",
+  "grupo": "ombros"
+ },
+ "elevacao-frontal": {
+  "nome": "Elevação frontal",
+  "grupo": "ombros"
+ },
+ "crucifixo-inverso": {
+  "nome": "Crucifixo inverso",
+  "grupo": "ombros"
+ },
+ "face-pull": {
+  "nome": "Face pull",
+  "grupo": "ombros"
+ },
+ "encolhimento": {
+  "nome": "Encolhimento",
+  "grupo": "ombros"
+ },
+ "rosca-direta": {
+  "nome": "Rosca direta",
+  "grupo": "biceps"
+ },
+ "rosca-alternada": {
+  "nome": "Rosca alternada",
+  "grupo": "biceps"
+ },
+ "rosca-martelo": {
+  "nome": "Rosca martelo",
+  "grupo": "biceps"
+ },
+ "rosca-scott": {
+  "nome": "Rosca scott",
+  "grupo": "biceps"
+ },
+ "rosca-concentrada": {
+  "nome": "Rosca concentrada",
+  "grupo": "biceps"
+ },
+ "triceps-polia": {
+  "nome": "Tríceps na polia",
+  "grupo": "triceps"
+ },
+ "triceps-testa": {
+  "nome": "Tríceps testa",
+  "grupo": "triceps"
+ },
+ "triceps-frances": {
+  "nome": "Tríceps francês",
+  "grupo": "triceps"
+ },
+ "supino-fechado": {
+  "nome": "Supino fechado",
+  "grupo": "triceps"
+ },
+ "mergulho": {
+  "nome": "Mergulho",
+  "grupo": "triceps"
+ },
+ "rosca-punho": {
+  "nome": "Rosca de punho",
+  "grupo": "antebraco"
+ },
+ "rosca-inversa": {
+  "nome": "Rosca inversa",
+  "grupo": "antebraco"
+ },
+ "agachamento": {
+  "nome": "Agachamento livre",
+  "grupo": "quadriceps"
+ },
+ "agachamento-smith": {
+  "nome": "Agachamento no Smith",
+  "grupo": "quadriceps"
+ },
+ "agachamento-frontal": {
+  "nome": "Agachamento frontal",
+  "grupo": "quadriceps"
+ },
+ "agachamento-goblet": {
+  "nome": "Agachamento goblet",
+  "grupo": "quadriceps"
+ },
+ "agachamento-hack": {
+  "nome": "Agachamento hack",
+  "grupo": "quadriceps"
+ },
+ "leg-press": {
+  "nome": "Leg press",
+  "grupo": "quadriceps"
+ },
+ "cadeira-extensora": {
+  "nome": "Cadeira extensora",
+  "grupo": "quadriceps"
+ },
+ "afundo": {
+  "nome": "Afundo",
+  "grupo": "quadriceps"
+ },
+ "passada": {
+  "nome": "Passada",
+  "grupo": "quadriceps"
+ },
+ "bulgaro": {
+  "nome": "Agachamento búlgaro",
+  "grupo": "quadriceps"
+ },
+ "terra-romeno": {
+  "nome": "Terra romeno",
+  "grupo": "posterior"
+ },
+ "stiff": {
+  "nome": "Stiff",
+  "grupo": "posterior"
+ },
+ "mesa-flexora": {
+  "nome": "Mesa flexora",
+  "grupo": "posterior"
+ },
+ "cadeira-flexora": {
+  "nome": "Cadeira flexora",
+  "grupo": "posterior"
+ },
+ "elevacao-pelvica": {
+  "nome": "Elevação pélvica",
+  "grupo": "posterior"
+ },
+ "coice-polia": {
+  "nome": "Coice na polia",
+  "grupo": "posterior"
+ },
+ "cadeira-abdutora": {
+  "nome": "Cadeira abdutora",
+  "grupo": "posterior"
+ },
+ "cadeira-adutora": {
+  "nome": "Cadeira adutora",
+  "grupo": "posterior"
+ },
+ "panturrilha": {
+  "nome": "Panturrilha em pé",
+  "grupo": "panturrilha"
+ },
+ "panturrilha-sentado": {
+  "nome": "Panturrilha sentado",
+  "grupo": "panturrilha"
+ },
+ "panturrilha-leg-press": {
+  "nome": "Panturrilha no leg press",
+  "grupo": "panturrilha"
+ },
+ "abdominal": {
+  "nome": "Abdominal",
+  "grupo": "core"
+ },
+ "abdominal-infra": {
+  "nome": "Abdominal infra",
+  "grupo": "core"
+ },
+ "abdominal-polia": {
+  "nome": "Abdominal na polia",
+  "grupo": "core"
+ },
+ "prancha": {
+  "nome": "Prancha",
+  "grupo": "core"
+ },
+ "prancha-lateral": {
+  "nome": "Prancha lateral",
+  "grupo": "core"
+ },
+ "rotacao-polia": {
+  "nome": "Rotação na polia",
+  "grupo": "core"
+ },
+ "hiperextensao": {
+  "nome": "Hiperextensão",
+  "grupo": "core"
+ },
+ "esteira": {
+  "nome": "Caminhada na esteira",
+  "grupo": "cardio"
+ },
+ "corrida": {
+  "nome": "Corrida na esteira",
+  "grupo": "cardio"
+ },
+ "bicicleta": {
+  "nome": "Bicicleta ergométrica",
+  "grupo": "cardio"
+ },
+ "eliptico": {
+  "nome": "Elíptico",
+  "grupo": "cardio"
+ },
+ "remo": {
+  "nome": "Remo ergômetro",
+  "grupo": "cardio"
+ },
+ "pular-corda": {
+  "nome": "Pular corda",
+  "grupo": "cardio"
+ },
+ "escada": {
+  "nome": "Simulador de escada",
+  "grupo": "cardio"
+ },
+ "polichinelo": {
+  "nome": "Polichinelo",
+  "grupo": "funcional"
+ },
+ "kettlebell": {
+  "nome": "Kettlebell swing",
+  "grupo": "funcional"
+ },
+ "burpee": {
+  "nome": "Burpee",
+  "grupo": "funcional"
+ }
+}
