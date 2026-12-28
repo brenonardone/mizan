@@ -1,5 +1,5 @@
 // Mizan — service worker. Mude VERSAO a cada publicação para atualizar o cache.
-const VERSAO = 'mizan-v7';
+const VERSAO = 'mizan-v8';
 const ARQUIVOS = [
   './',
   './index.html',
@@ -11,7 +11,15 @@ const ARQUIVOS = [
   './icons/apple-touch-icon.png',
   './fonts/plex-sans-400.woff2',
   './fonts/plex-sans-500.woff2',
-  './fonts/plex-sans-600.woff2'
+  './fonts/plex-sans-600.woff2',
+  './js/boneco.js',
+  './js/boneco-pose.js',
+  './vendor/three/three.module.min.js',
+  './vendor/three/three.core.min.js',
+  './vendor/three/OrbitControls.js',
+  './exercicios/anim/agachamento.json',
+  './exercicios/anim/supino-reto.json',
+  './exercicios/anim/rosca-direta.json'
 ];
 
 self.addEventListener('install', e => {

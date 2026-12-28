@@ -431,6 +431,35 @@ dialog form{display:grid}
 .calc .duas{grid-template-columns:92px 1fr}
 .calc select{font-size:15px; padding-right:4px}
 
+/* ---------- Execução (boneco 3D) ---------- */
+.dlg-exec .exec-grade{display:grid; gap:var(--s4); padding:0 var(--s5) var(--s5)}
+.visor{position:relative; aspect-ratio:1 / 1; max-height:52dvh; width:100%; border-radius:var(--r-md); background:var(--surface-2); overflow:hidden; touch-action:none}
+.visor canvas{display:block; width:100%; height:100%; cursor:grab}
+.visor canvas:active{cursor:grabbing}
+.visor-msg{position:absolute; inset:0; display:grid; place-items:center; padding:var(--s6); text-align:center; color:var(--ink-3); font-size:var(--fs-sm)}
+.visor-fase{position:absolute; left:var(--s3); top:var(--s3); display:grid; gap:6px; font-size:var(--fs-xs); font-weight:var(--fw-medium); color:var(--ink-2); pointer-events:none}
+.visor-fase:empty,.visor-fase span:empty{display:none}
+.visor-barra{display:block; width:96px; height:2px; border-radius:2px; background:var(--track); overflow:hidden}
+.visor-barra i{display:block; height:100%; width:0; background:var(--accent)}
+.exec-ctl{display:flex; align-items:center; gap:var(--s2); margin-top:var(--s3)}
+.exec-ctl .espaco{flex:1}
+.exec-lento[aria-pressed=true]{background:var(--ink); color:var(--surface); border-color:var(--ink)}
+.exec-dica{font-size:var(--fs-xs); color:var(--ink-3); margin-top:var(--s2)}
+.exec-texto{display:grid; gap:var(--s4); align-content:start}
+.exec-texto h3{font-size:var(--fs-xs); font-weight:var(--fw-semibold); color:var(--ink-3); letter-spacing:var(--tracking-label); margin-bottom:var(--s1)}
+.exec-texto p,.exec-texto li{font-size:var(--fs-sm); line-height:var(--lh-base)}
+.exec-texto ol{margin:0; padding-left:1.25em; display:grid; gap:var(--s1)}
+.exec-texto ol li::marker{color:var(--ink-3); font-weight:var(--fw-semibold)}
+.exec-texto ul.erros{display:grid; gap:var(--s1)}
+.exec-texto ul.erros li{padding-left:var(--s4); position:relative}
+.exec-texto ul.erros li::before{content:""; position:absolute; left:2px; top:.62em; width:7px; height:2px; background:var(--over)}
+.musc-leg{display:grid; gap:var(--s2)}
+.musc-leg p{display:grid; grid-template-columns:12px 1fr; gap:var(--s2); align-items:baseline}
+.musc-leg i{width:10px; height:10px; border-radius:50%; transform:translateY(1px)}
+.musc-leg b{font-weight:var(--fw-medium)}
+.btn-exec{display:inline-flex; align-items:center; gap:6px; color:var(--ink-2)}
+.btn-exec svg.i{width:16px; height:16px}
+
 /* ---------- Aviso ---------- */
 #toast{
   position:fixed; left:50%; bottom:calc(var(--h-tabbar) + env(safe-area-inset-bottom) + var(--s3)); transform:translate(-50%,8px);
@@ -471,6 +500,9 @@ dialog form{display:grid}
   .sync-campos{grid-template-columns:2fr 1fr}
   .sync-campos .campo:last-child{grid-column:1 / -1}
   dialog{width:var(--w-dialog); margin:auto; border-radius:var(--r-lg); max-height:86dvh}
+  dialog.dlg-exec{width:min(880px, calc(100vw - 48px))}
+  .dlg-exec .exec-grade{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:var(--s6)}
+  .dlg-exec .visor{max-height:none}
   dialog[open]{animation-name:aparecer}
   .dlg-rodape{padding-bottom:var(--s4)}
   #toast{left:auto; right:var(--s6); transform:translateY(8px)}
@@ -529,6 +561,9 @@ dialog form{display:grid}
     <symbol id="i-rep" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3L19.5 9"/><path d="M19.5 4.5V9H15"/><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3L4.5 15"/><path d="M4.5 19.5V15H9"/></symbol>
     <symbol id="i-treino" viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></symbol>
     <symbol id="i-cima" viewBox="0 0 24 24"><path d="M6.5 14.5l5.5-5.5 5.5 5.5"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-boneco" viewBox="0 0 24 24"><circle cx="12" cy="4.8" r="2"/><path d="M12 7.5v6.5M7 10l5-1.5 5 1.5M12 14l-3 6.5M12 14l3 6.5"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
     <symbol id="i-balanca" viewBox="0 0 24 24"><path d="M12 4v15M6 7h12M4.5 14l1.5-7 1.5 7M16.5 14l1.5-7 1.5 7M8.5 19.5h7"/><path d="M4 14a2 1.5 0 0 0 4 0M16 14a2 1.5 0 0 0 4 0"/></symbol>
   </defs>
@@ -713,6 +748,36 @@ dialog form{display:grid}
       <button type="submit" class="btn btn-primary">Salvar rotina</button>
     </footer>
   </form>
+</dialog>
+
+<dialog id="dlg-exec" class="dlg-exec" aria-labelledby="exec-titulo">
+  <header class="dlg-cab">
+    <div>
+      <h2 id="exec-titulo" tabindex="-1">Execução</h2>
+      <p class="dlg-sub" id="exec-sub"></p>
+    </div>
+    <button type="button" class="icon-btn" data-acao="fechar" aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <div class="exec-grade">
+    <div class="exec-palco">
+      <div class="visor" id="visor" role="img" aria-label="Boneco 3D demonstrando o exercício">
+        <p class="visor-msg" id="visor-msg">Carregando…</p>
+        <div class="visor-fase" aria-live="polite"><span id="exec-fase"></span><span class="visor-barra"><i id="exec-prog"></i></span></div>
+      </div>
+      <div class="exec-ctl">
+        <div class="segmentado" role="group" aria-label="Ângulo da câmera">
+          <button type="button" data-acao="exec-vista" data-v="frente" aria-pressed="true">Frente</button>
+          <button type="button" data-acao="exec-vista" data-v="lado" aria-pressed="false">Lado</button>
+          <button type="button" data-acao="exec-vista" data-v="costas" aria-pressed="false">Costas</button>
+        </div>
+        <span class="espaco"></span>
+        <button type="button" class="btn btn-secondary btn-sm exec-lento" data-acao="exec-lento" aria-pressed="false">0,5×</button>
+        <button type="button" class="icon-btn" data-acao="exec-pausa" id="exec-pausa" aria-label="Pausar"><svg class="i" aria-hidden="true"><use href="#i-pausa"/></svg></button>
+      </div>
+      <p class="exec-dica">Arraste para girar. Use a pinça ou a roda do mouse para aproximar.</p>
+    </div>
+    <div class="exec-texto" id="exec-texto"></div>
+  </div>
 </dialog>
 
 <input type="file" id="arquivo" accept="application/json,.json" hidden>
@@ -976,6 +1041,9 @@ const EXERCICIOS = [
   ['alongamento', 'Alongamento', 'Mobilidade', 'duracao', 2.3]
 ].map(([id, nome, grupo, tipo, met]) => ({id, nome, grupo, tipo, met}));
 const EX_ID = Object.fromEntries(EXERCICIOS.map(e => [e.id, e]));
+/* Exercícios com demonstração do boneco 3D (arquivo em exercicios/anim/<id>.json). */
+const COM_EXECUCAO = new Set(['agachamento', 'supino-reto', 'rosca-direta']);
+const temExecucao = id => !!id && COM_EXECUCAO.has(id);
 const GRUPOS_EX = [...new Set(EXERCICIOS.map(e => e.grupo))];
 const MET_PADRAO = {carga: 5, tempo: 3.8, duracao: 6};
 const TIPO_TXT = {carga: 'séries e carga', tempo: 'séries por tempo', duracao: 'duração'};
@@ -1594,7 +1662,8 @@ function blocoEx(e, peso){
     <button type="button" class="linha-add sec" data-acao="serie-add" data-ex="${id}" data-foco="sa-${id}">${ic('mais')}Adicionar série</button>`;
   }
   return `<div class="exercicio" role="group" aria-labelledby="ex-${id}">
-    <div class="ex-cab"><div><h3 id="ex-${id}">${nome}</h3><p class="det">${esc(grupoEx(e))} · <span class="tnum" data-exkcal="${id}">${kcal(kcalEx(e, peso))}</span> kcal</p></div>
+    <div class="ex-cab"><div><h3 id="ex-${id}">${nome}</h3><p class="det">${esc(grupoEx(e))} · <span class="tnum" data-exkcal="${id}">${kcal(kcalEx(e, peso))}</span> kcal</p>
+      ${temExecucao(e.ex) ? `<button type="button" class="btn-link btn-exec" data-acao="exec-abrir" data-v="${esc(e.ex)}" data-foco="exa-${id}">${ic('boneco')}Ver execução</button>` : ''}</div>
       <button type="button" class="icon-btn" data-acao="ex-remover" data-ex="${id}" data-foco="exr-${id}" aria-label="Remover ${nome}">${ic('x')}</button></div>
     ${blocoConfirma('ex:' + e.id, `Remover ${nome} do treino deste dia?`, 'Remover exercício')}
     ${corpo}
@@ -2411,6 +2480,82 @@ document.addEventListener('change', e => {
 
 for (const d of [dlgA, dlgM, dlgR, dlgE, dlgRot]) d.addEventListener('click', e => { if (e.target === d) d.close(); });
 
+/* ================= Execução (boneco 3D) ================= */
+const dlgX = $('#dlg-exec');
+const exec = {visor: null, anim: null, vista: 'frente', lento: false, fase: null};
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function coresBoneco(){
+  const escuro = matchMedia('(prefers-color-scheme: dark)').matches;
+  return escuro
+    ? {fundo: css('--surface-2'), chao: '#33443B', ceu: '#F3E9D7', luz: '#FFF6E6', corpo: '#B5A88E', junta: '#9C917A',
+       principal: css('--accent'), auxiliar: '#B8794C', metal: '#7D8C80', anilha: '#17221B', estofado: '#3E5045'}
+    : {fundo: css('--surface-2'), chao: '#E7DAC0', ceu: '#FFF8EC', luz: '#FFF6E6', corpo: '#D3C3A2', junta: '#BBA985',
+       principal: css('--accent'), auxiliar: '#F2B784', metal: '#33473B', anilha: '#1F3326', estofado: '#4A5D4F'};
+}
+const nomeMusc = ids => ids.map(id => MUSC_NOME[id] || id).join(', ');
+const MUSC_NOME = {peitoral: 'Peitoral', deltoide_anterior: 'Deltoide anterior', deltoide_lateral: 'Deltoide lateral', deltoide_posterior: 'Deltoide posterior',
+  biceps: 'Bíceps', triceps: 'Tríceps', antebraco: 'Antebraço', trapezio: 'Trapézio', costas_media: 'Romboides', dorsal: 'Dorsal',
+  abdomen: 'Abdômen', obliquos: 'Oblíquos', lombar: 'Lombar', gluteos: 'Glúteos', abdutores: 'Glúteo médio', quadriceps: 'Quadríceps',
+  posterior: 'Posterior de coxa', adutores: 'Adutores', panturrilha: 'Panturrilha'};
+const EQUIP_NOME = {barra: 'Barra', banco: 'Banco', suporte: 'Suporte', halter: 'Halteres', polia: 'Polia', maquina: 'Máquina'};
+function textoExecucao(a){
+  const t = a.texto, cores = coresBoneco();
+  return `<div class="musc-leg">
+      <p><i style="background:${cores.principal}"></i><span><b>Principal:</b> ${esc(nomeMusc(a.musculos.principal))}</span></p>
+      <p><i style="background:${cores.auxiliar}"></i><span><b>Auxiliares:</b> ${esc(nomeMusc(a.musculos.auxiliar))}</span></p></div>
+    <section><h3>Posição inicial</h3><p>${esc(t.inicio)}</p></section>
+    <section><h3>Execução</h3><ol>${t.passos.map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>
+    <section><h3>Respiração</h3><p>${esc(t.respiracao)}</p></section>
+    <section><h3>Erros comuns</h3><ul class="erros">${t.erros.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
+}
+const fmtS = n => n.toLocaleString('pt-BR', {maximumFractionDigits: 1}) + ' s';
+function marcarExecCtl(){
+  for (const b of dlgX.querySelectorAll('[data-acao="exec-vista"]')) b.setAttribute('aria-pressed', b.dataset.v === exec.vista);
+  dlgX.querySelector('.exec-lento').setAttribute('aria-pressed', exec.lento);
+  const p = exec.visor?.pausado;
+  const bp = $('#exec-pausa');
+  bp.setAttribute('aria-label', p ? 'Continuar' : 'Pausar');
+  bp.innerHTML = ic(p ? 'play' : 'pausa');
+}
+async function abrirExecucao(id){
+  fecharVisor();
+  const visor = $('#visor'), msg = $('#visor-msg');
+  msg.hidden = false; msg.textContent = 'Carregando…';
+  $('#exec-titulo').textContent = EX_ID[id]?.nome || 'Execução';
+  $('#exec-sub').textContent = '';
+  $('#exec-texto').innerHTML = '';
+  $('#exec-fase').textContent = '';
+  exec.vista = 'frente'; exec.lento = false; exec.fase = null;
+  dlgX.showModal();
+  $('#exec-titulo').focus();
+  marcarExecCtl();
+  try {
+    const [mod, anim] = await Promise.all([
+      import('./js/boneco.js'),
+      fetch(`./exercicios/anim/${id}.json`).then(r => { if (!r.ok) throw new Error('arquivo'); return r.json(); })
+    ]);
+    if (!dlgX.open) return;
+    exec.anim = anim; exec.vista = anim.cena?.vista || 'frente';
+    $('#exec-titulo').textContent = anim.nome;
+    $('#exec-sub').textContent = [EX_ID[id]?.grupo, [...new Set(anim.equipamentos.map(e => EQUIP_NOME[e.tipo]))].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
+    $('#exec-texto').innerHTML = textoExecucao(anim);
+    exec.visor = mod.criarVisor(visor, anim, {
+      cores: coresBoneco(),
+      aoMudarFase: f => { exec.fase = f; rotuloFase(); },
+      aoAvancar: (f, prog) => { $('#exec-prog').style.width = (prog * 100).toFixed(1) + '%'; }
+    });
+    msg.hidden = true;
+    marcarExecCtl();
+  } catch (err) {
+    msg.hidden = false;
+    msg.textContent = err && err.message === 'arquivo' ? 'Não consegui carregar a demonstração. Verifique a conexão e tente de novo.' : 'Este aparelho não conseguiu mostrar o boneco 3D.';
+  }
+}
+function rotuloFase(){ const f = exec.fase; $('#exec-fase').textContent = f ? `${f.nome} · ${fmtS(f.dur * (exec.lento ? 2 : 1))}` : ''; }
+function fecharVisor(){ exec.visor?.destruir(); exec.visor = null; }
+dlgX.addEventListener('close', fecharVisor);
+dlgX.addEventListener('click', e => { if (e.target === dlgX) dlgX.close(); });
+
 /* ================= Ações ================= */
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-acao]');
@@ -2510,6 +2655,10 @@ document.addEventListener('click', e => {
     case 'add-item': abrirAlimento(b.dataset.ref, null); break;
     case 'editar-item': abrirAlimento(b.dataset.ref, b.dataset.id); break;
     case 'fechar': b.closest('dialog')?.close(); break;
+    case 'exec-abrir': abrirExecucao(b.dataset.v); break;
+    case 'exec-vista': exec.vista = b.dataset.v; exec.visor?.vista(exec.vista); marcarExecCtl(); break;
+    case 'exec-lento': exec.lento = !exec.lento; exec.visor?.velocidade(exec.lento ? 0.5 : 1); marcarExecCtl(); rotuloFase(); break;
+    case 'exec-pausa': exec.visor?.pausar(); marcarExecCtl(); break;
     case 'trocar-alimento': sairCalculo(); $('#al-nome').focus(); break;
     case 'usar-tab': entrarCalculo(TAB_ID[b.dataset.id]); break;
     case 'qtd': {
