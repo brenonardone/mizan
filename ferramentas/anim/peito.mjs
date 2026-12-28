@@ -17,7 +17,7 @@ export function noPeito(r, t, extra = 0.014){
   return naSuperficie(r, 'torax', t, 0.115 + 0.04 + extra);
 }
 
-const supinoBarra = ({id, nome, corpo = -90, pegada = 0.4, polo = [0.75, -0.55, -1], tPeito = 0.72, musc, txt, pelve = [0, 0.557, 0.3], pes = [0.3, 0.08, 0.66], banco}) => {
+export const supinoBarra = ({id, nome, corpo = -90, pegada = 0.4, polo = [0.75, -0.55, -1], tPeito = 0.72, musc, txt, pelve = [0, 0.557, 0.3], pes = [0.3, 0.08, 0.66], banco}) => {
   const base = {...DEITADO, corpo: [corpo, 0, 0], pelve, pes, maos: {barra: pegada, polo}};
   const r = res(completa(base));
   const topo = sobreOmbros(r, pegada), fundo = noPeito(r, tPeito);
