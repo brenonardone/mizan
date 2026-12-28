@@ -1,0 +1,120 @@
+420|Supino no chão com perna cruzada e kettlebell|Deite no chão com um kettlebell junto ao ombro e a perna do mesmo lado cruzada sobre a outra. // Empurre o kettlebell até travar o braço. // Desça até o cotovelo tocar o chão e repita.
+421|Alongamento de posterior com perna elevada|Deite de costas, dobre um joelho e apoie o pé no chão. // Estenda a outra perna para o alto, segurando atrás da coxa. // Estenda a perna o máximo possível e segure.
+422|Cadeira extensora|Sente na cadeira extensora com o rolo sobre a parte baixa das canelas. // Estenda as pernas ao máximo contraindo o quadríceps. // Desça devagar puxando o ar.
+423|Elevação de perna para trás em pé|Fique em pé com os pés juntos, segurando num apoio. // Erga uma perna estendida para trás, contraindo o glúteo. // Desça devagar e troque de perna.
+424|Leg press|Sente no leg press e apoie os pés na plataforma na largura dos ombros. // Estenda as pernas e solte as travas de segurança. // Desça a plataforma até as coxas formarem 90 graus e empurre de volta com os calcanhares.
+425|Abdominal recolhendo as pernas|Deite num colchonete com as pernas estendidas e as mãos sob os glúteos. // Dobre os joelhos e traga as coxas em direção ao peito. // Volte estendendo as pernas.
+426|Supino na máquina articulada|Coloque a carga e ajuste o banco para os pegadores ficarem na altura do peito. // Com o peito erguido e as escápulas presas, segure os pegadores. // Empurre à frente estendendo os cotovelos e volte devagar.
+427|Levantamento terra na máquina articulada|Coloque a carga e fique dentro da máquina. // Segure as alças, com a coluna neutra e o quadril para trás. // Suba estendendo quadril e joelhos e desça com controle.
+428|Supino declinado na máquina articulada|Coloque a carga e ajuste o banco. // Empurre os pegadores estendendo os cotovelos. // Pause no alto e volte devagar.
+429|Remada alta na máquina articulada|Coloque a carga e ajuste o banco. // Puxe os pegadores em direção ao tronco, juntando as escápulas. // Pause e volte devagar.
+430|Supino inclinado na máquina articulada|Coloque a carga e ajuste o banco. // Empurre os pegadores estendendo os cotovelos. // Pause no alto e volte devagar.
+431|Remada isolateral na máquina articulada|Coloque a carga e ajuste o banco. // Puxe os pegadores em direção ao tronco, juntando as escápulas. // Pause e volte devagar.
+432|Desenvolvimento na máquina articulada|Coloque a carga e ajuste o banco. // Empurre os pegadores para cima estendendo os cotovelos. // Pause no alto e volte devagar.
+433|Encolhimento na máquina articulada|Coloque a carga e fique dentro da máquina. // Segure as alças e fique em pé. // Erga os ombros o máximo possível e desça devagar.
+434|Saída de corrida em três tempos|Fique atrás da linha com uma mão no chão e o pé de trás preparado. // Agache inclinando o corpo à frente, com a cabeça baixa. // Saia empurrando com força e acelere.
+435|Aceleração na parede|Incline o corpo uns 45 graus apoiado numa parede. // Erga um joelho rapidamente, pause e troque de perna. // Alterne cada vez mais rápido.
+436|Salto em profundidade|Coloque duas caixas a alguns metros de distância. // Suba numa e deixe-se cair no chão. // Ao tocar o chão, salte imediatamente o mais alto possível.
+437|Levantamento de tora|Fique em pé com a tora à frente e segure as alças. // Leve a tora ao peito, inclinando a cabeça para trás. // Empurre acima da cabeça e trave os braços.
+438|Pontes de Londres na corda|Prenda uma corda numa barra alta e fique em pé sobre a barra de baixo. // Com o corpo reto, incline-se para trás descendo o corpo pela corda. // Puxe de volta usando os braços.
+439|Alongamento olhando para o teto|Ajoelhe segurando os calcanhares com as duas mãos. // Projete o quadril à frente e leve a cabeça para trás. // Segure olhando para o teto.
+440|Crossover na polia baixa|Ajuste as polias embaixo e segure um pegador em cada mão. // Dê um passo à frente, com as palmas para a frente. // Com os cotovelos levemente dobrados, traga as mãos à frente do peito, de baixo para cima.
+441|Tríceps na polia baixa deitado|Deite de costas à frente da polia baixa segurando a corda. // Com os cotovelos dobrados acima da cabeça, mantenha os braços parados. // Estenda os cotovelos e volte devagar.
+442|Remada na polia baixa até o pescoço|Sente na remada baixa com uma corda, pegada pronada. // Com o tronco parado, puxe a corda até o pescoço com os cotovelos altos. // Volte devagar.
+443|Liberação miofascial da lombar|Sente com o rolo de espuma sob a lombar. // Erga o quadril e incline para trás. // Role pela lombar, segurando nos pontos sensíveis.
+444|Extensão lombar no chão|Deite de bruços com os braços ao lado do corpo. // Use a lombar para erguer o peito do chão. // Desça devagar.
+445|Afundo passando o kettlebell|Fique em pé com um kettlebell numa mão. // Dê um passo à frente e desça em afundo. // Passe o kettlebell por baixo da perna da frente para a outra mão e volte.
+446|Afundo explosivo no Smith|Ajuste a barra do Smith e posicione-se em afundo. // Desça até o joelho de trás quase tocar o chão. // Inverta com força, saltando e trocando as pernas.
+447|Alongamento de virilha deitado com joelhos dobrados|Deite de costas com os joelhos dobrados e abertos, com um parceiro segurando. // Tente fechar os joelhos por 10 a 20 segundos contra o parceiro. // Relaxe e deixe o parceiro abrir um pouco mais.
+448|Rosca na polia deitado|Prenda uma barra na polia baixa e deite de costas à frente dela. // Com os braços estendidos e os cotovelos junto ao corpo, segure a barra. // Suba a barra contraindo o bíceps e desça devagar.
+449|Remada deitado com barra curva|Coloque uma barra curva sob um banco. // Deite de bruços e segure a barra. // Puxe a barra até o banco e desça devagar.
+450|Rosca fechada na polia alta deitado|Coloque um banco reto à frente da polia alta. // Deite com a cabeça perto da polia, segurando a barra com pegada supinada. // Dobre os cotovelos trazendo a barra à testa e volte.
+451|Tríceps testa atrás da cabeça com pegada fechada|Deite segurando a barra com pegada fechada acima do peito. // Leve os braços um pouco para trás da cabeça. // Desça a barra dobrando os cotovelos e estenda de volta.
+452|Tríceps testa até o queixo com pegada fechada|Deite segurando a barra W com pegada fechada acima do peito. // Desça a barra em semicírculo até o queixo. // Estenda de volta.
+453|Alongamento cruzado deitado|Deite de costas com as pernas estendidas. // Cruze uma perna dobrada sobre o corpo. // Tente erguer o joelho contra a resistência da mão e relaxe.
+454|Tríceps testa com halteres|Deite num banco reto com os halteres acima do peito. // Mantendo os braços parados, desça os halteres dobrando os cotovelos. // Estenda de volta.
+455|Pescoço com anilha deitado de bruços|Deite de bruços num banco com a cabeça para fora e uma anilha na nuca. // Desça a cabeça devagar. // Erga de volta.
+456|Pescoço com anilha deitado de costas|Deite de costas num banco com a cabeça para fora e uma anilha na testa. // Desça a cabeça devagar. // Erga de volta.
+457|Alongamento de glúteo deitado com parceiro|Deite de costas com o parceiro ajoelhado ao lado. // Erga uma perna dobrada. // Empurre a perna contra o parceiro, relaxe e deixe-o alongar.
+458|Alongamento de posterior deitado com parceiro|Deite de costas com o parceiro segurando uma perna estendida. // Tente baixar a perna contra a resistência dele. // Relaxe e deixe o parceiro levar a perna um pouco mais.
+459|Rosca deitado no banco alto|Deite de bruços num banco alto com a barra pendurada. // Mantendo os cotovelos parados, suba a barra contraindo o bíceps. // Desça devagar.
+460|Mesa flexora|Ajuste a máquina e deite de bruços com o rolo sobre os tornozelos. // Com o tronco colado no banco, dobre as pernas o máximo possível. // Desça devagar puxando o ar.
+461|Agachamento deitado na máquina|Ajuste a máquina e posicione-se com os ombros sob os apoios. // Coloque os pés na plataforma e segure as alças. // Dobre as pernas descendo e empurre de volta.
+462|Elevação lateral unilateral deitado|Deite de lado num banco segurando um halter. // Com o braço estendido, erga-o para o lado. // Desça devagar.
+463|Alongamento de quadríceps deitado com parceiro|Deite de bruços com o parceiro ajoelhado ao lado, segurando seu pé. // Tente estender o joelho contra a resistência dele. // Relaxe e deixe o parceiro dobrar um pouco mais.
+464|Elevação posterior deitado|Deite de bruços num banco inclinado com um halter em cada mão. // Com as palmas para dentro, erga os braços para os lados. // Desça devagar.
+465|Rosca deitado no banco|Deite de costas num banco reto com um halter em cada mão. // Deixe os braços estendidos ao lado do corpo. // Suba os halteres contraindo o bíceps, cotovelos fixos, e desça.
+466|Remada T deitado|Coloque a carga na máquina de remada T e deite de bruços na almofada. // Segure as alças e tire o peso do apoio. // Puxe até o peito e desça devagar.
+467|Tríceps testa deitado|Deite num banco reto com a barra W acima do peito. // Mantendo os braços parados, desça a barra até a testa. // Estenda de volta.
+468|Supino na máquina|Sente na máquina de supino e escolha a carga. // Segure os pegadores com pegada pronada. // Empurre até estender os braços e volte devagar.
+469|Rosca na máquina|Ajuste o assento e apoie os braços na almofada. // Suba os pegadores contraindo o bíceps. // Pause e desça devagar, sem encostar o peso.
+470|Rosca scott na máquina|Sente na máquina e apoie a parte de trás dos braços na almofada. // Suba os pegadores contraindo o bíceps. // Desça devagar.
+471|Desenvolvimento na máquina|Sente na máquina e escolha a carga. // Segure os pegadores na altura dos ombros. // Empurre para cima estendendo os braços e desça devagar.
+472|Tríceps na máquina|Ajuste o assento e apoie os braços. // Estenda os cotovelos contraindo o tríceps. // Pause e volte devagar, sem encostar o peso.
+473|Passe de peito com medicine ball|Fique de frente para o parceiro segurando a bola no peito. // Traga a bola ao peito e empurre à frente com força. // Pegue o passe de volta e repita.
+474|Giro completo com medicine ball|Fique de costas para o parceiro segurando a bola à frente do tronco. // Gire o tronco e passe a bola ao parceiro. // Receba do outro lado e continue.
+475|Arremesso de medicine ball por baixo|Fique em meio agachamento com a bola entre as pernas. // Projete o quadril à frente estendendo o corpo. // Balance os braços para cima e arremesse a bola para trás.
+476|Encolhimento de escápulas|Deite de bruços num banco inclinado com um halter em cada mão. // Junte as escápulas, soltando o ar, e segure. // Volte devagar.
+477|Alongamento do meio das costas|Fique em pé com os pés na largura dos ombros e as mãos na cintura. // Gire o tronco até sentir alongar. // Segure e troque de lado.
+478|Barra fixa pegada mista|Segure a barra com uma mão pronada e a outra supinada, um pouco além dos ombros. // Puxe o corpo para cima soltando o ar. // Desça devagar.
+479|Caminhada do monstro|Coloque um elástico nos tornozelos e outro nos joelhos. // Dê passos curtos à frente, alternando as pernas. // Depois de alguns passos, ande para trás.
+480|Escalador|Fique em posição de flexão com um joelho junto ao peito. // Troque as pernas rapidamente. // Continue alternando sem parar.
+481|Série de garra em movimento|Corra no lugar puxando o pé para trás em forma de garra. // Leve a perna à frente atacando o chão. // Use os braços em sintonia.
+482|Muscle snatch|Segure a barra na altura das coxas com pegada aberta. // Estenda o corpo com força. // Continue erguendo a barra acima da cabeça sem dobrar os joelhos de novo.
+483|Muscle up|Segure as argolas com a pegada falsa. // Ao chegar no alto da barra, puxe o tronco por cima das argolas. // Estenda os cotovelos até travar os braços.
+484|Agachamento hack pés juntos|Apoie as costas na almofada do hack. // Coloque os pés juntos na plataforma. // Desça até as coxas ficarem paralelas e suba.
+485|Leg press pés juntos|Sente no leg press com os pés juntos na plataforma. // Solte as travas de segurança. // Desça até as coxas formarem 90 graus e empurre de volta.
+486|Agachamento pés juntos|Apoie a barra no trapézio dentro do suporte. // Fique com os pés mais próximos que a largura dos ombros. // Desça dobrando joelhos e quadril e suba.
+487|Flexão nórdica|Prenda os pés sob a almofada da puxada ou peça a alguém para segurar. // Ajoelhe com o corpo reto. // Desça à frente com controle e use os posteriores para voltar.
+488|Liberação miofascial do pescoço|Com um rolo de massagem, pressione a parte de trás do pescoço. // Role devagar de cima para baixo.
+489|Supino até o pescoço|Deite no banco reto e segure a barra com pegada média. // Desça devagar até a barra ficar perto do pescoço. // Pause e empurre de volta.
+490|Abdominal oblíquo|Deite de costas com os pés elevados num banco. // Coloque uma mão atrás da cabeça. // Suba o ombro em direção ao joelho oposto e desça.
+491|Abdominal oblíquo deitado de lado|Deite sobre o lado direito com as pernas um pouco dobradas. // Coloque a mão esquerda atrás da cabeça. // Suba o tronco de lado contraindo o oblíquo e desça.
+492|Agachamento olímpico|Apoie a barra no alto do trapézio. // Desça dobrando os joelhos, com o tronco bem ereto. // Quando as coxas tocarem as panturrilhas, suba.
+493|Alongamento de quadríceps deitado de costas|Deite num banco com uma perna para fora. // Dobre o joelho e segure o pé. // Puxe o umbigo para dentro e segure.
+494|Alongamento de quadríceps deitado de lado|Deite sobre o lado direito. // Dobre o joelho esquerdo para trás e segure o pé. // Puxe o pé em direção ao glúteo e segure.
+495|Remada unilateral com halter|Apoie o joelho e a mão direitos num banco reto. // Segure o halter com a mão esquerda, com a coluna neutra. // Puxe o halter até a lateral do abdômen e desça devagar.
+496|Crucifixo unilateral no banco reto|Deite num banco reto com um halter numa mão. // Com o cotovelo levemente dobrado, abra o braço em arco. // Volte contraindo o peito.
+497|Flexão lateral unilateral na polia alta|Prenda um pegador na polia alta e fique de lado para ela. // Puxe o cabo até o cotovelo tocar a lateral do corpo. // Incline o tronco para o lado contraindo o oblíquo.
+498|Elevação lateral unilateral no banco inclinado|Deite de lado num banco inclinado. // Segure o halter com o braço de cima. // Erga o braço para o lado e desça devagar.
+499|Clean unilateral com kettlebell|Coloque o kettlebell entre os pés e segure com uma mão. // Leve o kettlebell ao ombro estendendo quadril e joelhos. // Volte à posição inicial.
+500|Clean e jerk unilateral com kettlebell|Leve o kettlebell ao ombro. // Faça uma pequena flexão dos joelhos. // Estenda as pernas com força e trave o kettlebell acima da cabeça.
+501|Supino no chão unilateral com kettlebell|Deite no chão com um kettlebell numa mão junto ao peito. // Empurre para o alto girando o punho. // Desça e repita.
+502|Jerk unilateral com kettlebell|Leve o kettlebell ao ombro. // Faça uma pequena flexão dos joelhos. // Inverta com força e trave o kettlebell acima da cabeça.
+503|Desenvolvimento lateral com kettlebell|Leve o kettlebell ao ombro. // Olhe para o kettlebell e empurre para cima e para o lado. // Desça com controle.
+504|Para press com kettlebell|Leve o kettlebell ao ombro com o cotovelo aberto para o lado. // Empurre acima da cabeça. // Desça com controle.
+505|Push press unilateral com kettlebell|Leve o kettlebell ao ombro. // Faça uma pequena flexão dos joelhos. // Inverta com força e use o impulso para empurrar o kettlebell para cima.
+506|Remada unilateral com kettlebell|Coloque o kettlebell à frente dos pés, dobre os joelhos e incline o tronco. // Puxe o kettlebell até o abdômen. // Desça devagar.
+507|Arranco unilateral com kettlebell|Coloque o kettlebell entre os pés e dobre os joelhos. // Balance o kettlebell para trás entre as pernas. // Inverta com força e trave o kettlebell acima da cabeça.
+508|Split jerk unilateral com kettlebell|Leve o kettlebell ao ombro. // Faça uma pequena flexão dos joelhos. // Inverta com força, abra as pernas em tesoura e trave o kettlebell acima da cabeça.
+509|Split snatch unilateral com kettlebell|Segure o kettlebell numa mão entre as pernas. // Agache e estenda o corpo com força. // Desça em afundo travando o kettlebell acima da cabeça.
+510|Kettlebell swing unilateral|Fique com os pés na largura dos ombros e o kettlebell à frente. // Leve o kettlebell para trás entre as pernas e estenda o quadril com força. // Deixe o kettlebell descer e guie de volta entre as pernas.
+511|Remada unilateral no landmine|Prenda uma ponta da barra num canto ou landmine. // Fique ao lado da barra e segure perto das anilhas. // Com o quadril para trás, puxe até o abdômen e desça.
+512|Arremesso de medicine ball unilateral no chão|Fique com uma base atlética e a bola numa mão. // Erga a bola acima da cabeça. // Arremesse a bola com força no chão.
+513|Clean com kettlebell de mão aberta|Coloque o kettlebell entre os pés. // Erga o kettlebell com uma mão e solte-o no alto. // Pegue o kettlebell pelo corpo com a mão aberta.
+514|Agachamento overhead unilateral com kettlebell|Leve o kettlebell acima da cabeça com um braço. // Olhando à frente, agache mantendo o braço travado. // Pause no fundo e suba.
+515|Levantamento terra lateral unilateral|Fique ao lado da barra. // Segure a barra no meio, como uma maleta. // Suba usando as pernas e desça com controle.
+516|Elevação lateral unilateral|Fique em pé com um halter numa mão ao lado do corpo. // Sem balançar o tronco, erga o halter para o lado até a altura do ombro. // Desça devagar.
+517|Coice na polia unilateral|Prenda a tornozeleira na polia baixa. // Fique de frente para a máquina, com os joelhos levemente dobrados. // Leve a perna para trás contraindo o glúteo e volte devagar.
+518|Alongamento de peito com braço na parede|Apoie o braço dobrado numa parede. // Incline o corpo até sentir alongar o peito. // Segure e troque de lado.
+519|Barra fixa com um braço|Segure a barra com uma mão e uma toalha com a outra. // Incline o tronco uns 30 graus para trás. // Puxe o corpo para cima e desça devagar.
+520|Supino unilateral com halter|Deite num banco reto com um halter numa mão. // Leve o halter à altura do peito, palma para a frente. // Empurre até estender o braço e desça devagar.
+521|Rosca scott unilateral com halter|Apoie o braço no banco scott segurando um halter. // Desça devagar até estender o braço. // Suba contraindo o bíceps.
+522|Supino no chão unilateral com barra|Deite no chão e peça a um parceiro para entregar a barra numa mão. // Mantenha a outra mão no chão para dar equilíbrio. // Desça e empurre a barra.
+523|Puxada unilateral|Ajuste a almofada dos joelhos e segure o pegador. // Puxe o pegador levando o cotovelo à lateral do corpo. // Pause e volte devagar.
+524|Tríceps testa unilateral pegada pronada|Deite num banco segurando um halter acima do peito, palma para os pés. // Apoie a outra mão no braço que trabalha. // Desça o halter dobrando o cotovelo e estenda.
+525|Tríceps testa unilateral pegada supinada|Deite num banco segurando um halter acima do peito, palma para o rosto. // Apoie a outra mão no braço que trabalha. // Desça o halter dobrando o cotovelo e estenda.
+526|Meio gafanhoto|Deite de bruços. // Coloque a mão esquerda sob o quadril esquerdo. // Dobre o joelho direito, segure o pé e erga a coxa do chão.
+527|Pendurado com uma mão|Pendure na barra fixa com uma mão. // Segure o máximo de tempo possível.
+528|Joelho ao peito|Deite no chão com uma perna estendida. // Puxe o outro joelho até o peito. // Puxe suavemente o joelho em direção ao nariz e segure.
+529|Agachamento unilateral com barra|Fique de costas para um banco com a barra nas costas. // Apoie o pé de trás no banco. // Agache sobre a perna da frente e suba.
+530|Clean de mão aberta com kettlebell|Coloque o kettlebell entre os pés. // Leve o kettlebell para cima e solte-o. // Pegue à frente com a mão aberta.
+531|Otis-up|Prenda os pés e deite com uma anilha sobre o peito. // Suba o tronco flexionando quadril e coluna. // Ao subir, empurre a anilha acima da cabeça.
+532|Rosca na polia alta (bíceps em cruz)|Ajuste as duas polias na altura dos ombros. // Fique no meio segurando um pegador em cada mão. // Dobre os cotovelos trazendo os pegadores às orelhas e volte.
+533|Alongamento de dorsal acima da cabeça|Sente no chão com o parceiro atrás. // Erga o braço e tente puxá-lo para baixo contra o parceiro. // Relaxe e deixe o parceiro alongar.
+534|Arremesso de medicine ball no chão|Segure a bola com as duas mãos. // Erga a bola acima da cabeça. // Arremesse com força no chão à frente.
+535|Agachamento overhead|Segure a barra com pegada aberta acima da cabeça, braços travados. // Agache mantendo a barra acima da cabeça. // Suba empurrando com os calcanhares.
+536|Alongamento acima da cabeça|Fique em pé e entrelace os dedos acima da cabeça, palmas para cima. // Estenda os braços e puxe o cóccix para baixo. // Segure.
+537|Alongamento de tríceps acima da cabeça|Sente no chão com o parceiro atrás. // Tente estender o braço para o alto contra o parceiro. // Relaxe e deixe o parceiro alongar.
+538|Pallof press|Prenda um pegador na polia na altura do peito e fique de lado para ela. // Com os pés na largura do quadril, segure o pegador junto ao peito. // Estenda os braços à frente sem deixar o tronco girar e volte.
+539|Pallof press com rotação|Prenda um pegador na polia na altura do peito e fique de lado para ela. // Segure o pegador junto ao peito. // Estenda os braços e gire o tronco para longe da polia e volte.

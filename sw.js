@@ -1,5 +1,5 @@
 // Mizan — service worker. Mude VERSAO a cada publicação para atualizar o cache.
-const VERSAO = 'mizan-v9';
+const VERSAO = 'mizan-v10';
 const ARQUIVOS = [
   './',
   './index.html',
@@ -17,6 +17,7 @@ const ARQUIVOS = [
   './vendor/three/three.module.min.js',
   './vendor/three/three.core.min.js',
   './vendor/three/OrbitControls.js',
+  './exercicios/biblioteca.json',
   /* anim:inicio */
   './exercicios/anim/abdominal.json',
   './exercicios/anim/abdominal-infra.json',
@@ -101,14 +102,24 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(chaves => Promise.all(chaves.filter(k => k !== VERSAO).map(k => caches.delete(k))))
+      .then(chaves => Promise.all(chaves.filter(k => k !== VERSAO && !k.endsWith('-img')).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  // Imagens da biblioteca (free-exercise-db no GitHub): cache conforme são vistas, para abrir offline depois.
+  if (url.hostname === 'raw.githubusercontent.com' && url.pathname.startsWith('/yuhonas/free-exercise-db/')) {
+    e.respondWith(caches.open(VERSAO + '-img').then(c => c.match(req).then(r => r || fetch(req).then(res => {
+      if (res.ok || res.type === 'opaque') c.put(req, res.clone());
+      return res;
+    }))));
+    return;
+  }
+  if (url.origin !== location.origin) return;
 
   // Páginas: rede primeiro (pega atualizações), cache se estiver offline.
   if (req.mode === 'navigate') {

@@ -460,6 +460,57 @@ dialog form{display:grid}
 .btn-exec{display:inline-flex; align-items:center; gap:6px; color:var(--ink-2)}
 .btn-exec svg.i{width:16px; height:16px}
 
+/* ---------- Biblioteca ---------- */
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+dialog.dlg-bib{height:92dvh; overflow:hidden}
+dialog.dlg-bib[open]{display:flex; flex-direction:column}
+dialog.dlg-bib > .dlg-cab{position:static; flex:none}
+#bib-lista-vista{display:flex; flex-direction:column; flex:1; min-height:0}
+#bib-lista-vista[hidden]{display:none}
+.bib-lista,.bib-detalhe{flex:1; min-height:0; overflow:auto; overscroll-behavior:contain}
+.bib-cab-txt{display:flex; align-items:flex-start; gap:var(--s1); min-width:0}
+.bib-voltar{margin:-6px 0 0 calc(-1 * var(--s3))}
+.bib-filtros{display:grid; gap:var(--s3); padding:var(--s1) var(--s5) var(--s3); flex:none; border-bottom:1px solid var(--line-soft)}
+.campo-icone{position:relative; display:block}
+.campo-icone svg.i{position:absolute; left:12px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--ink-3); pointer-events:none}
+.campo-icone input{padding-left:38px; width:100%}
+.bib-sel{display:grid; grid-template-columns:1fr 1fr; gap:var(--s2) var(--s3)}
+.bib-sel .campo > span{font-size:var(--fs-xs)}
+.bib-sel select{height:40px; font-size:var(--fs-sm)}
+.bib-info{display:flex; align-items:center; gap:var(--s3); font-size:var(--fs-sm); color:var(--ink-2); min-height:28px}
+.bib-info .espaco{flex:1}
+.bib-3d{display:inline-flex; align-items:center; gap:var(--s2); cursor:pointer}
+.bib-3d input{width:18px; height:18px; accent-color:var(--ink); margin:0}
+.bib-lista{padding:var(--s1) var(--s3) var(--s5)}
+.bib-item{display:grid; grid-template-columns:56px 1fr auto; gap:var(--s3); align-items:center; width:100%; text-align:left; min-height:68px; padding:var(--s2); border:0; border-radius:var(--r-md); background:none}
+.bib-item:hover{background:var(--surface-2)}
+.bib-item{position:relative}
+.bib-item + .bib-item::before{content:""; position:absolute; top:0; left:calc(56px + var(--s2) + var(--s3)); right:var(--s2); height:1px; background:var(--line-soft)}
+.bib-item:hover::before,.bib-item:hover + .bib-item::before{display:none}
+.bib-mini{width:56px; height:56px; border-radius:var(--r-sm); background:var(--surface-2); overflow:hidden; display:grid; place-items:center; color:var(--ink-3)}
+.bib-mini img{width:100%; height:100%; object-fit:cover; display:block}
+.bib-mini svg.i{width:22px; height:22px}
+.bib-item b{display:block; font-weight:var(--fw-medium); overflow-wrap:anywhere; line-height:1.3}
+.bib-item small{display:block; font-size:var(--fs-xs); color:var(--ink-3); margin-top:2px}
+.tag-3d{font-size:var(--fs-2xs); font-weight:var(--fw-semibold); letter-spacing:var(--tracking-label); color:var(--accent); border:1px solid color-mix(in srgb,var(--accent) 40%,transparent); border-radius:var(--r-sm); padding:2px 6px}
+.bib-mais{display:flex; justify-content:center; padding:var(--s3) 0}
+.bib-detalhe{display:grid; gap:var(--s5); align-content:start; padding:var(--s1) var(--s5) calc(var(--s5) + env(safe-area-inset-bottom))}
+.bib-detalhe[hidden]{display:none}
+.bib-fotos{display:grid; grid-template-columns:1fr 1fr; gap:var(--s2)}
+.bib-fotos figure{margin:0; display:grid; gap:var(--s1)}
+.bib-fotos img{width:100%; aspect-ratio:4 / 3; object-fit:cover; border-radius:var(--r-md); background:var(--surface-2); display:block}
+.bib-fotos figcaption{font-size:var(--fs-xs); color:var(--ink-3)}
+.bib-sem-foto{display:grid; place-items:center; gap:var(--s2); aspect-ratio:16 / 7; border-radius:var(--r-md); background:var(--surface-2); color:var(--ink-3); font-size:var(--fs-sm)}
+.bib-ficha{display:grid; grid-template-columns:max-content 1fr; gap:var(--s2) var(--s4); font-size:var(--fs-sm); margin:0}
+.bib-ficha dt{color:var(--ink-3)}
+.bib-ficha dd{margin:0; color:var(--ink)}
+.bib-passos h3{font-size:var(--fs-xs); font-weight:var(--fw-semibold); color:var(--ink-3); letter-spacing:var(--tracking-label); margin-bottom:var(--s2)}
+.bib-passos ol{margin:0; padding-left:1.25em; display:grid; gap:var(--s2); font-size:var(--fs-sm); line-height:var(--lh-base)}
+.bib-passos ol li::marker{color:var(--ink-3); font-weight:var(--fw-semibold)}
+.bib-acoes{display:flex; gap:var(--s2); flex-wrap:wrap}
+.bib-fonte{font-size:var(--fs-xs); color:var(--ink-3)}
+.bib-fonte a{color:inherit}
+
 /* ---------- Aviso ---------- */
 #toast{
   position:fixed; left:50%; bottom:calc(var(--h-tabbar) + env(safe-area-inset-bottom) + var(--s3)); transform:translate(-50%,8px);
@@ -501,6 +552,10 @@ dialog form{display:grid}
   .sync-campos .campo:last-child{grid-column:1 / -1}
   dialog{width:var(--w-dialog); margin:auto; border-radius:var(--r-lg); max-height:86dvh}
   dialog.dlg-exec{width:min(880px, calc(100vw - 48px))}
+  dialog.dlg-bib{width:min(760px, calc(100vw - 48px)); height:86dvh}
+  .bib-sel{grid-template-columns:repeat(4,1fr)}
+  .bib-detalhe{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); align-items:start; column-gap:var(--s6)}
+  .bib-detalhe > .bib-fotos,.bib-detalhe > .bib-sem-foto{grid-row:span 3}
   .dlg-exec .exec-grade{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:var(--s6)}
   .dlg-exec .visor{max-height:none}
   dialog[open]{animation-name:aparecer}
@@ -564,6 +619,8 @@ dialog form{display:grid}
     <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
     <symbol id="i-boneco" viewBox="0 0 24 24"><circle cx="12" cy="4.8" r="2"/><path d="M12 7.5v6.5M7 10l5-1.5 5 1.5M12 14l-3 6.5M12 14l3 6.5"/></symbol>
+    <symbol id="i-lib" viewBox="0 0 24 24"><path d="M5 4.5h3.5v15H5zM10.5 4.5H14v15h-3.5z"/><path d="M16 5.6l3.3-.9 3.2 14.5-3.3.9z" transform="translate(-1.5 0)"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
     <symbol id="i-balanca" viewBox="0 0 24 24"><path d="M12 4v15M6 7h12M4.5 14l1.5-7 1.5 7M16.5 14l1.5-7 1.5 7M8.5 19.5h7"/><path d="M4 14a2 1.5 0 0 0 4 0M16 14a2 1.5 0 0 0 4 0"/></symbol>
   </defs>
@@ -708,6 +765,7 @@ dialog form{display:grid}
       <div id="ex-lista" class="pilha"></div>
     </div>
     <footer class="dlg-rodape">
+      <button type="button" class="btn btn-secondary" data-acao="ex-bib"><svg class="i" aria-hidden="true"><use href="#i-lib"/></svg>Biblioteca</button>
       <span class="espaco"></span>
       <button type="button" class="btn btn-secondary" data-acao="fechar">Cancelar</button>
     </footer>
@@ -778,6 +836,33 @@ dialog form{display:grid}
     </div>
     <div class="exec-texto" id="exec-texto"></div>
   </div>
+</dialog>
+
+<dialog id="dlg-bib" class="dlg-bib" aria-labelledby="bib-titulo">
+  <header class="dlg-cab">
+    <div class="bib-cab-txt">
+      <button type="button" class="icon-btn bib-voltar" data-acao="bib-voltar" aria-label="Voltar para a lista" hidden><svg class="i" aria-hidden="true"><use href="#i-esq"/></svg></button>
+      <div><h2 id="bib-titulo" tabindex="-1">Biblioteca de exercícios</h2><p class="dlg-sub" id="bib-sub"></p></div>
+    </div>
+    <button type="button" class="icon-btn" data-acao="fechar" aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <div id="bib-lista-vista">
+    <div class="bib-filtros">
+      <label class="campo bib-q"><span class="sr">Buscar</span>
+        <span class="campo-icone"><svg class="i" aria-hidden="true"><use href="#i-busca"/></svg><input id="bib-q" type="search" autocomplete="off" maxlength="60" placeholder="Buscar exercício" enterkeyhint="search"></span>
+      </label>
+      <div class="bib-sel">
+        <label class="campo"><span>Músculo</span><select id="bib-m" data-bib-filtro="m"></select></label>
+        <label class="campo"><span>Equipamento</span><select id="bib-e" data-bib-filtro="e"></select></label>
+        <label class="campo"><span>Nível</span><select id="bib-l" data-bib-filtro="l"></select></label>
+        <label class="campo"><span>Categoria</span><select id="bib-c" data-bib-filtro="c"></select></label>
+      </div>
+      <div class="bib-info"><label class="bib-3d"><input type="checkbox" id="bib-3d"> Só com boneco 3D</label><span class="espaco"></span><span id="bib-conta" class="tnum" aria-live="polite"></span>
+        <button type="button" class="btn-link" data-acao="bib-limpar" id="bib-limpar" hidden>Limpar filtros</button></div>
+    </div>
+    <div id="bib-lista" class="bib-lista"></div>
+  </div>
+  <div id="bib-detalhe" class="bib-detalhe" hidden></div>
 </dialog>
 
 <input type="file" id="arquivo" accept="application/json,.json" hidden>
@@ -1073,6 +1158,7 @@ function normEx(e){
   const m = Number(e.met);
   const r = {id: String(e.id || novoId()), nome, tipo, met: Number.isFinite(m) && m >= 1 && m <= 20 ? Math.round(m * 10) / 10 : MET_PADRAO[tipo]};
   if (typeof e.ex === 'string' && EX_ID[e.ex]) r.ex = e.ex;
+  else if (typeof e.lib === 'string' && /^[\w-]{1,80}$/.test(e.lib)) r.lib = e.lib;
   if (tipo === 'duracao') r.min = intEm(e.min, 0, 1440);
   else r.series = (Array.isArray(e.series) ? e.series : []).slice(0, 30).map(x => tipo === 'tempo'
     ? {s: intEm(x?.s, 0, 3600)}
@@ -1658,7 +1744,7 @@ function resumoSeries(e){
   const maxKg = Math.max(...ss.map(x => x.kg));
   return (iguais ? `${n} × ${r0}` : `${n} séries`) + (maxKg ? ` · ${nfQ.format(iguais ? k0 : maxKg)} kg` : '');
 }
-const grupoEx = e => e.ex ? EX_ID[e.ex].grupo : 'Personalizado';
+const grupoEx = e => e.ex ? EX_ID[e.ex].grupo : e.lib ? 'Biblioteca' : 'Personalizado';
 const inpSerie = (e, i, c, v, modo, rot) => `<input type="text" inputmode="${modo}" maxlength="5" autocomplete="off" aria-label="${rot}" data-campo="${c}" data-ex="${esc(e.id)}" data-i="${i}" data-foco="s-${esc(e.id)}-${i}-${c}" value="${v ? (c === 'kg' ? nfQ.format(v) : v) : ''}" placeholder="${c === 'kg' ? '—' : '0'}">`;
 function blocoEx(e, peso){
   const nome = esc(e.nome), id = esc(e.id);
@@ -1678,7 +1764,8 @@ function blocoEx(e, peso){
   }
   return `<div class="exercicio" role="group" aria-labelledby="ex-${id}">
     <div class="ex-cab"><div><h3 id="ex-${id}">${nome}</h3><p class="det">${esc(grupoEx(e))} · <span class="tnum" data-exkcal="${id}">${kcal(kcalEx(e, peso))}</span> kcal</p>
-      ${temExecucao(e.ex) ? `<button type="button" class="btn-link btn-exec" data-acao="exec-abrir" data-v="${esc(e.ex)}" data-foco="exa-${id}">${ic('boneco')}Ver execução</button>` : ''}</div>
+      ${temExecucao(e.ex) ? `<button type="button" class="btn-link btn-exec" data-acao="exec-abrir" data-v="${esc(e.ex)}" data-foco="exa-${id}">${ic('boneco')}Ver execução</button>`
+        : e.lib ? `<button type="button" class="btn-link btn-exec" data-acao="bib-ver" data-id="${esc(e.lib)}" data-foco="exb-${id}">${ic('lib')}Como fazer</button>` : ''}</div>
       <button type="button" class="icon-btn" data-acao="ex-remover" data-ex="${id}" data-foco="exr-${id}" aria-label="Remover ${nome}">${ic('x')}</button></div>
     ${blocoConfirma('ex:' + e.id, `Remover ${nome} do treino deste dia?`, 'Remover exercício')}
     ${corpo}
@@ -1711,7 +1798,7 @@ function vTreino(){
     </form>
   </section>`;
   const exercicios = `<section class="painel painel-lista o-ex" aria-labelledby="t-ex">
-    <div class="painel-cab"><h2 id="t-ex">Exercícios</h2>${exs.length ? `<button type="button" class="btn-link" data-acao="salvar-rotina" data-foco="salvar-rotina">Salvar como rotina</button>` : ''}</div>
+    <div class="painel-cab"><h2 id="t-ex">Exercícios</h2><div class="cab-dir"><button type="button" class="btn-link" data-acao="bib-abrir" data-foco="bib-abrir">Biblioteca</button>${exs.length ? `<button type="button" class="btn-link" data-acao="salvar-rotina" data-foco="salvar-rotina">Salvar como rotina</button>` : ''}</div></div>
     ${exs.length ? exs.map(e => blocoEx(e, t.peso)).join('') : '<p class="lista-vazia">Nenhum exercício neste dia.</p>'}
     <button type="button" class="linha-add" data-acao="add-ex" data-foco="add-ex">${ic('mais')}Adicionar exercício</button>
   </section>`;
@@ -2359,7 +2446,7 @@ function exRecentes(){
   const vistos = new Set(), lista = [];
   const datas = Object.keys(S.dias).filter(d => d <= ui.data).sort().reverse().slice(0, 60);
   for (const d of datas) for (const e of S.dias[d].treino ?? []) {
-    const ch = e.ex || 'n:' + semAcento(e.nome);
+    const ch = e.ex || (e.lib ? 'l:' + e.lib : 'n:' + semAcento(e.nome));
     if (vistos.has(ch)) continue;
     vistos.add(ch); lista.push(e);
   }
@@ -2369,13 +2456,14 @@ function exRecentes(){
 function ultimoEx(base){
   const datas = Object.keys(S.dias).filter(d => d < ui.data).sort().reverse();
   for (const d of datas) for (const e of S.dias[d].treino ?? [])
-    if (base.ex ? e.ex === base.ex : !e.ex && semAcento(e.nome) === semAcento(base.nome)) return e;
+    if (base.ex ? e.ex === base.ex : base.lib ? e.lib === base.lib : !e.ex && semAcento(e.nome) === semAcento(base.nome)) return e;
   return null;
 }
 function novoEx(base){
   const ult = ultimoEx(base);
   const e = {id: novoId(), nome: base.nome, tipo: base.tipo, met: base.met};
   if (base.ex) e.ex = base.ex;
+  else if (base.lib) e.lib = base.lib;
   if (e.tipo === 'duracao') e.min = ult?.min || 30;
   else if (ult?.series?.length) e.series = ult.series.map(x => ({...x}));
   else e.series = e.tipo === 'tempo' ? [{s: 30}, {s: 30}, {s: 30}] : [{r: 10, kg: 0}, {r: 10, kg: 0}, {r: 10, kg: 0}];
@@ -2397,6 +2485,12 @@ function atualizarListaEx(){
     const html = pr.map(([e, i]) => itemEx(`data-rec="${i}"`, e.nome, 'Personalizado', 'Última: ' + resumoSeries(e))).join('')
       + lib.map(e => itemEx(`data-id="${e.id}"`, e.nome, `${e.grupo} · ${TIPO_TXT[e.tipo]}`, ult.has(e.id) ? 'Última: ' + resumoSeries(ult.get(e.id)) : '')).join('');
     if (html) blocos.push(secaoSug('Resultados', html));
+    if (bib.dados) {
+      const termos = q.split(/\s+/).filter(Boolean), noApp = new Set(lib.map(e => e.id));
+      const extra = bib.dados.itens.filter(it => !(it.app && noApp.has(it.app)) && termos.every(t => it.busca.includes(t))).slice(0, 8);
+      if (extra.length) blocos.push(secaoSug('Na biblioteca', extra.map(it => itemEx(`data-bib="${esc(it.id)}"`, it.n, bibMeta(it), it.anim ? '3D' : '')).join('')
+        + `<button type="button" class="linha-add sec" data-acao="ex-bib">${ic('lib')}Ver todos na biblioteca</button>`));
+    }
     if (!lib.some(e => semAcento(e.nome) === q) && !pr.some(([e]) => semAcento(e.nome) === q))
       blocos.push(`<div><p class="sug-titulo">Criar “${esc(bruto)}”</p><div class="criar-tipos">
         <button type="button" class="btn btn-secondary btn-sm" data-acao="ex-criar" data-tipo="carga">Séries e carga</button>
@@ -2410,6 +2504,7 @@ function abrirExercicio(){
   $('#ex-busca').value = '';
   atualizarListaEx();
   dlgE.showModal(); $('#ex-busca').focus();
+  carregarBib().then(() => { if (dlgE.open && $('#ex-busca').value.trim()) atualizarListaEx(); }).catch(() => {});
 }
 function adicionarExercicio(base){
   const d = garantirDia(ui.data);
@@ -2532,11 +2627,11 @@ function marcarExecCtl(){
   bp.setAttribute('aria-label', p ? 'Continuar' : 'Pausar');
   bp.innerHTML = ic(p ? 'play' : 'pausa');
 }
-async function abrirExecucao(id){
+async function abrirExecucao(id, nome){
   fecharVisor();
   const visor = $('#visor'), msg = $('#visor-msg');
   msg.hidden = false; msg.textContent = 'Carregando…';
-  $('#exec-titulo').textContent = EX_ID[id]?.nome || 'Execução';
+  $('#exec-titulo').textContent = nome || EX_ID[id]?.nome || 'Execução';
   $('#exec-sub').textContent = '';
   $('#exec-texto').innerHTML = '';
   $('#exec-fase').textContent = '';
@@ -2551,7 +2646,7 @@ async function abrirExecucao(id){
     ]);
     if (!dlgX.open) return;
     exec.anim = anim; exec.vista = anim.cena?.vista || 'frente';
-    $('#exec-titulo').textContent = EX_ID[id]?.nome || anim.nome;
+    $('#exec-titulo').textContent = nome || EX_ID[id]?.nome || anim.nome;
     $('#exec-sub').textContent = [EX_ID[id]?.grupo, (anim.equipNomes || [...new Set(anim.equipamentos.map(e => EQUIP_NOME[e.tipo]))].filter(Boolean)).join(', ')].filter(Boolean).join(' · ');
     $('#exec-texto').innerHTML = textoExecucao(anim);
     exec.visor = mod.criarVisor(visor, anim, {
@@ -2570,6 +2665,125 @@ function rotuloFase(){ const f = exec.fase; $('#exec-fase').textContent = f ? `$
 function fecharVisor(){ exec.visor?.destruir(); exec.visor = null; }
 dlgX.addEventListener('close', fecharVisor);
 dlgX.addEventListener('click', e => { if (e.target === dlgX) dlgX.close(); });
+
+
+/* ================= Biblioteca de exercícios =================
+   exercicios/biblioteca.json: Free Exercise DB (domínio público) traduzida, junto com os exercícios do app. */
+const dlgB = $('#dlg-bib');
+const bib = {dados: null, carregando: null, q: '', m: '', e: '', l: '', c: '', so3d: false, lim: 40, sel: null, origem: null};
+const BIB_FILTROS = {m: 'Todos', e: 'Todos', l: 'Todos', c: 'Todas'};
+const BIB_ORDEM_NIVEL = ['Iniciante', 'Intermediário', 'Avançado'];
+function carregarBib(){
+  if (bib.dados) return Promise.resolve(bib.dados);
+  return bib.carregando ??= fetch('./exercicios/biblioteca.json').then(r => { if (!r.ok) throw new Error('bib'); return r.json(); })
+    .then(d => {
+      for (const it of d.itens) it.busca = semAcento([it.n, it.en || '', ...it.m].join(' '));
+      // Os exercícios de academia que o app já conhece vêm primeiro; depois, o resto em ordem alfabética.
+      d.itens.sort((a, b) => (!a.app - !b.app) || a.n.localeCompare(b.n, 'pt-BR'));
+      bib.dados = d; bib.porId = new Map(d.itens.map(it => [it.id, it]));
+      return d;
+    }).catch(err => { bib.carregando = null; throw err; });
+}
+const bibImg = (it, k) => `${bib.dados.fonte.imagens}${encodeURIComponent(it.id)}/${k}.jpg`;
+const bibMeta = it => [it.m.join(', ') || it.c, it.e !== 'Nenhum' ? it.e : '', it.l].filter(Boolean).join(' · ');
+// Filtra por tudo, menos o filtro "exceto" (para contar as opções de cada filtro com os outros aplicados).
+function bibFiltrados(exceto){
+  const termos = semAcento(bib.q.trim()).split(/\s+/).filter(Boolean);
+  return bib.dados.itens.filter(it =>
+    (exceto === 'm' || !bib.m || it.m.includes(bib.m)) && (exceto === 'e' || !bib.e || it.e === bib.e)
+    && (exceto === 'l' || !bib.l || it.l === bib.l) && (exceto === 'c' || !bib.c || it.c === bib.c)
+    && (!bib.so3d || it.anim) && termos.every(t => it.busca.includes(t)));
+}
+function contarOpcoesBib(){
+  for (const k of Object.keys(BIB_FILTROS)) {
+    const n = new Map();
+    for (const it of bibFiltrados(k)) for (const v of k === 'm' ? it.m : [it[k]]) n.set(v, (n.get(v) || 0) + 1);
+    for (const o of $('#bib-' + k).options) if (o.value) {
+      o.textContent = `${o.value} (${n.get(o.value) || 0})`;
+      o.disabled = !n.get(o.value) && o.value !== bib[k];
+    }
+  }
+}
+function opcoesBib(){
+  const itens = bib.dados.itens;
+  for (const k of Object.keys(BIB_FILTROS)) {
+    let vals = [...new Set(itens.flatMap(it => k === 'm' ? it.m : [it[k]]))].filter(Boolean);
+    vals = k === 'l' ? BIB_ORDEM_NIVEL.filter(v => vals.includes(v)) : vals.sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    $('#bib-' + k).innerHTML = `<option value="">${BIB_FILTROS[k]}</option>` + vals.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+    $('#bib-' + k).value = bib[k];
+  }
+}
+function itemBib(it){
+  const mini = it.img ? `<img src="${bibImg(it, 0)}" alt="" loading="lazy" decoding="async" width="56" height="56">` : ic(it.anim ? 'boneco' : 'treino');
+  return `<button type="button" class="bib-item" data-acao="bib-item" data-id="${esc(it.id)}" data-foco="bi-${esc(it.id)}">
+    <span class="bib-mini">${mini}</span><span><b>${esc(it.n)}</b><small>${esc(bibMeta(it))}</small></span>${it.anim ? '<span class="tag-3d" title="Com boneco 3D">3D</span>' : '<span></span>'}</button>`;
+}
+function renderBib(){
+  const lista = bibFiltrados(), total = bib.dados.itens.length;
+  const ativo = bib.q || bib.m || bib.e || bib.l || bib.c || bib.so3d;
+  $('#bib-conta').textContent = lista.length === total ? `${nf0.format(total)} exercícios` : `${nf0.format(lista.length)} de ${nf0.format(total)}`;
+  $('#bib-limpar').hidden = !ativo;
+  contarOpcoesBib();
+  $('#bib-lista').innerHTML = lista.length
+    ? lista.slice(0, bib.lim).map(itemBib).join('') + (lista.length > bib.lim ? `<div class="bib-mais"><button type="button" class="btn btn-secondary" data-acao="bib-mais">Mostrar mais ${nf0.format(Math.min(40, lista.length - bib.lim))}</button></div>` : '')
+    : `<div class="vazio">${ic('busca')}<h2>Nenhum exercício encontrado</h2><p>Tente outro nome ou tire algum filtro.</p>${ativo ? '<button type="button" class="btn btn-secondary" data-acao="bib-limpar">Limpar filtros</button>' : ''}</div>`;
+}
+async function abrirBiblioteca(q = ''){
+  bib.sel = null; bib.q = q; bib.lim = 40;
+  $('#bib-q').value = q;
+  $('#bib-detalhe').hidden = true; $('#bib-lista-vista').hidden = false; $('.bib-voltar').hidden = true;
+  $('#bib-titulo').textContent = 'Biblioteca de exercícios';
+  $('#bib-sub').textContent = 'Carregando…';
+  $('#bib-lista').innerHTML = '';
+  if (!dlgB.open) dlgB.showModal();
+  $('#bib-q').focus();
+  try {
+    await carregarBib();
+    $('#bib-sub').textContent = `${nf0.format(bib.dados.itens.length)} exercícios · ${nf0.format(bib.dados.itens.filter(it => it.anim).length)} com boneco 3D`;
+    opcoesBib(); $('#bib-3d').checked = bib.so3d; renderBib();
+  } catch {
+    $('#bib-sub').textContent = '';
+    $('#bib-lista').innerHTML = `<div class="vazio">${ic('lib')}<h2>Não consegui abrir a biblioteca</h2><p>Verifique a conexão e tente de novo. Depois da primeira vez, ela funciona sem internet.</p></div>`;
+  }
+}
+function detalheBib(id){
+  const it = bib.porId?.get(id);
+  if (!it) return;
+  bib.sel = id;
+  const fotos = it.img ? `<div class="bib-fotos">${Array.from({length: it.img}, (_, k) => `<figure><img src="${bibImg(it, k)}" alt="${esc(it.n)}: ${k ? 'fim' : 'início'} do movimento" loading="lazy" decoding="async"><figcaption>${k ? 'Fim' : 'Início'}</figcaption></figure>`).join('')}</div>`
+    : `<div class="bib-sem-foto">${ic(it.anim ? 'boneco' : 'treino')}<span>${it.anim ? 'Veja a execução no boneco 3D.' : 'Sem imagem para este exercício.'}</span></div>`;
+  const ficha = [['Principal', it.m.join(', ') || '—'], ['Auxiliares', it.s.join(', ') || '—'], ['Equipamento', it.e], ['Nível', it.l], ['Categoria', it.c]];
+  if (it.en) ficha.push(['Nome original', it.en]);
+  const porDia = ui.aba === 'treino' || bib.origem === 'ex';
+  $('#bib-detalhe').innerHTML = `${fotos}
+    <dl class="bib-ficha">${ficha.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    ${it.i.length ? `<div class="bib-passos"><h3>Como fazer</h3><ol>${it.i.map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>` : ''}
+    <div class="bib-acoes">
+      <button type="button" class="btn btn-primary" data-acao="bib-add" data-id="${esc(it.id)}" data-foco="bib-add">Adicionar ao treino${porDia && ui.data !== hoje() ? ` de ${esc(nomeDia(ui.data))}` : ''}</button>
+      ${it.anim ? `<button type="button" class="btn btn-secondary" data-acao="bib-3d" data-id="${esc(it.id)}">${ic('boneco')}Ver em 3D</button>` : ''}
+    </div>
+    ${it.en ? `<p class="bib-fonte">Imagens e texto original: <a href="${esc(bib.dados.fonte.url)}" target="_blank" rel="noopener">${esc(bib.dados.fonte.nome)}</a>, domínio público. Tradução do Mizan.</p>` : ''}`;
+  $('#bib-titulo').textContent = it.n;
+  $('#bib-sub').textContent = it.c + (it.anim ? ' · com boneco 3D' : '');
+  $('#bib-lista-vista').hidden = true; $('#bib-detalhe').hidden = false; $('.bib-voltar').hidden = false;
+  $('#bib-detalhe').scrollTop = 0;
+  $('#bib-titulo').focus();
+}
+function voltarBib(){
+  const id = bib.sel; bib.sel = null;
+  $('#bib-detalhe').hidden = true; $('#bib-lista-vista').hidden = false; $('.bib-voltar').hidden = true;
+  $('#bib-titulo').textContent = 'Biblioteca de exercícios';
+  $('#bib-sub').textContent = `${nf0.format(bib.dados.itens.length)} exercícios · ${nf0.format(bib.dados.itens.filter(it => it.anim).length)} com boneco 3D`;
+  $(`[data-foco="bi-${CSS.escape(id || '')}"]`)?.focus() || $('#bib-q').focus();
+}
+// Base para o treino: exercício do app quando existe; senão, o da biblioteca com tipo e MET estimados.
+const baseBib = it => it.app && EX_ID[it.app] ? {ex: it.app, nome: EX_ID[it.app].nome, tipo: EX_ID[it.app].tipo, met: EX_ID[it.app].met}
+  : {lib: it.id, nome: it.n.slice(0, 60), tipo: it.tipo, met: it.met};
+$('#bib-q').addEventListener('input', e => { bib.q = e.target.value; bib.lim = 40; if (bib.dados) renderBib(); });
+$('#bib-3d').addEventListener('change', e => { bib.so3d = e.target.checked; bib.lim = 40; renderBib(); });
+for (const k of Object.keys(BIB_FILTROS)) $('#bib-' + k).addEventListener('change', e => { bib[k] = e.target.value; bib.lim = 40; renderBib(); });
+dlgB.addEventListener('click', e => { if (e.target === dlgB) dlgB.close(); });
+dlgB.addEventListener('keydown', e => { if (e.key === 'Escape' && bib.sel) { e.preventDefault(); voltarBib(); } });
 
 /* ================= Ações ================= */
 document.addEventListener('click', e => {
@@ -2633,8 +2847,9 @@ document.addEventListener('click', e => {
       break;
     }
     case 'ex-escolher': {
+      if (b.dataset.bib) { const it = bib.porId?.get(b.dataset.bib); if (it) adicionarExercicio(baseBib(it)); break; }
       const base = b.dataset.id ? EX_ID[b.dataset.id] : ui.exRec[Number(b.dataset.rec)];
-      if (base) adicionarExercicio({ex: base.ex ?? (b.dataset.id ? base.id : undefined), nome: base.nome, tipo: base.tipo, met: base.met});
+      if (base) adicionarExercicio({ex: base.ex ?? (b.dataset.id ? base.id : undefined), lib: base.ex ? undefined : base.lib, nome: base.nome, tipo: base.tipo, met: base.met});
       break;
     }
     case 'ex-criar': {
@@ -2671,6 +2886,23 @@ document.addEventListener('click', e => {
     case 'editar-item': abrirAlimento(b.dataset.ref, b.dataset.id); break;
     case 'fechar': b.closest('dialog')?.close(); break;
     case 'exec-abrir': abrirExecucao(b.dataset.v); break;
+    case 'ex-bib': bib.origem = 'ex'; abrirBiblioteca($('#ex-busca').value.trim()); break;
+    case 'bib-abrir': bib.origem = b.dataset.origem || null; abrirBiblioteca(b.dataset.q || ''); break;
+    case 'bib-item': detalheBib(b.dataset.id); break;
+    case 'bib-voltar': voltarBib(); break;
+    case 'bib-mais': bib.lim += 40; renderBib(); $(`#bib-lista .bib-item:nth-of-type(${bib.lim - 39})`)?.focus(); break;
+    case 'bib-limpar':
+      Object.assign(bib, {q: '', m: '', e: '', l: '', c: '', so3d: false, lim: 40});
+      $('#bib-q').value = ''; $('#bib-3d').checked = false; opcoesBib(); renderBib(); $('#bib-q').focus(); break;
+    case 'bib-3d': { const it = bib.porId.get(b.dataset.id); if (it?.anim) abrirExecucao(it.anim, it.n); break; }
+    case 'bib-add': {
+      const it = bib.porId.get(b.dataset.id);
+      if (!it) break;
+      dlgB.close(); if (dlgE.open) dlgE.close();
+      adicionarExercicio(baseBib(it));
+      break;
+    }
+    case 'bib-ver': bib.origem = null; abrirBiblioteca().then(() => detalheBib(b.dataset.id)); break;
     case 'exec-vista': exec.vista = b.dataset.v; exec.visor?.vista(exec.vista); marcarExecCtl(); break;
     case 'exec-lento': exec.lento = !exec.lento; exec.visor?.velocidade(exec.lento ? 0.5 : 1); marcarExecCtl(); rotuloFase(); break;
     case 'exec-pausa': exec.visor?.pausar(); marcarExecCtl(); break;
