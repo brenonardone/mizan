@@ -1,7 +1,7 @@
 /* Mizan · Boneco 3D — visor (three.js, carregado só quando a tela do exercício abre). */
 import * as THREE from '../vendor/three/three.module.min.js';
 import {OrbitControls} from '../vendor/three/OrbitControls.js';
-import {resolver, amostra, quadrosCompletos, duracaoCiclo, FORMA, MUSCULOS, ESQ} from './boneco-pose.js';
+import {resolver, amostra, quadrosCompletos, duracaoCiclo, FORMA, MUSCULOS, halterDims} from './boneco-pose.js';
 
 const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
 /* Lado em 3/4: perfil legível sem que as anilhas escondam o corpo. */
@@ -80,51 +80,127 @@ export function criarVisor(el, anim, opcoes = {}){
   }
 
   /* ---------- Equipamento ---------- */
-  const tiposEq = new Set((anim.equipamentos || []).map(e => e.tipo));
-  let barra = null;
-  if (tiposEq.has('barra')) {
-    const modelo = (anim.equipamentos.find(e => e.tipo === 'barra').modelo) || 'olimpica';
-    const curta = modelo === 'curta';
-    barra = new THREE.Group();
-    const cil = (r, comp, m, x) => {
-      const g = new THREE.CylinderGeometry(r, r, comp, 32); descartar.push(g);
-      const o = new THREE.Mesh(g, m); o.rotation.z = Math.PI / 2; o.position.x = x; o.castShadow = true; barra.add(o); return o;
-    };
-    const meio = curta ? 0.5 : 0.655, ponta = curta ? 0.72 : 1.0;
-    cil(0.014, meio * 2, mMetal, 0);
-    for (const s of [1, -1]) {
-      cil(0.032, 0.025, mMetal, s * (meio + 0.0125));
-      cil(0.025, ponta - meio - 0.025, mMetal, s * (meio + 0.025 + (ponta - meio - 0.025) / 2));
-      if (curta) cil(0.13, 0.03, mAnilha, s * (meio + 0.06 + 0.015));
-      else { cil(0.225, 0.045, mAnilha, s * (0.7 + 0.0225)); cil(0.16, 0.03, mAnilha, s * (0.745 + 0.015)); }
-    }
-    cena.add(barra);
+  const MATS = {estofado: mEstofado, metal: mMetal, anilha: mAnilha, borracha: mAnilha, chao: mat(cores.tapete || cores.chao, {roughness: 0.95})};
+  const cilGeo = new THREE.CylinderGeometry(1, 1, 1, 28), caixaGeo = new THREE.BoxGeometry(1, 1, 1);
+  descartar.push(cilGeo, caixaGeo);
+  const peca = (geo, m) => { const o = new THREE.Mesh(geo, m); o.castShadow = true; o.receiveShadow = true; cena.add(o); return o; };
+  const UP = new THREE.Vector3(0, 1, 0), EX = new THREE.Vector3(1, 0, 0);
+  const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
+  function cilindroEntre(o, a, b, r){
+    tmpA.set(a[0], a[1], a[2]); tmpB.set(b[0], b[1], b[2]);
+    const d = tmpB.clone().sub(tmpA), l = d.length() || 1e-4;
+    o.position.copy(tmpA).addScaledVector(d, 0.5);
+    o.quaternion.setFromUnitVectors(UP, d.normalize());
+    o.scale.set(r, l, r);
   }
-  for (const e of anim.equipamentos || []) {
-    if (e.tipo === 'banco') {
-      const a = e.altura || 0.44, c = e.comprimento || 1.15, [x, , z] = e.pos;
-      const caixa = (w, h, d, m, px, py, pz) => {
-        const g = new THREE.BoxGeometry(w, h, d); descartar.push(g);
-        const o = new THREE.Mesh(g, m); o.position.set(px, py, pz); o.castShadow = true; o.receiveShadow = true; cena.add(o); return o;
-      };
-      caixa(0.28, 0.06, c, mEstofado, x, a - 0.03, z);
-      caixa(0.08, a - 0.06, 0.06, mMetal, x, (a - 0.06) / 2, z - c / 2 + 0.14);
-      caixa(0.08, a - 0.06, 0.06, mMetal, x, (a - 0.06) / 2, z + c / 2 - 0.14);
-      caixa(0.06, 0.04, c - 0.28, mMetal, x, a - 0.08, z);
-      caixa(0.42, 0.03, 0.06, mMetal, x, 0.015, z - c / 2 + 0.14);
-      caixa(0.42, 0.03, 0.06, mMetal, x, 0.015, z + c / 2 - 0.14);
-    }
-    if (e.tipo === 'suporte') {
+  /* Barra: haste, colares, mangas e anilhas, montada em grupo alinhado ao eixo X. */
+  function montarBarra(modelo){
+    const g = new THREE.Group();
+    const cil = (r, comp, m, x) => { const o = new THREE.Mesh(cilGeo, m); o.scale.set(r, comp, r); o.rotation.z = Math.PI / 2; o.position.x = x; o.castShadow = true; g.add(o); };
+    if (modelo === 'polia' || modelo === 'puxador' || modelo === 'reta') {
+      const meia = modelo === 'reta' ? 0.25 : 0.6;
+      cil(0.014, meia * 2, mMetal, 0);
+      for (const s of [1, -1]) cil(0.019, modelo === 'reta' ? 0.1 : 0.16, mAnilha, s * (meia - (modelo === 'reta' ? 0.05 : 0.08)));
+    } else {
+      const curta = modelo === 'curta', meio = curta ? 0.5 : 0.655, ponta = curta ? 0.72 : 1.0;
+      cil(0.014, meio * 2, mMetal, 0);
       for (const s of [1, -1]) {
-        const g = new THREE.BoxGeometry(0.05, e.altura, 0.05); descartar.push(g);
-        const o = new THREE.Mesh(g, mMetal); o.position.set(e.pos[0] + s * e.largura, e.altura / 2, e.pos[2]); o.castShadow = true; cena.add(o);
-        const gh = new THREE.BoxGeometry(0.05, 0.05, 0.09); descartar.push(gh);
-        const h = new THREE.Mesh(gh, mMetal); h.position.set(e.pos[0] + s * e.largura, e.gancho, e.pos[2] + 0.05); h.castShadow = true; cena.add(h);
+        cil(0.032, 0.025, mMetal, s * (meio + 0.0125));
+        cil(0.025, ponta - meio - 0.025, mMetal, s * (meio + 0.025 + (ponta - meio - 0.025) / 2));
+        if (curta) cil(0.13, 0.03, mAnilha, s * (meio + 0.06 + 0.015));
+        else { cil(0.225, 0.045, mAnilha, s * (0.7 + 0.0225)); cil(0.16, 0.03, mAnilha, s * (0.745 + 0.015)); }
       }
-      const gb = new THREE.BoxGeometry(e.largura * 2 + 0.3, 0.03, 0.08); descartar.push(gb);
-      const b = new THREE.Mesh(gb, mMetal); b.position.set(e.pos[0], 0.015, e.pos[2]); cena.add(b);
+    }
+    cena.add(g);
+    return g;
+  }
+  function montarHalter(peso){
+    const g = new THREE.Group(), [r, meia] = halterDims(peso);
+    const cil = (rr, comp, m, x) => { const o = new THREE.Mesh(cilGeo, m); o.scale.set(rr, comp, rr); o.rotation.z = Math.PI / 2; o.position.x = x; o.castShadow = true; g.add(o); };
+    cil(0.016, meia * 2, mMetal, 0);
+    for (const s of [1, -1]) cil(r, 0.06, mAnilha, s * (meia - 0.03));
+    cena.add(g);
+    return g;
+  }
+  let barra = null;
+  const pecas = new Map();
+  let corda = null;
+  function desenharPecas(lista){
+    for (const pc of lista) {
+      let o = pecas.get(pc.id);
+      if (!o) {
+        if (pc.tipo === 'caixa') o = peca(caixaGeo, MATS[pc.mat] || mMetal);
+        else if (pc.tipo === 'cilindro') o = peca(cilGeo, MATS[pc.mat] || mMetal);
+        else if (pc.tipo === 'halter') o = montarHalter(pc.peso);
+        else if (pc.tipo === 'cabo') {
+          o = {fio: peca(cilGeo, mMetal), roda: peca(cilGeo, mAnilha), extra: []};
+          if (pc.pegador === 'corda') o.extra = [peca(cilGeo, mAnilha), peca(cilGeo, mAnilha)];
+          if (pc.pegador === 'alca') o.extra = [peca(cilGeo, mAnilha)];
+          if (pc.pegador === 'tornozeleira') o.extra = [peca(cilGeo, mAnilha)];
+        } else if (pc.tipo === 'corda') o = {corda: true};
+        else if (pc.tipo === 'alavanca') o = {haste: peca(cilGeo, mMetal), anilha: peca(cilGeo, mAnilha), pega: peca(cilGeo, mAnilha)};
+        else if (pc.tipo === 'kettlebell') {
+          o = {bola: new THREE.Mesh(esfera, mAnilha), alca: new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.012, 10, 28), mAnilha)};
+          descartar.push(o.alca.geometry);
+          for (const m of [o.bola, o.alca]) { m.castShadow = true; cena.add(m); }
+        }
+        pecas.set(pc.id, o);
+      }
+      if (pc.tipo === 'caixa') {
+        o.position.set(...pc.c); o.rotation.set(...pc.rot.map(x => x * Math.PI / 180), 'YXZ'); o.scale.set(...pc.tam);
+      } else if (pc.tipo === 'cilindro') cilindroEntre(o, pc.a, pc.b, pc.r);
+      else if (pc.tipo === 'halter') {
+        o.position.set(...pc.c); o.quaternion.setFromUnitVectors(EX, V3(pc.eixo).normalize());
+      } else if (pc.tipo === 'cabo') {
+        cilindroEntre(o.fio, pc.a, pc.b, 0.004);
+        const d = norm3(sub3(pc.b, pc.a));
+        const ax = Math.abs(d[0]) > 0.9 ? [0, 0, 1] : cross3(d, [1, 0, 0]);
+        const n = norm3(ax);
+        cilindroEntre(o.roda, add3(pc.a, mul3(n, -0.015)), add3(pc.a, mul3(n, 0.015)), 0.05);
+        if (pc.pegador === 'corda') {
+          cilindroEntre(o.extra[0], pc.b, resAtual.pts.Me, 0.011);
+          cilindroEntre(o.extra[1], pc.b, resAtual.pts.Md, 0.011);
+        } else if (pc.pegador === 'alca') {
+          const k = pc.para === 'Md' ? 'd' : 'e', ax2 = resAtual.pts['eixoMao' + k];
+          cilindroEntre(o.extra[0], add3(pc.b, mul3(ax2, -0.06)), add3(pc.b, mul3(ax2, 0.06)), 0.016);
+        } else if (pc.pegador === 'tornozeleira') {
+          const k = pc.para === 'Ad' ? 'd' : 'e', g = resAtual.segs.find(x => x.id === 'canela' && x.s === (k === 'e' ? 1 : -1));
+          const u = norm3(sub3(g.b, g.a));
+          cilindroEntre(o.extra[0], add3(g.b, mul3(u, -0.09)), add3(g.b, mul3(u, -0.02)), 0.062);
+        }
+      } else if (pc.tipo === 'corda') desenharCorda(pc);
+      else if (pc.tipo === 'alavanca') {
+        cilindroEntre(o.haste, pc.a, pc.b, 0.025);
+        const d = norm3(sub3(pc.b, pc.a));
+        const c = add3(pc.fim, mul3(d, -0.2));
+        cilindroEntre(o.anilha, add3(c, mul3(d, -0.025)), add3(c, mul3(d, 0.025)), pc.anilha);
+        const lat = norm3(cross3(d, [0, 1, 0]));
+        cilindroEntre(o.pega, add3(pc.fim, mul3(lat, -0.24)), add3(pc.fim, mul3(lat, 0.24)), 0.016);
+      } else if (pc.tipo === 'kettlebell') {
+        o.bola.position.set(...pc.c); o.bola.scale.setScalar(pc.r);
+        o.alca.position.set(...pc.alca);
+        const d = V3(sub3(pc.alca, pc.c)).normalize();
+        o.alca.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
+        o.alca.rotateX(Math.PI / 2);
+        o.alca.position.addScaledVector(d, -0.03);
+      }
     }
   }
+  function desenharCorda(pc){
+    const e = V3(pc.e), d = V3(pc.d), c = e.clone().add(d).multiplyScalar(0.5), x = e.clone().sub(d).normalize();
+    const prof = Math.max(c.y - pc.fundo, 0.5);
+    const baixo = new THREE.Vector3(0, -1, 0).applyAxisAngle(x, pc.ang * Math.PI / 180);
+    const pts = [];
+    for (let i = 0; i <= 24; i++) { const u = i / 24; pts.push(d.clone().lerp(e, u).addScaledVector(baixo, prof * Math.sin(Math.PI * u))); }
+    const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, 0.006, 6);
+    if (!corda) { corda = new THREE.Mesh(geo, mAnilha); corda.castShadow = true; cena.add(corda); }
+    else { corda.geometry.dispose(); corda.geometry = geo; }
+  }
+  const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const mul3 = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm3 = a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  let resAtual = null;
 
   /* ---------- Atualização por quadro ---------- */
   const tmpM = new THREE.Matrix4(), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3();
@@ -152,7 +228,8 @@ export function criarVisor(el, anim, opcoes = {}){
   let faseAtual = null;
   function aplicar(t){
     const {pose, fase, prog} = amostra(anim, t, qs);
-    const r = resolver(pose);
+    const r = resolver(pose, anim);
+    resAtual = r;
     for (const g of r.segs) {
       const p = partes[chave(g.id, g.s)], fm = FORMA[g.id];
       let l;
@@ -175,10 +252,12 @@ export function criarVisor(el, anim, opcoes = {}){
       const mao = r.segs.find(g => g.id === 'mao' && g.s === s);
       juntas['punho' + s].position.copy(V3(mao.a));
     }
+    if (r.eq.barra && !barra) barra = montarBarra(r.eq.barra.modelo);
     if (barra && r.eq.barra) {
       barra.position.copy(V3(r.eq.barra.c));
       barra.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), V3(r.eq.barra.eixo).normalize());
     }
+    desenharPecas(r.pecas);
     if (fase !== faseAtual) { faseAtual = fase; opcoes.aoMudarFase?.(fase); }
     opcoes.aoAvancar?.(fase, prog);
   }
@@ -248,10 +327,10 @@ export function criarVisor(el, anim, opcoes = {}){
       ro.disconnect();
       controles.dispose();
       for (const d of descartar) d.dispose();
+      corda?.geometry.dispose();
       chao.geometry.dispose(); chao.material.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     }
   };
 }
-void ESQ;
