@@ -1,0 +1,120 @@
+660|Abdominal grupado sentado|Sente num banco com as pernas estendidas à frente e as mãos atrás do corpo. // Traga os joelhos ao peito inclinando o tronco à frente. // Pause e volte.
+661|Rosca de punho inversa unilateral sentado|Sente num banco com um halter na mão direita. // Apoie o antebraço na coxa com a palma para baixo e o punho para fora. // Erga o punho e desça devagar.
+662|Rosca de punho unilateral sentado|Sente num banco com um halter na mão direita. // Apoie o antebraço na coxa com a palma para cima e o punho para fora. // Flexione o punho para cima e desça devagar.
+663|Remada unilateral sentado na polia|Sente na remada baixa e segure um pegador com uma mão. // Incline à frente com a coluna neutra. // Puxe até o tronco ficar ereto e o pegador na lateral do abdômen, e volte.
+664|Alongamento lateral sentado|Sente ereto com as solas dos pés juntas. // Apoie uma mão no chão e erga a outra acima da cabeça. // Incline o tronco para o lado e segure.
+665|Rosca de punho com barra sentado|Sente segurando a barra com as palmas para cima. // Apoie os antebraços nas coxas com os punhos para fora. // Flexione os punhos para cima e desça devagar.
+666|Rosca de punho inversa com barra sentado|Sente segurando a barra com as palmas para baixo. // Apoie os antebraços nas coxas com os punhos para fora. // Erga os punhos e desça devagar.
+667|Elevação lateral sentado|Sente na ponta de um banco com um halter em cada mão. // Sem balançar o tronco, erga os halteres para os lados até a altura dos ombros. // Desça devagar.
+668|Tríceps francês sentado|Sente num banco com encosto segurando um halter com as duas mãos acima da cabeça. // Com os braços perto da cabeça, desça o halter atrás da nuca. // Estenda de volta usando o tríceps.
+669|Rosca de punho na polia baixa sentado|Coloque um banco à frente da polia baixa e sente. // Apoie os antebraços nas coxas segurando o pegador com as palmas para cima. // Flexione os punhos para cima e desça devagar.
+670|Desenvolvimento gangorra|Fique em pé com um halter em cada mão na altura dos ombros. // Empurre um braço para cima inclinando o tronco para o lado oposto. // Desça e repita com o outro braço.
+671|Boxe de sombra|Fique em base de boxe com as mãos protegendo o rosto. // Solte combinações de socos no ar. // Movimente a cabeça e os pés entre as combinações.
+672|Remada shotgun na polia|Prenda um pegador na polia baixa. // Afaste-se alguns passos com o braço estendido. // Puxe o pegador girando a palma para cima e volte.
+673|Círculos com os ombros|Com os ombros relaxados e os braços soltos, faça círculos com os ombros. // Inverta o sentido.
+674|Desenvolvimento com elástico|Pise no elástico e segure os pegadores na altura dos ombros. // Gire as palmas para a frente. // Empurre para cima até estender os braços e desça devagar.
+675|Elevação de ombros|Relaxe os braços ao lado do corpo. // Erga os ombros em direção às orelhas e desça.
+676|Alongamento de ombro|Leve o braço esquerdo cruzando à frente do corpo. // Segure com a mão direita acima do cotovelo. // Puxe suavemente e troque de lado.
+677|Corrida de ida e volta (shuttle run)|Marque dois pontos a uns 10 a 20 m de distância. // Corra até um ponto, toque e volte. // Repita o número indicado de vezes.
+678|Alongamento deitado de lado no chão|Deite sobre o lado esquerdo com o joelho esquerdo dobrado. // Estenda a perna direita e apoie o pé no chão à frente. // Segure.
+679|Prancha lateral|Deite de lado com as pernas estendidas. // Apoie o antebraço no chão com o cotovelo sob o ombro. // Erga o quadril até o corpo ficar em linha reta e segure.
+680|Salto lateral com sprint|Fique ao lado de um cone ou barreira. // Salte de lado sobre o obstáculo várias vezes. // Ao terminar, corra à frente.
+681|Canivete lateral|Deite de lado com as pernas estendidas e a mão de cima atrás da cabeça. // Erga as pernas e o tronco ao mesmo tempo, contraindo o oblíquo. // Desça devagar.
+682|Elevação lateral|Fique em pé com um halter em cada mão ao lado do corpo. // Sem balançar o tronco, erga os halteres para os lados até a altura dos ombros. // Desça devagar.
+683|Elevação lateral para frontal|Fique em pé com um halter em cada mão. // Com os cotovelos levemente dobrados, erga os halteres à frente até a altura dos ombros. // Leve-os para os lados no alto e desça pela lateral.
+684|Elevação lateral de perna em pé|Fique em pé ao lado de uma cadeira, segurando nela. // Com a perna estendida, erga-a para o lado o máximo possível. // Desça e repita.
+685|Alongamento de virilha deitado de lado|Deite sobre o lado direito e dobre os joelhos. // Apoie a cabeça na mão direita e erga o joelho esquerdo. // Puxe o joelho em direção ao ombro e segure.
+686|Alongamento lateral do pescoço|Com os ombros relaxados, incline a cabeça para um lado. // Puxe suavemente com a mão. // Segure e troque de lado.
+687|Salto lateral em distância|Fique em pé com os pés na largura do quadril. // Incline para o lado e salte estendendo quadril, joelhos e tornozelos. // Aterrisse com os pés na largura do quadril.
+688|Barra fixa lado a lado|Segure a barra com pegada aberta. // Puxe o corpo para cima inclinando em direção à mão esquerda. // Desça e repita para a direita.
+689|Alongamento lateral de punho|Cruze o braço esquerdo à frente do corpo. // Segure o punho com a outra mão. // Estenda e erga o braço até a altura do ombro e segure.
+690|Deslocamento lateral na caixa|Fique ao lado da caixa com um pé sobre ela. // Salte para o outro lado trocando os pés. // Continue alternando de um lado ao outro.
+691|Crossover unilateral|Ajuste as polias no alto e segure os pegadores. // Mantenha um braço parado. // Traga o outro braço à frente do corpo em arco e volte.
+692|Landmine jammer unilateral|Prenda uma ponta da barra no chão e segure a outra numa mão, na altura do ombro. // Agache um pouco. // Suba com força empurrando a barra à frente e para cima.
+693|Flexão com um braço|Fique em posição de flexão com os pés afastados. // Coloque a mão livre nas costas. // Desça dobrando o cotovelo e empurre de volta.
+694|Corrida em volta do cone|Coloque um cone no chão. // Corra em volta dele com passos curtos e rápidos. // Descanse depois de três voltas.
+695|Subida unilateral na caixa alta|Coloque uma caixa alta à frente. // Suba na caixa com uma perna. // Desça e repita com a mesma perna.
+696|Saltos unilaterais em progressão|Alinhe alguns cones à frente. // Salte sobre cada cone com a mesma perna. // Aterrisse e salte de novo sem pausa.
+697|Salto lateral unilateral|Fique ao lado de um cone sobre uma perna. // Salte de lado sobre o cone. // Aterrisse na mesma perna e salte de volta.
+698|Cadeira extensora unilateral|Sente na cadeira extensora com uma perna sob o rolo. // Estenda a perna totalmente e pause. // Volte devagar sem encostar o peso.
+699|Salto unilateral na caixa|Fique ao lado de uma caixa com o pé de dentro sobre ela. // Balance os braços para cima e impulsione. // Aterrisse na mesma posição.
+700|Elevação com um halter|Fique com uma base aberta segurando um halter com as duas mãos. // Erga o halter acima da altura dos ombros com os braços estendidos. // Desça devagar.
+701|Chute no glúteo unilateral|Fique sobre uma perna. // Salte para cima. // No ar, leve o calcanhar ao glúteo e aterrisse amortecendo.
+702|Ponte de glúteo unilateral|Deite com os pés no chão e os joelhos dobrados. // Erga uma perna levando o joelho ao peito. // Empurre com o calcanhar de apoio e erga o quadril.
+703|Impulso unilateral na caixa|Fique com um pé apoiado sobre uma caixa. // Impulsione com esse pé, estendendo o quadril. // Aterrisse com o mesmo pé sobre a caixa e repita.
+704|Abdominal completo|Deite com os pés presos e os joelhos dobrados. // Coloque as mãos atrás da cabeça. // Suba o tronco até ficar ereto e desça devagar.
+705|Agachamento parcial|Fique em pé com os pés na largura dos ombros. // Dobre joelhos e quadril, sentando para trás. // Desça só parte do caminho e suba.
+706|Patinação|Coloque os patins e o equipamento de proteção. // Patine num ritmo confortável por 30 minutos ou mais.
+707|Arrasto de trenó com colete|Coloque carga no trenó e prenda o colete. // Incline o corpo na direção do movimento. // Ande com passos curtos e fortes.
+708|Caminhada para trás com trenó e braços acima|Prenda alças ao trenó e fique de frente para ele. // Erga os braços acima da cabeça. // Ande para trás mantendo os braços no alto.
+709|Tríceps acima da cabeça com trenó|Prenda alças ao trenó e fique de costas para ele. // Segure as alças atrás da cabeça. // Estenda os cotovelos e dê um passo à frente.
+710|Empurrar trenó|Coloque carga no trenó. // Incline o corpo contra o trenó com os braços estendidos. // Empurre com passos curtos e fortes.
+711|Crucifixo inverso com trenó|Prenda alças ao trenó e fique de frente para ele. // Sem dobrar os cotovelos, puxe as alças para cima e para os lados. // Dê um passo para trás e repita.
+712|Remada com trenó|Prenda alças ao trenó e fique de frente para ele. // Com os joelhos levemente dobrados, puxe as alças juntando as escápulas. // Dê um passo para trás e repita.
+713|Marretada no pneu|Segure a marreta com a mão de baixo perto do fim do cabo. // Erga a marreta acima do ombro deslizando a mão de cima. // Bata no pneu com força e repita.
+714|Elevação de ombros no Smith inclinado|Coloque um banco inclinado sob o Smith. // Segure a barra com os braços estendidos. // Erga os ombros afastando as escápulas e desça.
+715|Encolhimento no Smith por trás|Fique de costas para a barra do Smith na altura das coxas. // Segure com pegada pronada na largura dos ombros. // Erga os ombros e desça devagar.
+716|Supino no Smith|Coloque um banco reto sob o Smith e deite. // Destrave a barra e desça até o meio do peito. // Pause e empurre de volta.
+717|Remada curvada no Smith|Ajuste a barra do Smith na altura dos joelhos. // Incline o tronco com os joelhos levemente dobrados e segure a barra. // Puxe até o abdômen e desça devagar.
+718|Panturrilha no Smith|Coloque uma anilha sob a barra e suba nela com as pontas dos pés. // Apoie a barra nos ombros e destrave. // Suba os calcanhares o máximo possível e desça até alongar.
+719|Supino fechado no Smith|Coloque um banco reto sob o Smith e deite. // Segure a barra com pegada fechada. // Desça até o peito e empurre de volta.
+720|Supino declinado no Smith|Coloque um banco declinado sob o Smith. // Destrave a barra e desça até a parte baixa do peito. // Empurre de volta.
+721|Hang power clean no Smith|Ajuste a barra na altura dos joelhos. // Segure com pegada pronada além dos ombros. // Estenda quadril e joelhos com força e erga a barra até os ombros.
+722|Elevação de quadril no Smith|Deite num banco sob o Smith com a barra sobre o quadril. // Gire a pelve e erga o quadril. // Pause e desça.
+723|Supino inclinado no Smith|Coloque um banco inclinado sob o Smith e deite. // Destrave a barra e desça até a parte alta do peito. // Pause e empurre de volta.
+724|Leg press no Smith|Deite sob o Smith com os pés na barra. // Destrave e empurre a barra estendendo as pernas. // Pause e desça devagar.
+725|Remada alta unilateral no Smith|Ajuste a barra na altura das coxas. // Segure a barra com uma mão e destrave. // Puxe até o peito levando o cotovelo para o alto e desça.
+726|Desenvolvimento no Smith|Coloque um banco com encosto sob o Smith. // Sente e segure a barra na altura dos ombros. // Empurre para cima e desça até o queixo.
+727|Agachamento pistola no Smith|Ajuste a barra na altura dos ombros e destrave. // Leve um pé à frente. // Agache sobre a outra perna e suba.
+728|Elevação de pontas dos pés no Smith|Fique sobre a plataforma apoiado nos calcanhares. // Apoie a barra nos ombros. // Erga as pontas dos pés e desça.
+729|Agachamento no Smith|Ajuste a barra na altura dos ombros e apoie-a no trapézio. // Fique com os pés na largura dos ombros, um pouco à frente. // Desça até as coxas ficarem paralelas e suba.
+730|Stiff no Smith|Ajuste a barra na altura das coxas e segure. // Com os joelhos fixos, desça a barra levando o quadril para trás. // Volte estendendo o quadril.
+731|Remada alta no Smith|Ajuste a barra na altura das coxas. // Segure com pegada pronada e destrave. // Puxe até o peito com os cotovelos altos e desça devagar.
+732|Agachamento búlgaro no Smith|Coloque um banco atrás do Smith e apoie a barra nos ombros. // Apoie o pé de trás no banco. // Desça até a coxa da frente ficar paralela e suba.
+733|Arranco (snatch)|Fique com os pés na largura dos ombros e segure a barra com pegada aberta. // Puxe a barra do chão e estenda o quadril com força. // Receba a barra acima da cabeça em agachamento e fique em pé.
+734|Snatch balance|Apoie a barra nas costas com pegada aberta. // Faça uma pequena flexão e empurre a barra para cima. // Receba a barra acima da cabeça no fundo do agachamento.
+735|Levantamento terra do arranco|Segure a barra com pegada aberta no chão. // Suba empurrando com os calcanhares, com o ângulo das costas fixo. // Estenda o quadril até ficar em pé.
+736|Puxada do arranco|Fique com a barra no chão e pegada aberta. // Puxe a barra do chão estendendo os joelhos. // Estenda o quadril com força e encolha os ombros.
+737|Encolhimento do arranco|Segure a barra com pegada aberta na altura das coxas. // Encolha os ombros em direção às orelhas com força.
+738|Arranco a partir dos blocos|Coloque a barra sobre blocos e segure com pegada aberta. // Puxe estendendo o quadril com força. // Receba a barra acima da cabeça e fique em pé.
+739|Tríceps acima da cabeça rápido com elástico|Prenda um elástico no chão. // Segure o elástico atrás da cabeça. // Estenda os cotovelos rapidamente e volte.
+740|Agachamento rápido na caixa|Prenda elásticos na barra e use uma caixa na altura certa. // Apoie a barra nas costas com as escápulas presas. // Sente na caixa e suba com velocidade.
+741|Agachamento rápido|Apoie a barra no trapézio dentro do suporte. // Fique com os pés na largura dos ombros. // Desça e suba com velocidade.
+742|Feiticeiro com halteres|Segure um halter em cada mão com pegada pronada. // Leve os halteres para um lado do quadril. // Gire o tronco levando os halteres para o outro lado na altura do peito.
+743|Rastejar de aranha|Fique em posição de flexão. // Erga um pé e leve o joelho em direção ao cotovelo. // Volte e repita com o outro lado.
+744|Rosca aranha|Deite de bruços no lado inclinado do banco scott. // Deixe os braços pendurados segurando a barra W. // Suba a barra contraindo o bíceps e desça devagar.
+745|Alongamento da coluna|Sente numa cadeira com as costas retas. // Entrelace os dedos atrás da cabeça. // Gire o tronco para um lado algumas vezes e troque.
+746|Clean com tesoura|Fique com a barra no chão perto das canelas. // Puxe a barra estendendo joelhos e quadril. // Receba a barra nos ombros abrindo as pernas em tesoura.
+747|Split jerk|Apoie a barra na frente dos ombros. // Faça uma pequena flexão e empurre com força. // Abra as pernas em tesoura e trave a barra acima da cabeça.
+748|Salto em afundo|Fique em afundo com um pé à frente. // Salte o mais alto possível balançando os braços. // Aterrisse na mesma posição.
+749|Arranco com tesoura|Fique com a barra no chão e pegada aberta. // Puxe a barra e estenda o quadril. // Receba a barra acima da cabeça abrindo as pernas em tesoura.
+750|Afundo estático com halteres|Fique com um pé à frente e o outro atrás. // Segure um halter em cada mão. // Desça dobrando joelho e quadril e suba.
+751|Afundo com salto alternado|Fique em pé e salte para a posição de afundo. // Ao descer, inverta e salte trocando as pernas. // Continue alternando.
+752|Tiros de corrida|Comece numa pista plana com um pé à frente. // Acelere erguendo os joelhos e movendo os braços. // Volte caminhando para se recuperar.
+753|Squat jerk|Apoie a barra na frente dos ombros. // Empurre a barra com força. // Receba a barra acima da cabeça em agachamento e fique em pé.
+754|Agachamento com elásticos|Prenda elásticos nas pontas da barra e no chão. // Apoie a barra no trapézio. // Desça e suba contra a tensão.
+755|Agachamento com correntes|Prenda correntes nas pontas da barra. // Apoie a barra no trapézio. // Desça e suba.
+756|Agachamento com anilhas na barra|Apoie a barra no trapézio dentro do suporte. // Abra bem os pés. // Desça e suba.
+757|Agachamento com elástico|Pise no elástico e segure os pegadores na altura dos ombros. // Dobre os joelhos e desça. // Suba contra a tensão do elástico.
+758|Simulador de escada|Suba no simulador e escolha o programa. // Suba os degraus num ritmo constante, com o tronco ereto. // Use as alças só para equilíbrio.
+759|Desenvolvimento alternado em pé|Fique em pé com os halteres na altura dos ombros. // Empurre um halter para cima. // Pause, desça e repita com o outro.
+760|Panturrilha em pé com barra|Apoie a barra no trapézio dentro do suporte. // Fique com os pés na largura do quadril. // Suba na ponta dos pés e desça devagar.
+761|Desenvolvimento atrás da nuca em pé|Apoie a barra nas costas dentro do suporte. // Fique em pé com os pés na largura dos ombros. // Empurre a barra para cima e desça atrás da nuca.
+762|Tríceps coice unilateral em pé|Segure um halter numa mão e incline o tronco à frente. // Mantenha o braço junto ao corpo. // Estenda o cotovelo para trás e volte.
+763|Tríceps coice com dois halteres|Segure um halter em cada mão e incline o tronco à frente. // Mantenha os braços junto ao corpo. // Estenda os cotovelos para trás e volte.
+764|Rosca na polia em pé|Fique em pé segurando a barra da polia baixa. // Mantendo os braços parados, suba a barra. // Desça devagar.
+765|Alongamento de bíceps em pé|Junte as mãos atrás das costas com as palmas unidas. // Erga os braços até sentir alongar. // Segure.
+766|Desenvolvimento Bradford em pé|Coloque a barra no suporte na altura dos ombros. // Empurre a barra para cima. // Desça atrás da cabeça e alterne com a frente.
+767|Supino em pé na polia|Ajuste as polias na altura do peito. // Com os braços a 90 graus, segure os pegadores. // Estenda os cotovelos à frente e volte.
+768|Levantamento na polia em pé|Prenda um pegador na polia baixa e fique de lado para ela. // Agache e segure o pegador com as duas mãos. // Suba girando o tronco e levando o pegador para cima e para o lado oposto.
+769|Lenhador na polia|Prenda um pegador na polia alta e fique de lado para ela. // Segure o pegador com as duas mãos acima do ombro. // Puxe na diagonal até o quadril oposto, girando o tronco.
+770|Panturrilha em pé na máquina|Ajuste a alavanca da máquina. // Coloque os ombros sob as almofadas e as pontas dos pés na plataforma. // Suba os calcanhares soltando o ar e desça até alongar.
+771|Rosca concentrada em pé|Segure um halter e incline o tronco à frente. // Deixe o braço pendurado. // Suba o halter dobrando o cotovelo, sem mover o braço.
+772|Panturrilha em pé com halteres|Fique em pé com um halter em cada mão. // Suba na ponta dos pés o máximo possível. // Desça devagar.
+773|Desenvolvimento em pé com halteres|Fique em pé com os pés na largura dos ombros e os halteres nos ombros. // Sem impulso das pernas, empurre os halteres para cima. // Pause e desça devagar.
+774|Rosca inversa com halteres|Fique em pé com um halter em cada mão, palmas para baixo. // Mantendo os braços parados, suba os halteres. // Desça devagar.
+775|Elevação frontal até acima da cabeça|Segure os halteres à frente das coxas. // Com os braços quase estendidos, erga em semicírculo até acima da cabeça. // Desça devagar.
+776|Tríceps francês em pé com halter|Fique em pé segurando um halter com as duas mãos acima da cabeça. // Com os braços perto da cabeça, desça o halter atrás da nuca. // Estenda de volta.
+777|Remada alta com halteres|Segure um halter em cada mão à frente das coxas. // Puxe os halteres até o peito, cotovelos para o alto. // Desça devagar.
+778|Alongamento de quadríceps com pé elevado|Fique de costas para um banco. // Apoie o pé de trás no banco. // Mantenha o joelho de apoio levemente dobrado e segure.
+779|Elevação frontal com barra até acima da cabeça|Fique em pé segurando a barra à frente das coxas. // Com os braços estendidos, erga a barra até acima da cabeça. // Desça devagar.

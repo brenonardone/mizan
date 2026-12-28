@@ -40,3 +40,7 @@ fonts/                        IBM Plex Sans (licença OFL), servida localmente p
 - Faça backup em **Ajustes > Exportar JSON** de vez em quando.
 - Ao publicar uma versão nova, mude `VERSAO` em `sw.js` para os aparelhos pegarem a atualização.
 - Para testar localmente: `python3 -m http.server` e abra `http://localhost:8000`.
+
+## Biblioteca de exercícios
+
+A aba Treino tem uma biblioteca com mais de 900 exercícios, com busca e filtros por músculo, equipamento, nível e categoria. A base vem da [Free Exercise DB](https://github.com/yuhonas/free-exercise-db) (domínio público), traduzida para o português, e as imagens são carregadas do GitHub e guardadas no aparelho conforme você as abre. Para gerar `exercicios/biblioteca.json` de novo: baixe `dist/exercises.json` da base e rode `python3 -I ferramentas/fedb/gerar.py caminho/do/exercises.json`.

@@ -1,0 +1,120 @@
+300|Agachamento frontal com dois kettlebells|Leve dois kettlebells aos ombros. // Olhando à frente, agache o mais fundo possível com o tronco ereto. // Suba empurrando com os calcanhares.
+301|Elevação frontal com dois halteres|Fique em pé com um halter em cada mão à frente das coxas. // Sem balançar o tronco, erga os dois halteres à frente até a altura dos ombros. // Desça devagar.
+302|Puxada com amplitude completa|Sente ou fique em pé num banco alto segurando dois pegadores da polia alta. // Com o peito erguido, puxe os pegadores até a lateral do peito, levando os cotovelos ao quadril. // Volte até alongar bem as costas.
+303|Barra fixa até o esterno (Gironda)|Segure a barra fixa com pegada supinada na largura dos ombros. // Pendure com os braços estendidos e o peito projetado. // Puxe com a coluna arqueada até a barra tocar o esterno e desça devagar.
+304|Flexão de joelhos no glute-ham|Ajuste o aparelho, com os joelhos atrás da almofada e os tornozelos presos. // Partindo do tronco paralelo ao chão, use os posteriores para erguer o corpo até ficar ereto. // Desça com controle.
+305|Coice de glúteo no chão|Fique em quatro apoios sobre um colchonete. // Erga uma perna dobrada até a coxa ficar alinhada com o tronco, soltando o ar. // Desça devagar e repita.
+306|Agachamento goblet|Segure o kettlebell pelas laterais da alça, junto ao peito. // Agache entre as pernas até os posteriores encostarem nas panturrilhas. // Pause, use os cotovelos para abrir os joelhos e suba.
+307|Bom-dia|Apoie a barra no trapézio e fique com os joelhos levemente dobrados. // Dobre o quadril levando-o para trás, com a coluna neutra, até o tronco ficar quase paralelo ao chão. // Volte estendendo o quadril.
+308|Bom-dia a partir dos pinos|Ajuste a barra nos pinos do suporte, na altura do tronco inclinado. // Posicione a barra nas costas com o tronco inclinado. // Estenda o quadril até ficar em pé e volte até apoiar a barra nos pinos.
+309|Barra fixa com abdominal (gorila)|Pendure na barra com pegada supinada e dobre os joelhos a 90 graus. // Puxe o corpo para cima enquanto traz os joelhos ao peito. // Desça devagar.
+310|Alongamento de virilha e costas|Sente com os joelhos dobrados e as solas dos pés juntas. // Entrelace os dedos atrás da cabeça. // Incline o tronco à frente levando os cotovelos para dentro dos joelhos.
+311|Groiner|Comece em posição de flexão. // Salte trazendo os pés para o lado das mãos. // Volte à prancha e repita sem pausa.
+312|Agachamento hack na máquina|Apoie as costas na almofada e os ombros sob os apoios. // Coloque os pés na plataforma na largura dos ombros. // Destrave, desça até as coxas ficarem paralelas e suba empurrando com os calcanhares.
+313|Rosca martelo|Fique em pé com um halter em cada mão, palmas voltadas para o corpo. // Mantendo os braços parados, suba os halteres sem girar os punhos. // Desça devagar.
+314|Supino inclinado com halteres pegada neutra|Deite num banco inclinado com um halter em cada mão. // Leve os halteres à altura do peito, com as palmas voltadas uma para a outra. // Empurre até estender os braços e desça devagar.
+315|Liberação miofascial do posterior|Sente com as pernas estendidas sobre o rolo de espuma. // Erga o quadril com as mãos. // Role da parte baixa do glúteo até acima do joelho.
+316|Alongamento de posterior com faixa|Deite de costas com uma perna estendida para o alto. // Passe uma faixa ou corda na planta do pé. // Puxe a faixa até sentir o posterior alongar e segure.
+317|Flexão em parada de mão|De costas para a parede, apoie as mãos no chão e suba os pés na parede com os braços estendidos. // Desça devagar até a cabeça quase tocar o chão. // Empurre de volta estendendo os braços.
+318|Hang clean|Segure a barra na largura dos ombros, em pé, com a barra na altura das coxas. // Estenda quadril, joelhos e tornozelos com força. // Encaixe por baixo da barra, recebendo-a nos ombros, e suba.
+319|Hang clean abaixo dos joelhos|Segure a barra abaixo dos joelhos, com o tronco inclinado. // Estenda quadril, joelhos e tornozelos com força. // Puxe o corpo para baixo da barra, girando os cotovelos, e receba nos ombros.
+320|Hang snatch|Segure a barra com pegada aberta, na altura das coxas. // Estenda pernas e quadril com força. // Encaixe por baixo, recebendo a barra acima da cabeça com os braços estendidos, e suba.
+321|Hang snatch abaixo dos joelhos|Segure a barra com pegada aberta, abaixo dos joelhos. // Estenda pernas e quadril com força. // Encaixe por baixo, recebendo a barra acima da cabeça, e suba.
+322|Bom-dia com barra suspensa|Ajuste a barra no suporte na altura do tronco inclinado. // Incline o tronco sob a barra e apoie-a nas costas. // Estenda o quadril até ficar em pé e volte.
+323|Elevação de pernas na barra|Pendure na barra fixa com os braços estendidos. // Erga as pernas estendidas até o tronco formar 90 graus com elas. // Desça devagar puxando o ar.
+324|Elevação de pernas em canivete na barra|Pendure na barra fixa com as pernas juntas. // Dobre os joelhos e erga as pernas até quase tocar a barra. // Desça devagar.
+325|Snatch balance|Apoie a barra nas costas com pegada aberta. // Faça uma pequena flexão dos joelhos e empurre a barra para cima. // Encaixe por baixo, recebendo a barra acima da cabeça em agachamento, e suba.
+326|Empurrada no saco de pancada|Fique em pé ao lado de um saco de pancada. // Gire o tronco e empurre o saco para a frente com o braço. // Receba o saco quando ele voltar, invertendo o movimento.
+327|Rosca na polia alta|Fique entre duas polias altas segurando um pegador em cada mão, braços abertos na altura dos ombros. // Dobre os cotovelos trazendo os pegadores até perto das orelhas. // Volte devagar.
+328|Corrida com joelhos altos|Fique em pé com os pés na largura do quadril. // Corra no lugar erguendo os joelhos até a altura do quadril. // Alterne as pernas rapidamente, pisando com a ponta dos pés.
+329|Trilha|Use calçado adequado e caminhe em terreno natural. // Dê passos curtos e controlados nas subidas e descidas. // Mantenha um ritmo constante.
+330|Tiro em subida|Escolha uma subida moderada de 50 a 100 m. // Incline levemente o corpo e encurte a passada. // Corra com força até o topo e volte caminhando.
+331|Círculos com o quadril em quatro apoios|Fique em quatro apoios. // Com o joelho dobrado, erga uma perna e faça círculos com o quadril. // Inverta o sentido e troque de perna.
+332|Extensão de quadril com elástico|Prenda o elástico na parte baixa de um poste e no tornozelo. // De frente para o poste, segure nele para ter apoio. // Leve a perna para trás com o tronco ereto e volte devagar.
+333|Flexão de quadril com elástico|Prenda o elástico na parte baixa de um poste e no tornozelo. // De costas para o poste, mantenha o tronco ereto. // Erga o joelho à frente e volte devagar.
+334|Elevação de quadril com elástico|Deite com o elástico preso no chão sobre o quadril. // Dobre os joelhos com os pés no chão. // Erga o quadril empurrando com os calcanhares e desça devagar.
+335|Abraço na bola|Sente no chão com uma bola suíça entre as pernas. // Incline o tronco sobre a bola. // Abrace a bola e relaxe, alongando as costas.
+336|Joelhos ao peito|Deite de costas e traga os dois joelhos ao peito. // Segure por baixo dos joelhos. // Puxe os joelhos em direção aos ombros e segure.
+337|Saltos sobre barreiras|Alinhe algumas barreiras baixas. // Fique à frente da primeira com os pés juntos. // Salte com os dois pés sobre cada barreira sem pausa.
+338|Hiperextensão lombar|Deite de bruços no banco de hiperextensão com os tornozelos presos. // Ajuste a almofada logo abaixo do quadril e cruze os braços no peito. // Desça o tronco dobrando o quadril e suba até alinhar o corpo.
+339|Hiperextensão sem banco|Com alguém segurando suas pernas, deite de bruços na ponta de um banco com o tronco para fora. // Cruze os braços no peito. // Desça o tronco devagar e suba até alinhar o corpo.
+340|Alongamento de trato iliotibial e glúteo|Deite de costas e passe uma faixa num pé. // Leve a perna estendida cruzando sobre o corpo. // Puxe a faixa até sentir alongar a lateral da coxa e segure.
+341|Liberação miofascial do trato iliotibial|Deite de lado com a coxa de baixo sobre o rolo de espuma. // Coloque o máximo de peso que tolerar sobre o rolo. // Role do quadril até o joelho.
+342|Lagarta (inchworm)|Fique em pé com os pés juntos e apoie as mãos no chão, pernas estendidas. // Ande com as mãos à frente até ficar em prancha. // Ande com os pés até as mãos e repita.
+343|Tríceps testa no banco inclinado|Segure a barra com pegada pronada e deite num banco inclinado. // Leve a barra acima da cabeça com os braços estendidos. // Desça a barra atrás da cabeça dobrando os cotovelos e estenda de volta.
+344|Remada aberta no banco inclinado|Deite de bruços num banco inclinado com um halter em cada mão. // Gire as palmas para baixo. // Puxe os halteres com os cotovelos abertos para os lados e desça devagar.
+345|Supino inclinado na polia|Sente na máquina inclinada e segure os pegadores na altura do peito. // Estenda os cotovelos empurrando os pegadores. // Pause e volte devagar.
+346|Crucifixo inclinado na polia|Coloque um banco inclinado entre duas polias baixas. // Deite segurando os pegadores com os braços abertos e os cotovelos levemente dobrados. // Traga as mãos acima do peito em arco e volte devagar.
+347|Supino inclinado com halteres palmas para dentro|Deite num banco inclinado com um halter em cada mão. // Leve os halteres à altura do peito, palmas voltadas uma para a outra. // Empurre até estender os braços e desça devagar.
+348|Rosca no banco inclinado|Sente num banco inclinado com um halter em cada mão e os braços pendurados. // Mantendo os braços parados, suba os halteres contraindo o bíceps. // Desça devagar.
+349|Crucifixo inclinado com halteres|Deite num banco inclinado com os halteres acima do peito. // Com os cotovelos levemente dobrados, abra os braços em arco. // Feche de volta contraindo o peito.
+350|Crucifixo inclinado com giro|Deite num banco inclinado com os halteres acima do peito, palmas uma para a outra. // Abra os braços em arco girando as palmas para cima. // Feche de volta girando até as palmas ficarem voltadas uma para a outra.
+351|Supino inclinado com halteres|Deite num banco inclinado com um halter em cada mão sobre as coxas. // Leve os halteres à altura do peito, palmas para a frente. // Empurre até estender os braços e desça devagar.
+352|Rosca martelo no banco inclinado|Sente num banco inclinado com um halter em cada mão, palmas para dentro. // Dobre os cotovelos subindo os halteres sem girar os punhos. // Pause no alto e desça devagar.
+353|Rosca aberta no banco inclinado|Deite num banco inclinado com os halteres pendurados ao lado do corpo. // Suba os halteres para fora e para cima, contraindo o bíceps. // Desça devagar.
+354|Flexão inclinada|Apoie as mãos num banco ou plataforma firme. // Afaste os pés até o corpo ficar reto. // Desça o peito até o banco e empurre de volta.
+355|Flexão inclinada pegada fechada|Apoie as mãos juntas numa barra do Smith ou plataforma firme. // Afaste os pés até o corpo ficar reto. // Desça o peito até a barra e empurre de volta.
+356|Flexão inclinada com salto em profundidade|Coloque duas plataformas baixas ao lado dos ombros e apoie as mãos entre elas. // Desça dobrando os cotovelos e empurre com força. // Aterrisse com as mãos nas plataformas e volte.
+357|Flexão inclinada pegada média|Apoie as mãos numa barra do Smith, na largura dos ombros. // Afaste os pés até o corpo ficar reto. // Desça o peito até a barra e empurre de volta.
+358|Flexão inclinada pegada invertida|Apoie as mãos numa barra do Smith com as palmas para cima. // Afaste os pés até o corpo ficar reto. // Desça o peito até a barra e empurre de volta.
+359|Flexão inclinada pegada aberta|Apoie as mãos numa barra do Smith, além da largura dos ombros. // Afaste os pés até o corpo ficar reto. // Desça o peito até a barra e empurre de volta.
+360|Alongamento de virilha com faixa|Deite de costas com as pernas estendidas e passe uma faixa num pé. // Leve a perna para o lado. // Puxe a faixa até sentir alongar a virilha e segure.
+361|Alongamento de flexor de quadril e quadríceps|Deite de bruços e passe uma faixa num pé. // Dobre o joelho e estenda o quadril. // Puxe a faixa até sentir alongar a frente da coxa e segure.
+362|Rotação interna com elástico|Prenda o elástico num poste na altura do cotovelo. // Com o cotovelo colado ao corpo e dobrado a 90 graus, segure o elástico. // Gire o antebraço para dentro e volte devagar.
+363|Remada invertida|Ajuste uma barra no suporte na altura da cintura e deite sob ela. // Segure a barra com pegada além dos ombros, corpo reto. // Puxe o peito até a barra e desça devagar.
+364|Remada invertida com fitas|Pendure fitas de suspensão num suporte. // Incline o corpo para trás segurando as fitas, com o corpo reto. // Puxe o peito até as mãos e volte devagar.
+365|Cruz de ferro com halteres|Fique em pé com um halter em cada mão. // Erga os braços para os lados até a altura dos ombros. // Leve os braços à frente, una e volte para os lados.
+366|Cruz de ferro (alongamento)|Deite de bruços com os braços abertos. // Dobre um joelho e leve a perna cruzando sobre o corpo. // Volte e repita com a outra perna.
+367|Contração isométrica de peito|Sentado ou em pé, dobre os braços e junte as palmas à frente do peito. // Empurre uma mão contra a outra contraindo o peito. // Segure pelo tempo indicado.
+368|Isometria de pescoço: frente e trás|Coloque a mão na testa com a cabeça em posição neutra. // Empurre a cabeça à frente contra a mão, sem mover. // Segure e repita com a mão atrás da cabeça.
+369|Isometria de pescoço: lados|Coloque a mão na lateral da cabeça em posição neutra. // Empurre a cabeça para o lado contra a mão, sem mover. // Segure e troque de lado.
+370|Isometria de para-brisa|Fique em posição de flexão. // Leve o peso do corpo para um lado, dobrando esse braço. // Volte e repita para o outro lado.
+371|JM press|Deite no banco e segure a barra como no supino fechado. // Desça a barra em direção ao pescoço, dobrando os cotovelos à frente. // Empurre de volta usando o tríceps.
+372|Abdominal canivete|Deite de costas com os braços estendidos acima da cabeça. // Dobre a cintura erguendo braços e pernas ao mesmo tempo até se tocarem. // Desça devagar.
+373|Abdominal Janda|Deite na posição de abdominal com os joelhos dobrados. // Contraia glúteos e posteriores. // Suba o tronco devagar contraindo o abdômen e desça com controle.
+374|Agachamento Jefferson|Coloque a barra no chão e fique com ela entre as pernas, no sentido do comprimento. // Agache e segure a barra com uma mão à frente e outra atrás. // Suba estendendo quadril e joelhos e desça.
+375|Jerk balance|Apoie a barra na frente dos ombros. // Faça a flexão das pernas como no jerk. // Avance a perna da frente e trave a barra acima da cabeça.
+376|Agachamento parcial do jerk|Apoie a barra na frente dos ombros. // Com o tronco ereto, dobre os joelhos alguns centímetros. // Suba com força.
+377|Corrida na esteira|Suba na esteira e escolha o programa. // Corra num ritmo constante, com o tronco ereto e os braços soltos.
+378|Polichinelo|Fique em pé com os pés juntos e os braços ao lado do corpo. // Salte abrindo as pernas e subindo os braços acima da cabeça. // Salte de novo fechando pernas e braços.
+379|Carregamento de barril|Coloque os barris a uma distância da plataforma. // Pegue o primeiro barril pela alça e leve-o até a plataforma. // Volte e repita com os demais.
+380|Desenvolvimento Arnold com kettlebell|Leve um kettlebell ao ombro, palma voltada para você. // Empurre acima da cabeça girando a palma para a frente. // Desça girando de volta.
+381|Dead clean com kettlebell|Coloque o kettlebell entre os pés e leve o quadril para trás. // Puxe o kettlebell do chão até o ombro com um movimento do quadril. // Desça até o chão e repita.
+382|Oito com kettlebell|Coloque o kettlebell entre as pernas com uma base mais aberta. // Passe o kettlebell de uma mão para a outra por entre as pernas. // Continue desenhando um oito.
+383|Halo com kettlebell|Fique em pé segurando o kettlebell pela alça, de cabeça para baixo, à frente do peito. // Com os cotovelos perto da cabeça, circule o kettlebell em volta da cabeça. // Volte à frente e inverta o sentido.
+384|Halo com kettlebell e extensão acima da cabeça|Faça o halo circulando o kettlebell em volta da cabeça. // Quando ele estiver atrás da cabeça, estenda os cotovelos levando-o para cima. // Desça e continue o círculo.
+385|Hang clean com kettlebell|Coloque o kettlebell entre os pés e leve-o ao ombro. // Desça o kettlebell entre as pernas, com o quadril para trás. // Leve de volta ao ombro com força.
+386|Terra unilateral com kettlebell|Segure o kettlebell numa mão e fique sobre uma perna. // Com o joelho levemente dobrado, incline o tronco levando a outra perna para trás. // Desça até o tronco ficar paralelo ao chão e volte.
+387|Tríceps francês com kettlebell|Fique em pé segurando o kettlebell acima da cabeça. // Com o abdômen firme e os braços parados, desça o kettlebell atrás da cabeça. // Estenda de volta.
+388|Passagem de kettlebell entre as pernas|Fique com uma base confortável e o kettlebell numa mão. // Passe o kettlebell para a outra mão por entre as pernas. // Continue alternando.
+389|Navio pirata com kettlebell|Fique com uma base aberta segurando o kettlebell com as duas mãos. // Gire o tronco para um lado balançando o kettlebell até a altura da cabeça. // Deixe descer e gire para o outro lado.
+390|Agachamento pistola com kettlebell|Segure o kettlebell junto ao peito e fique sobre uma perna. // Agache sobre essa perna com a outra estendida à frente. // Pause no fundo e suba.
+391|Desenvolvimento sentado com kettlebell|Sente no chão com as pernas abertas. // Leve um kettlebell ao ombro. // Empurre acima da cabeça até travar o braço e desça.
+392|Desenvolvimento alternado em gangorra com kettlebell|Leve dois kettlebells aos ombros. // Empurre um acima da cabeça. // Ao descer, empurre o outro imediatamente.
+393|Puxada alta sumô com kettlebell|Coloque o kettlebell no chão entre os pés, com base aberta. // Estenda quadril e joelhos e puxe o kettlebell até o queixo, cotovelos altos. // Desça com controle.
+394|Thruster com kettlebell|Leve dois kettlebells aos ombros. // Agache dobrando quadril e joelhos. // Suba com força e empurre os kettlebells acima da cabeça.
+395|Levantamento turco com kettlebell (afundo)|Deite de costas com o kettlebell acima do peito, braço travado. // Apoie no cotovelo e na mão e passe a perna para trás, ficando em afundo. // Fique em pé olhando para o kettlebell e volte pelo mesmo caminho.
+396|Levantamento turco com kettlebell (agachamento)|Deite de costas com o kettlebell acima do peito, braço travado. // Use a mão livre para sentar e traga os pés para baixo do quadril. // Fique em pé agachando e volte pelo mesmo caminho.
+397|Moinho com kettlebell|Leve o kettlebell acima da cabeça, com o braço travado. // Empurre o quadril para o lado e desça a mão livre até o chão. // Pause e volte.
+398|Natação com prancha|Segure a prancha com os braços estendidos à frente. // Bata as pernas continuamente a partir do quadril. // Mantenha as pernas quase estendidas.
+399|Muscle up com kipping|Segure as argolas com a pegada falsa. // Balance as pernas para trás e depois à frente e para cima. // Puxe e passe o tronco por cima das argolas, estendendo os braços.
+400|Joelho cruzando o corpo|Deite de costas com a perna direita estendida. // Dobre a esquerda e leve o joelho cruzando sobre o corpo. // Vire a cabeça para o lado oposto e segure.
+401|Círculos com os joelhos|Fique em pé com as pernas juntas e as mãos nos joelhos. // Faça círculos com os joelhos. // Inverta o sentido.
+402|Elevação de joelhos nas paralelas|Apoie os antebraços no aparelho com as costas encostadas. // Mantenha o tronco reto. // Erga os joelhos até o peito e desça devagar.
+403|Salto grupado|Fique em pé com os joelhos levemente dobrados. // Agache um pouco e salte com força. // Leve os joelhos ao peito no ar e aterrisse amortecendo.
+404|Movimento de braços ajoelhado|Ajoelhe com o tronco ereto. // Balance os braços como na corrida, em movimentos longos. // Acelere as mãos ao passar pelo quadril.
+405|Abdominal na polia ajoelhado com giro|Prenda uma corda na polia alta e ajoelhe à frente dela. // Segure a corda atrás da cabeça. // Contraia o abdômen girando o tronco para um lado e alterne.
+406|Tríceps francês na polia ajoelhado|Coloque um banco de lado à frente da polia alta. // Ajoelhe de costas para a máquina segurando a barra acima da cabeça. // Estenda os cotovelos e volte devagar.
+407|Alongamento de antebraço ajoelhado|Ajoelhe com as palmas no chão e os dedos apontados para os joelhos. // Incline o corpo para trás devagar, mantendo as palmas no chão. // Segure.
+408|Remada na polia alta ajoelhado|Ajoelhe à frente da polia alta segurando o pegador. // Dobre os cotovelos e junte as escápulas, puxando o pegador. // Pause e volte devagar.
+409|Alongamento de flexor de quadril ajoelhado|Ajoelhe e traga o pé direito à frente. // Leve o peso à frente até sentir alongar o quadril de trás. // Segure e troque de lado.
+410|Agachamento com salto ajoelhado|Ajoelhe com a barra nas costas. // Sente para trás até os glúteos tocarem os calcanhares. // Salte com o quadril até cair em pé.
+411|Remada unilateral na polia alta ajoelhado|Prenda um pegador na polia alta e ajoelhe à frente dela. // Segure com a palma para a frente. // Puxe o pegador até a lateral do peito e volte.
+412|Agachamento ajoelhado|Ajuste a barra no suporte e ajoelhe sob ela. // Sente para trás até os glúteos tocarem os calcanhares. // Volte com o tronco ereto.
+413|Landmine 180|Prenda uma ponta da barra no chão. // Erga a outra ponta até a altura dos ombros com os braços estendidos. // Gire o tronco levando a barra de um lado ao outro.
+414|Landmine jammer|Prenda uma ponta da barra no chão e segure a outra na altura dos ombros. // Agache dobrando quadril e joelhos. // Suba com força e empurre a barra à frente e para cima.
+415|Salto lateral|Fique em meio agachamento de lado para a direção do salto. // Faça um contramovimento com a perna da frente. // Salte para o lado o mais longe possível e aterrisse na outra perna.
+416|Salto lateral na caixa|Fique em pé com uma caixa baixa ao lado. // Agache um pouco e salte de lado sobre a caixa. // Erga os joelhos o suficiente para passar os pés.
+417|Saltos laterais sobre cones|Alinhe alguns cones a um passo de distância. // Fique ao lado do primeiro, de lado para a fileira. // Salte de lado sobre cada cone com os dois pés.
+418|Elevação lateral com elástico|Pise no elástico e segure os pegadores. // Erga os braços para os lados até a altura dos ombros. // Desça devagar.
+419|Liberação miofascial do grande dorsal|Deite de lado com o rolo de espuma sob a axila. // Mantenha o braço estendido acima da cabeça. // Role pela lateral das costas, segurando nos pontos sensíveis.
