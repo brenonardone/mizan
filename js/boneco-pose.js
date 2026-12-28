@@ -157,8 +157,8 @@ export function resolver(pose, anim){
       if (ergue) { // calcanhar sobe girando em torno da ponta do pé
         const base0 = add(A, mul(peCima, -ESQ.tornozelo + 0.04)), ponta = add(base0, mul(peDir, ESQ.dedos));
         const eixo = cross(peCima, peDir);
-        A = add(ponta, girar(sub(A, ponta), eixo, -ergue));
-        peDir = girar(peDir, eixo, -ergue); peCima = girar(peCima, eixo, -ergue);
+        A = add(ponta, girar(sub(A, ponta), eixo, ergue));
+        peDir = girar(peDir, eixo, ergue); peCima = girar(peCima, eixo, ergue);
       }
       const polo = norm(add(peDir, lado(val('joelhoPolo', s), s)));
       const r = ik(H, A, ESQ.coxa, ESQ.canela, polo);
